@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>POD Go Companion</title>
-<meta name="description" content="POD Go Companion: a free preset and snapshot editor for the Line 6 POD Go, for Mac.">
+<meta name="description" content="POD Go Companion: a free preset and snapshot editor for the Line 6 POD Go, for Mac and Windows.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -77,6 +77,9 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
 @page { size: A4; margin: 16mm 14mm; }
 .openbox { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; }
 .openbox h3 { font-size: 19px; }
+.hero-shot { margin: 18px 0 4px; }
+.hero-shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule, #333); box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+.hero-shot figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 .openbox ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 16px; }
 .btn.big { font-size: 17px; padding: 12px 18px; }
 </style>
@@ -87,17 +90,23 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
 <main class="wrap">
 
 <header>
-  <p class="eyebrow">POD Go · POD Go Wireless · Mac · free</p>
+  <p class="eyebrow">POD Go · POD Go Wireless · Mac · Windows · free</p>
   <h1>POD Go Companion</h1>
   <p class="lead">A preset and snapshot editor for the POD Go. Edit blocks and snapshots, morph between settings with
     the MORF-X pad, set up footswitches and EXP, and load NAM captures, with your POD Go connected over USB.</p>
   <div class="btnrow">
     <a class="btn big" href="https://github.com/tavishrox/pod-go-nam-lite/releases/latest">Download for Mac (.dmg)</a>
+    <a class="btn big" href="https://github.com/tavishrox/pod-go-nam-lite/releases/latest">Download for Windows (.exe)</a>
     <a class="btn ghost" href="#need">What you need</a>
   </div>
 
+  <figure class="hero-shot">
+    <img src="companion-studio.webp" width="2000" height="1276" alt="POD Go Companion in the Studio theme: snapshots, the signal chain, a delay block's knobs, footswitches and the MORF-X tone pad">
+    <figcaption>The NAM Full Board template, with the delay block open.</figcaption>
+  </figure>
+
   <div class="openbox" id="open">
-    <h3>Opening it the first time: allow it in Privacy &amp; Security</h3>
+    <h3>Mac: opening it the first time, allow it in Privacy &amp; Security</h3>
     <p><b>POD Go Companion isn't signed by Apple, so the first time you open it your Mac will block it.
       That's expected. To open it:</b></p>
     <ol>
@@ -108,6 +117,17 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
     </ol>
     <p>You only do this once; after that it opens normally. On macOS 14 Sonoma or older you can instead
       <b>right-click (or Control-click) the app and choose Open</b>, then Open again.</p>
+  </div>
+
+  <div class="openbox" id="open-win">
+    <h3>Windows: installing it the first time</h3>
+    <p><b>The installer isn't signed, so Windows will warn you about it. That's expected. To install:</b></p>
+    <ol>
+      <li><b>Double-click POD Go Companion Setup.</b></li>
+      <li><b>When Windows says "Windows protected your PC", click More info, then Run anyway.</b></li>
+      <li><b>Follow the installer, then open POD Go Companion from the Start menu.</b></li>
+    </ol>
+    <p>Install <b>POD Go Edit</b> first: it also installs Line 6's POD Go driver, which the Companion needs to connect.</p>
   </div>
 
   <div class="warn">
@@ -126,9 +146,10 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
 <section id="need">
   <h2>What you need</h2>
   <ul>
-    <li><b>A Mac</b> (Apple silicon or Intel). A Windows version is on the way but hasn't been tested yet.</li>
+    <li><b>A Mac</b> (Apple silicon or Intel) <b>or a Windows 10 or 11 PC</b> (64-bit). Windows is newer and less tested than the Mac.</li>
     <li><b>POD Go Edit installed.</b> The Companion reads block names, ranges and defaults from your own copy of POD Go
-      Edit. Quit POD Go Edit before connecting, as only one app can talk to the POD Go at a time.</li>
+      Edit, and on Windows it connects through the Line 6 driver POD Go Edit installs. Quit POD Go Edit before
+      connecting, as only one app can talk to the POD Go at a time.</li>
     <li><b>A POD Go or POD Go Wireless on firmware 2.50</b>, connected over USB. Tested on a POD Go Wireless; the wired POD Go is supported but not yet tested.</li>
   </ul>
 </section>
