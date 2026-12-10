@@ -3,22 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>POD Go Companion is offline</title>
-<link rel="stylesheet" href="neon.css">
+<title>POD Go Companion</title>
+<meta name="description" content="POD Go Companion: a free preset and snapshot editor for the Line 6 POD Go, for Mac.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #100e1f; color: #e8e6f5; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width: 34rem; padding: 32px 16px; }
-h1 { font-size: 1.6rem; margin: 0 0 12px; }
-a { color: #5fe0db; }
+:root {
+  --bg: #e9ebe8; --panel: #f6f7f5; --ink: #1a1d1f; --muted: #5d6468; --rule: #c9cdca;
+  --accent: #c2410c; --accent-ink: #ffffff; --ok: #2f7d4f; --warn: #a15c07; --bad: #b42318;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15181a; --panel: #1d2124; --ink: #e8ebe9; --muted: #9aa3a7; --rule: #343a3e;
+    --accent: #f0782f; --accent-ink: #1a0d05; --ok: #5cc28a; --warn: #e3a447; --bad: #f2786d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15181a; --panel: #1d2124; --ink: #e8ebe9; --muted: #9aa3a7; --rule: #343a3e;
+  --accent: #f0782f; --accent-ink: #1a0d05; --ok: #5cc28a; --warn: #e3a447; --bad: #f2786d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); padding: 28px 16px 64px; }
+.wrap { max-width: 820px; margin: 0 auto; display: grid; gap: 30px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 800; font-stretch: 85%; line-height: 1.04; }
+h2 { font-size: 23px; font-weight: 700; font-stretch: 90%; display: flex; gap: 12px; align-items: baseline; }
+h2 .n { font: 600 13px/1 var(--mono); color: var(--accent-ink); background: var(--accent); border-radius: 4px; padding: 5px 7px; }
+h3 { font-size: 16px; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--accent); }
+code, kbd, .mono { font-family: var(--mono); font-size: 0.9em; }
+kbd { border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--panel); white-space: nowrap; }
+b.ui { font-weight: 600; background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 3px; padding: 0 3px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.lead { color: var(--muted); font-size: 16px; }
+header, section { display: grid; gap: 14px; }
+section { border-top: 1px solid var(--rule); padding-top: 22px; }
+ol.steps { margin: 0; padding-left: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
+ol.steps > li::before { content: counter(s); font: 600 13px/26px var(--mono); text-align: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); }
+ol.steps > li > div { padding-top: 2px; display: grid; gap: 4px; }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.note, .warn, .ok { border-left: 4px solid var(--muted); background: var(--panel); border-radius: 0 8px 8px 0; padding: 12px 14px; display: grid; gap: 6px; }
+.warn { border-color: var(--warn); }
+.ok { border-color: var(--ok); }
+.bad { color: var(--bad); font-weight: 600; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+.links td:first-child { white-space: nowrap; font-weight: 600; }
+.links td a { word-break: break-all; }
+.check { list-style: none; padding: 0; }
+.check li::before { content: "☐ "; font-family: var(--mono); }
+.toc { columns: 2 240px; padding-left: 20px; display: block; }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-top: 1px solid var(--rule); padding-top: 18px; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; padding: 9px 14px; border-radius: 8px; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+@media print {
+  :root { --bg: #fff; --panel: #f4f5f3; }
+  body { padding: 0; font-size: 11.5pt; }
+  .btnrow { display: none; }
+  section { break-inside: auto; }
+  h2, h3 { break-after: avoid; }
+  ol.steps > li, .note, .warn, .ok, tr { break-inside: avoid; }
+  a { color: var(--ink); }
+  .links td a { color: var(--accent); }
+}
+@page { size: A4; margin: 16mm 14mm; }
+.openbox { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; }
+.openbox h3 { font-size: 19px; }
+.openbox ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 16px; }
+.btn.big { font-size: 17px; padding: 12px 18px; }
 </style>
+<link rel="stylesheet" href="neon.css">
 </head>
 <body>
-<main>
-  <h1>POD Go Companion is offline for now</h1>
-  <p>POD Go Companion has been taken down while a problem is looked into. It will be back once it has been fixed and tested.</p>
-  <p>If you used it to save to your unit and anything seems wrong, reinstall the firmware with Line 6 Updater.</p>
-  <p><a href="index.html">Back to the setup page</a></p>
+<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="index.html">ToneShift</a><div class="links"><a href="index.html">Setup</a><a href="converter.html">Converter</a><a href="how-to.html">Guide</a><a href="companion.html" aria-current="page">Companion</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div></nav>
+<main class="wrap">
+
+<header>
+  <p class="eyebrow">POD Go · POD Go Wireless · Mac · free</p>
+  <h1>POD Go Companion</h1>
+  <p class="lead">A preset and snapshot editor for the POD Go. Edit blocks and snapshots, morph between settings with
+    the MORF-X pad, set up footswitches and EXP, and load NAM captures, with your POD Go connected over USB.</p>
+  <div class="btnrow">
+    <a class="btn big" href="https://github.com/tavishrox/pod-go-nam-lite/releases/latest">Download for Mac (.dmg)</a>
+    <a class="btn ghost" href="#need">What you need</a>
+  </div>
+
+  <div class="openbox" id="open">
+    <h3>Opening it the first time: allow it in Privacy &amp; Security</h3>
+    <p><b>POD Go Companion isn't signed by Apple, so the first time you open it your Mac will block it.
+      That's expected. To open it:</b></p>
+    <ol>
+      <li><b>Open the .dmg and drag POD Go Companion into Applications.</b></li>
+      <li><b>Double-click POD Go Companion. When your Mac says it can't verify it, click Done</b> (not Move to Bin).</li>
+      <li><b>Open System Settings → Privacy &amp; Security, scroll down and click Open Anyway</b> next to POD Go Companion.</li>
+      <li><b>Click Open Anyway again and enter your Mac password.</b></li>
+    </ol>
+    <p>You only do this once; after that it opens normally. On macOS 14 Sonoma or older you can instead
+      <b>right-click (or Control-click) the app and choose Open</b>, then Open again.</p>
+  </div>
+
+  <div class="warn">
+    <p><b>Unofficial and experimental.</b> Not made or supported by Line 6 or Yamaha Guitar Group. Use it at your own risk.</p>
+    <p><b>This is an early test version, and it will have bugs.</b> The POD Go may sometimes disconnect from the app;
+      if it does, click Connect POD Go again. Your preset stays open in the app. Please
+      <a href="https://github.com/tavishrox/pod-go-nam-lite/issues/new/choose">report anything odd on GitHub</a>,
+      with what you clicked just before it happened.</p>
+    <p><b>Saving presets to your POD Go is still being tested.</b> An earlier version was taken offline after a POD Go
+      stopped starting up following preset saves. Changes you make live to the current tone have been tested on a
+      POD Go Wireless. Before saving anything to the unit, back up with POD Go Edit, and keep Line 6 Updater handy:
+      reinstalling the firmware brings a POD Go back.</p>
+  </div>
+</header>
+
+<section id="need">
+  <h2>What you need</h2>
+  <ul>
+    <li><b>A Mac</b> (Apple silicon or Intel). A Windows version is on the way but hasn't been tested yet.</li>
+    <li><b>POD Go Edit installed.</b> The Companion reads block names, ranges and defaults from your own copy of POD Go
+      Edit. Quit POD Go Edit before connecting, as only one app can talk to the POD Go at a time.</li>
+    <li><b>A POD Go or POD Go Wireless on firmware 2.50</b>, connected over USB.</li>
+  </ul>
+</section>
+
+<section id="firmware">
+  <h2>Which firmware?</h2>
+  <p>Most of the Companion works on Line 6's normal firmware 2.50. Three features need modified firmware from the
+    <a href="index.html">setup page</a>, and the app tells you when you're using one of them:</p>
+  <div class="tablewrap"><table>
+    <tr><th>Feature</th><th>Firmware needed</th></tr>
+    <tr><td>Everything else: blocks, snapshots 1–4, MORF-X, footswitches, EXP</td><td>Normal Line 6 firmware 2.50</td></tr>
+    <tr><td>The NAM block</td><td>NAM firmware (on normal firmware it plays as a Line 6 amp)</td></tr>
+    <tr><td>Snapshots 5 and 6</td><td>Six-snapshot firmware</td></tr>
+    <tr><td>Hybrid footswitch mode</td><td>Hybrid firmware</td></tr>
+  </table></div>
+  <div class="btnrow"><a class="btn ghost" href="index.html">Get or build the firmware</a></div>
+</section>
+
+<section id="t3k">
+  <h2>NAM captures from TONE3000</h2>
+  <p>Sign in with your own TONE3000 account to browse captures and load them straight into a NAM block. Each capture
+    keeps its creator, gear and licence. Powered by <a href="https://www.tone3000.com">TONE3000</a>.</p>
+</section>
+
+<section id="help">
+  <h2>Help and problems</h2>
+  <p>The app has a built-in guide: click <b>Guide</b> at the top. To report a problem,
+    <a href="https://github.com/tavishrox/pod-go-nam-lite/issues/new/choose">open an issue on GitHub</a>.</p>
+</section>
+
+<footer>
+  <p>POD Go Companion © 2026 Mark Daniels (TavishRox, ToneShift). Free to use.</p>
+  <p>Line 6, POD Go and POD Go Edit are trademarks of Yamaha Guitar Group, Inc., used here only to say what this works with.
+    No Line 6 firmware, code, data or artwork is included: the Companion reads them from your own POD Go Edit install.
+    TONE3000 is a trademark of its owner.</p>
+</footer>
+
 </main>
 </body>
 </html>
