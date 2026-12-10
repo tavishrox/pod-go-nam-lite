@@ -135,3 +135,18 @@ footer { color: var(--muted); border-top-color: var(--rule); }
   code { color: #111; }
   .note b, .note strong { color: #111 !important; }
 }
+
+/* ---------- section tabs under the nav (POD Go: Firmware, Guide, Converter, Companion) ---------- */
+.ptabs { max-width: 1040px; margin: 10px auto 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ptabs-label { font: 500 11px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin-right: 6px; }
+.ptabs a { font: 600 14px/1 var(--body); color: var(--muted); text-decoration: none; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--rule); }
+.ptabs a:hover { color: var(--ink); border-color: #5fe0db88; }
+.ptabs a[aria-current="page"] { color: var(--accent-ink); background: var(--cyan); border-color: var(--cyan); }
+.neon-nav .links a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--cyan); }
+@media (max-width: 760px) {
+  .ptabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .ptabs::-webkit-scrollbar { display: none; }
+  .ptabs a { white-space: nowrap; padding: 7px 12px; font-size: 13px; }
+}
+@media print { .ptabs { display: none !important; } }

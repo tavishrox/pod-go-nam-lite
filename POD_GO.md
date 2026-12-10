@@ -6,7 +6,7 @@ DSP, as an amp block, next to everything the POD Go already does.
 
 This is a port of [hx-stomp-nam-lite](https://github.com/nocaseguy/hx-stomp-nam-lite) by Derek Bui,
 which does the same for the HX Stomp, HX Stomp XL and HX Effects. POD Go port by Mark Daniels (TavishRox, ToneShift).
-The setup page also builds upstream's HX Effects 3.80.0 build, tested on an HX Effects
+The [HX Effects page](https://tavishrox.github.io/pod-go-nam-lite/web/hx-effects/) builds upstream's HX Effects 3.80.0 build, tested on an HX Effects
 ([HX Effects](#hx-effects) below).
 
 > **Unofficial and experimental.** Not affiliated with, endorsed by or supported by Line 6 or Yamaha
@@ -296,7 +296,7 @@ It checks your file's MD5, builds the NAM code and runs it in a SHARC simulator 
 
 ## HX Effects
 
-The setup page's **HX Effects: NAM A2 Lite** option builds upstream's HX Effects 3.80.0 build
+The [HX Effects page](https://tavishrox.github.io/pod-go-nam-lite/web/hx-effects/) builds upstream's HX Effects 3.80.0 build
 (`build.py`, `tools/effects.py`; Derek Bui, HX Effects port by Jerry Chuang and Scott) from your own stock
 `HX_Effects_v3.80.0_0xd97239907.hxf` (MD5 `7c2ebdf1bffb6bcc5f89dda97f91e40c`). The result is checked against
 upstream's pinned MD5 `2efb98791581b67116ba82c5ecd30ea2`; `python3 build.py HX_Effects_v3.80.0_0xd97239907.hxf`

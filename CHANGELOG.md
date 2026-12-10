@@ -3,6 +3,16 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-10: The pages split by device
+
+- A start page at the site's root (it used to redirect to the POD Go page) with three cards: POD Go, HX Effects
+  and MORF-X (its own site).
+- The POD Go pages (Firmware, Guide, Converter, Companion) share a tab bar under the menu. Their addresses are
+  unchanged.
+- The HX Effects build has its own page, `web/hx-effects/`, with its own builder (the same
+  `web/pod-go/firmware-worker.js`, unchanged), install steps and recovery. The HX Effects option, notes and
+  recovery text moved there from the POD Go setup page and guide.
+
 ## 2026-12-10: Hybrid mode, capture names always on, POD Go Companion
 
 - **Hybrid mode** joins six snapshots (`podgo/snap6/snap6.s`, `podgo/snapshots6.py`): in stomp footswitch mode,

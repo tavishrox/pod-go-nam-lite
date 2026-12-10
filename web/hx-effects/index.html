@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NAM A2 Lite for HX Effects</title>
+<meta name="description" content="NAM A2 Lite for the Line 6 HX Effects 3.80.0, built in your browser from your own stock firmware file.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column; a hero with the video, then the steps in order, then reference and credits */
+:root {
+  --bg: #e9ebe8; --panel: #f6f7f5; --ink: #1a1d1f; --muted: #5d6468; --rule: #c9cdca;
+  --accent: #c2410c; --accent-ink: #ffffff; --lcd: #13262b; --lcd-ink: #9fe3d6; --warn: #a15c07;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #15181a; --panel: #1d2124; --ink: #e8ebe9; --muted: #9aa3a7; --rule: #343a3e;
+    --accent: #f0782f; --accent-ink: #1a0d05; --lcd: #0c1a1d; --lcd-ink: #8fd9cb; --warn: #e3a447; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px; }
+.wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(34px, 7vw, 56px); font-weight: 800; font-stretch: 85%; line-height: 1; letter-spacing: -0.01em; }
+h2 { font-size: 26px; font-weight: 700; font-stretch: 90%; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.9em; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.lead { color: var(--muted); font-size: 18px; }
+.newpill { display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 2px; padding: 8px 14px; border: 1px solid var(--accent);
+  border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; max-width: 100%; }
+.newpill b { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 2px 9px; font-size: 12px; letter-spacing: .06em; }
+.newpill:hover, .newpill:focus-visible { background: var(--panel); }
+header { display: grid; gap: 14px; }
+.video { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--lcd); border-radius: 10px; overflow: hidden;
+  display: grid; place-items: center; color: var(--lcd-ink); font: 500 15px var(--mono); text-align: center; padding: 16px; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { font: 600 15px/1 var(--body); border-radius: 8px; padding: 13px 18px; text-decoration: none; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+.note { border-left: 3px solid var(--warn); padding: 4px 0 4px 14px; color: var(--muted); }
+.note b { color: var(--ink); }
+section { display: grid; gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.grid > div { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.grid p { color: var(--muted); font-size: 15px; }
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 18px; }
+ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; }
+ol.steps > li::before { content: counter(s); font: 700 16px/34px var(--display); text-align: center; width: 34px; height: 34px;
+  border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); }
+ol.steps > li > div { display: grid; gap: 6px; min-width: 0; }
+ol.steps p { color: var(--muted); }
+pre { margin: 0; overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; font: 13px/1.5 var(--mono); }
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 500 11px/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.builder { display: grid; gap: 10px; }
+.drop { border: 2px dashed var(--rule); border-radius: 10px; padding: 24px 16px; text-align: center; display: grid; gap: 6px;
+  justify-items: center; cursor: pointer; background: var(--panel); }
+.drop:hover, .drop:focus-visible, .drop.over { border-color: var(--accent); outline: none; }
+.drop strong { font-family: var(--display); font-size: 18px; font-stretch: 90%; overflow-wrap: anywhere; }
+.drop span, .small { color: var(--muted); font-size: 14px; }
+.drop.busy { opacity: 0.5; pointer-events: none; }
+.fwstatus { border-radius: 8px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--rule); }
+.fwstatus b { display: block; color: var(--ink); }
+.fwstatus.ok { border-left-color: #2f7d4f; } .fwstatus.bad { border-left-color: #b42318; } .fwstatus.work { border-left-color: var(--accent); }
+.opt { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; cursor: pointer; }
+.opt input { margin-top: 4px; accent-color: var(--accent); }
+.edprev { display: grid; gap: 6px; }
+.edprev img { width: 100%; max-width: 480px; aspect-ratio: 480 / 272; background: #0b0b0b; border-radius: 8px; }
+.edprev span { color: var(--muted); font-size: 13px; }
+.s6info { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; font-size: 14px; color: var(--muted); }
+.s6info p, .s6info ul { margin: 6px 0; }
+.s6info b { color: var(--ink); }
+.kind, .namopts { display: grid; gap: 10px; }
+[hidden] { display: none !important; }
+.kind { padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+button.btn { cursor: pointer; }
+details summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+details pre { margin-top: 8px; max-height: 260px; }
+.trybox { display: grid; gap: 10px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; }
+.trybox ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; display: grid; gap: 4px; }
+.trybox .opt span { color: var(--muted); }
+.bar { height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
+footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 18px; }
+</style>
+<link rel="stylesheet" href="../pod-go/neon.css">
+</head>
+<body>
+<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a href="../pod-go/">POD Go</a><a href="./" aria-current="page">HX Effects</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div></nav>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">HX Effects · firmware 3.80.0</div>
+    <h1>NAM A2 Lite for HX Effects</h1>
+    <p class="lead"><b>HX Effects: NAM A2 Lite</b> from stock HX Effects 3.80.0 · tested on an HX Effects by ToneShift · based on <a href="https://github.com/nocaseguy/hx-stomp-nam-lite">hx-stomp-nam-lite</a> (Derek Bui; HX Effects port by Jerry Chuang and Scott)</p>
+    <div class="cta">
+      <a class="btn" href="../pod-go/converter.html">Convert your captures</a>
+      <a class="btn ghost" href="https://github.com/tavishrox/pod-go-nam-lite/blob/main/docs/research/HX_EFFECTS_NAM.md">HX Effects notes</a>
+      <a class="btn ghost" href="https://github.com/tavishrox/pod-go-nam-lite">Code on GitHub</a>
+    </div>
+    <p class="note"><b>Unofficial and experimental.</b> Not made or supported by Line 6 or Yamaha Guitar Group. Installing modified firmware is at your own risk and may void your warranty. Back up first, and read Recovery below before you start.</p>
+    <p class="note"><b>No Line 6 firmware in this project.</b> This repository and this page contain no Line 6 firmware, code or artwork. Everything that uses Line 6's work is made during the build, on your computer, from the official firmware file you download from Line 6. Nothing you drop here is uploaded.</p>
+  </header>
+
+  <section aria-labelledby="how">
+    <h2 id="how">Setting it up</h2>
+    <ol class="steps">
+      <li><div><h3>Back up and get the stock firmware</h3><p>Back up your presets and IRs with HX Edit. Keep Line 6's official <code>HX_Effects_v3.80.0_0xd97239907.hxf</code> somewhere safe: you build from it, and it is your way back.</p></div></li>
+      <li id="build"><div><h3>Build the NAM firmware</h3>
+        <div class="builder">
+          <div class="s6info" id="hxfxinfo">
+            <p><b>For the HX Effects.</b> Drop Line 6's stock <code>HX_Effects_v3.80.0_0xd97239907.hxf</code> (about 4 MB). NAM A2 Lite appears under <b>Distortion &gt; Mono</b>, in place of Xenomorph Fuzz Mono (presets using that model open NAM instead; Xenomorph Fuzz Stereo stays). Up to three NAM blocks per preset. Captures go in User IR slots with HX Edit, picked with the <b>Model</b> knob; the knob pop-up shows the capture's name. HX Edit shows the block as "Xenomorph Fuzz".</p>
+            <p><b>No run from RAM</b> on the HX Effects: install it with Line 6 Updater. <b>Recovery:</b> hold <b>&gt;</b> while turning it on (update mode) and install the stock file with Line 6 Updater.</p>
+          </div>
+          <label class="drop" id="fwdrop" tabindex="0" for="fwpick">
+            <strong id="fwdroptitle">Drop HX_Effects_v3.80.0_0xd97239907.hxf here</strong>
+            <span id="fwdropsize">or click to choose · about 4 MB · it stays on this computer</span>
+            <span>Always the stock file: every build starts from your own copy of Line 6's file, because their code can't be shared.</span>
+          </label>
+          <input type="file" id="fwpick" accept=".hxf" hidden>
+          <div class="fwstatus" id="fwstatus" role="status" hidden></div>
+          <div class="row" id="fwdone" hidden><a class="btn" id="fwsave" href="#" download>Download firmware</a><button class="btn ghost" id="fwagain" type="button">Build another</button></div>
+          <details id="fwlogbox" hidden><summary>Technical details</summary><pre id="fwlog"></pre></details>
+        </div>
+        <p class="small">The first build downloads the build tools (about 15 MB) and takes 30–90 seconds. Keep this tab open until it finishes. It checks your file's fingerprint first, and at the end compares the result with the build the project tested on that unit: it says <b>Verified</b> only when every byte matches.</p>
+        <details><summary>Prefer the command line?</summary>
+        <pre>python3 build.py HX_Effects_v3.80.0_0xd97239907.hxf</pre>
+        <p class="small">Upstream's build (<code>build.py</code>, <code>tools/effects.py</code>); the result is checked against upstream's pinned MD5 <code>2efb98791581b67116ba82c5ecd30ea2</code>, the same bytes as this page.</p></details></div></li>
+      <li><div><h3>Install with Line 6 Updater</h3><p>Quit HX Edit, open Line 6 Updater, choose <b>Choose File</b> and pick the built file. Don't unplug until it has restarted. Presets and IRs stay.</p></div></li>
+      <li><div><h3>Convert your captures</h3><p>On the <a href="../pod-go/converter.html">converter page</a>: drop in NAM <b>A2 Lite</b> captures (48 kHz) and download the .wav files. Nothing is uploaded. The same <code>.wav</code> files as the POD Go, imported as User IRs in HX Edit.</p></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="recovery">
+    <h2 id="recovery">Recovery</h2>
+    <p><b>HX Effects:</b> turn it off, <b>hold &gt; (the right arrow) while you turn it on</b> (update mode), then install the stock <code>HX_Effects_v3.80.0_0xd97239907.hxf</code> with Line 6 Updater's Choose File. The bootloader is untouched here too.</p>
+  </section>
+
+  <footer>
+    <p>Built on <a href="https://github.com/nocaseguy/hx-stomp-nam-lite">hx-stomp-nam-lite</a> by Derek Bui (HX Stomp, HX Stomp XL, HX Effects); HX Effects port by Jerry Chuang and Scott. <a href="https://www.neuralampmodeler.com">Neural Amp Modeler</a> by Steven Atkinson. GPL-3.0-or-later.</p>
+    <p>No Line 6 firmware, code or artwork is included, and no NAM captures. The HX Effects build was installed and tested on an HX Effects.</p>
+  </footer>
+</div>
+<script>
+// The HX Effects builder: the same firmware-worker.js as the POD Go page (buildHxfx), from ../pod-go/.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var drop = $("fwdrop"), pick = $("fwpick"), st = $("fwstatus"), log = $("fwlog"), logbox = $("fwlogbox");
+  var done = $("fwdone"), save = $("fwsave"), worker = null, url = null;
+  function status(kind, title, text) {
+    st.hidden = false; st.className = "fwstatus " + kind; st.textContent = "";
+    var b = document.createElement("b"); b.textContent = title; st.appendChild(b);
+    if (text) st.appendChild(document.createTextNode(text));
+  }
+  function reset() { drop.classList.remove("busy"); }
+  if (location.protocol === "file:") {
+    status("bad", "Open this page from its web address to build.", " Browsers don't let a page opened as a file run the build. Use https://tavishrox.github.io/pod-go-nam-lite/web/hx-effects/ (it uploads nothing either).");
+    drop.classList.add("busy");
+    return;
+  }
+  function start(buf, name) {
+    if (name && /\.nam$/i.test(name)) { status("bad", "That's a NAM capture, not firmware.", " Captures go on the converter page. Here, drop Line 6's firmware file (it ends in .hxf)."); return; }
+    if (buf.byteLength < 2e6 || buf.byteLength > 20e6) {
+      if (buf.byteLength >= 20e6 && buf.byteLength <= 80e6) status("bad", "That's the POD Go firmware.", " This page needs Line 6's stock HX_Effects_v3.80.0_0xd97239907.hxf. For the POD Go, use the POD Go page (in the menu above).");
+      else status("bad", "That doesn't look like the HX Effects firmware file.", " The stock HX Effects 3.80.0 file is about 4 MB and ends in .hxf.");
+      return;
+    }
+    if (url) { URL.revokeObjectURL(url); url = null; }
+    done.hidden = true; log.textContent = ""; logbox.hidden = false; drop.classList.add("busy");
+    status("work", "Building…", " Starting.");
+    worker = worker || new Worker("../pod-go/firmware-worker.js");
+    worker.onmessage = function (e) {
+      var m = e.data;
+      if (m.type === "progress") status("work", "Building…", " Step " + m.step + " of " + m.of + ": " + m.text);
+      else if (m.type === "log") log.textContent += m.text;
+      else if (m.type === "done") {
+        reset();
+        url = URL.createObjectURL(new Blob([m.bytes], { type: "application/octet-stream" }));
+        save.href = url; save.download = m.file; done.hidden = false;
+        if (m.pinned && m.hxfx) status("ok", "Verified: your HX Effects firmware is ready.", " It is byte for byte the HX Effects NAM A2 Lite build (MD5 " + m.md5 + "), the build installed and tested on an HX Effects. Download it, then install it with Line 6 Updater (Choose File). NAM is under Distortion > Mono.");
+        else status("bad", "Built, but not the tested file.", " Every checksum passed, but the result differs from the tested build (MD5 " + m.md5 + "). That shouldn't happen: please report it before installing.");
+      } else if (m.type === "error") {
+        reset();
+        if (m.text.indexOf("PODGO_FILE") === 0) status("bad", "That's the POD Go firmware.", " This page needs Line 6's stock HX_Effects_v3.80.0_0xd97239907.hxf. For the POD Go, use the POD Go page (in the menu above).");
+        else if (m.text.indexOf("WRONG_HXFX") === 0) status("bad", "This isn't the stock HX Effects 3.80.0 firmware.", " Use Line 6's own HX_Effects_v3.80.0_0xd97239907.hxf, unchanged (not a file built here, and only version 3.80.0). Its fingerprint is " + m.text.split(" ")[1] + ".");
+        else status("bad", "The build stopped.", " Nothing was written. Check your internet connection (the tools download the first time) and try again; the technical details say what happened. " + m.text.slice(0, 300));
+      }
+    };
+    worker.postMessage({ stock: buf, hxfx: true }, [buf]);
+  }
+  function fromFile(f) {
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { start(r.result, f.name); };
+    r.onerror = function () { status("bad", "The file couldn't be read.", " Choose it again; if it's on a USB stick or network drive, copy it to this computer first."); };
+    r.readAsArrayBuffer(f);
+  }
+  window.hxfxBuild = start;                  // for testing: hxfxBuild(arrayBuffer)
+  pick.addEventListener("change", function () { fromFile(pick.files[0]); pick.value = ""; });
+  drop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick.click(); } });
+  ["dragenter", "dragover"].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files[0]) fromFile(e.dataTransfer.files[0]); });
+  $("fwagain").addEventListener("click", function () { done.hidden = true; st.hidden = true; pick.click(); });
+})();
+</script>
+</body>
+</html>
