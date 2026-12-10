@@ -76,7 +76,7 @@ DONORS = {
     'elektrik': ('HD2_AmpLine6Elektrik', 46, 0xda, 'Line 6 Elektrik', ELEKTRIK_LAYOUT),
 }
 DEFAULT_DONOR = 'elektrik'
-MODEL_NAMES = False     # build_podgo.py --model-names: the Model knob shows "<slot> <IR name>" (model_names.py)
+MODEL_NAMES = False     # build_podgo.py sets it (unless --no-model-names): the Model knob shows "<slot> <IR name>" (model_names.py)
 
 
 def use_donor(key):

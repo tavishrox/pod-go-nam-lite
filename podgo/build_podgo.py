@@ -2,11 +2,12 @@
 """Build POD Go 2.50 firmware with NAM A2 Lite in the amp list, on Line 6 Elektrik's identity.
 
     python3 podgo/build_podgo.py POD_Go_v2.50.0_0x6e984472.hxf [-o OUT.hxf] [--no-check]
-        [--donor elektrik|plexi] [--edition] [--splash IMG] [--splash-wireless IMG] [--model-names] [--snapshots6]
+        [--donor elektrik|plexi] [--edition] [--splash IMG] [--splash-wireless IMG] [--no-model-names] [--snapshots6]
 
 --edition: the ToneShift Edition: boot screens with "NAM A2 Edition" lettering (art/nam-a2-edition/, by ToneShift), drawn over the boot screens
 of your own firmware file (no Line 6 artwork is in this repository). --splash IMG: a whole 480x272 image.
---model-names (experimental): the NAM block's Model knob shows the slot and its IR's name (podgo/model_names.py).
+The NAM block's Model knob shows the slot and its IR's name (podgo/model_names.py); --no-model-names leaves it
+as a number.
 --snapshots6 (experimental): hold MODE for six snapshots, 5 and 6 saved with the preset (podgo/snapshots6.py).
   POD Go Edit still shows four: copying a preset in the editor, .pgp export/import and backups drop 5 and 6.
 
@@ -37,16 +38,17 @@ KERNEL_ARGS = ['--mid-sweep', '--podgo', '--plexi', '--static-sdram', '--block32
 OUT_NAME = 'POD_Go_v2.50.0_NAM.hxf'
 OUT_NAME_EDITION = 'POD_Go_v2.50.0_NAM_TS.hxf'          # TS: the ToneShift Edition
 BUILT_MD5_EDITION = '70cfd341bb4bf00422f7ea19c5b49e95'                                    # the --edition build's .hxf
-# --model-names (experimental, podgo/model_names.py): the same builds with the Model knob's names
+# Model-knob names (podgo/model_names.py, on unless --no-model-names): the same builds with the Model knob's names
 BUILT_MD5_NAMES = '2cb121444bfe5e4a9259903b7ea2dc83'
 BUILT_MD5_EDITION_NAMES = '0b27b025a84fc4a6d7af77f72f85d5ea'
 EDITION = {'Splash': ('overlay', os.path.join(ROOT, 'art', 'nam-a2-edition', 'wired.png')),
            'Splash_Wireless': ('overlay', os.path.join(ROOT, 'art', 'nam-a2-edition', 'wireless.png'))}
 
 
-# --snapshots6 (experimental, podgo/snapshots6.py): {(edition, names): MD5}
-BUILT_MD5_SNAP6 = {(False, False): '07c56e5a59181113d9c2c210d88a7d24', (True, False): '3011fce6798ebb916109434415014000',
-                   (False, True): '8ec7f3f0fb7560d6645e75a39b81f2ee', (True, True): '22d63d133a9335f8dcd1078fe4c27f40'}
+# --snapshots6 (experimental, podgo/snapshots6.py, with hybrid mode and per-preset layouts): {(edition, names): MD5}.
+# (True, True) is the build installed and tested on a POD Go Wireless (2026-12-10).
+BUILT_MD5_SNAP6 = {(False, False): '5bf33f8fe1e53f8eccca31f422bdc2eb', (True, False): 'b90cd8183c1b3fb9db0253d0a3c58b5d',
+                   (False, True): 'f3574eefed22f695f9cdeb417f48c7c7', (True, True): '284b022c03b51d0039e64a342072088c'}
 
 
 def pinned_md5(edition, names, snap6=False):
@@ -107,13 +109,14 @@ def main():
     if not a or a[0].startswith('-'):
         sys.exit(__doc__)
     stock = os.path.abspath(a[0])
+    names = '--no-model-names' not in a            # capture names on the Model knob: always, unless asked not to
     md5 = hashlib.md5(open(stock, 'rb').read()).hexdigest()
     if md5 not in STOCK_MD5S:
         sys.exit(f'{stock}: MD5 {md5}, not POD_Go_v2.50.0_0x6e984472.hxf')
     build = os.path.join(ROOT, 'build')
     os.makedirs(build, exist_ok=True)
     out = os.path.abspath(a[a.index('-o') + 1]) if '-o' in a else \
-        os.path.join(build, out_name('--edition' in a, '--model-names' in a, '--snapshots6' in a))
+        os.path.join(build, out_name('--edition' in a, names, '--snapshots6' in a))
     asm = os.path.join(build, 'nam_lite_podgo_b32.asm')
     meter = a[a.index('--meter') + 1] if '--meter' in a else None     # a test image (no check: it plays the meter)
     if meter:
@@ -128,7 +131,7 @@ def main():
                      for opt, name in (('--splash', 'Splash'), ('--splash-wireless', 'Splash_Wireless')) if opt in a})
     image = make_image(data, open(asm).read(), os.path.basename(asm),
                        donor=a[a.index('--donor') + 1] if '--donor' in a else None, splashes=splashes,
-                       model_names='--model-names' in a, snapshots6='--snapshots6' in a)
+                       model_names=names, snapshots6='--snapshots6' in a)
     img_path = os.path.join(build, 'POD_Go_v2.50.0_NAM_A2_Lite.l6ia')
     open(img_path, 'wb').write(image)
     report = run(sys.executable, 'tools/l6ia_verify.py', img_path)
@@ -137,9 +140,8 @@ def main():
     run(sys.executable, 'tools/hxf.py', 'pack', img_path, out, '--donor', stock)
     got = hashlib.md5(open(out, 'rb').read()).hexdigest()
     pinned = None if meter or '--donor' in a or (splashes and splashes != EDITION) else \
-        pinned_md5(bool(splashes), '--model-names' in a, '--snapshots6' in a)
-    tested = ', the project build (experimental options)' if '--model-names' in a or '--snapshots6' in a \
-        else ', the tested build'
+        pinned_md5(bool(splashes), names, '--snapshots6' in a)
+    tested = ', the project build (experimental options)' if '--snapshots6' in a else ', the project build'
     print(f'\nDone: {out} (MD5 {got}' + (tested if got == pinned else
                                          ', NOT the tested build: please report' if pinned else '') + ')')
     print(f'Try it from RAM first: python3 tools/hxf_ram.py run {os.path.relpath(out, ROOT)} --stock {a[0]}')

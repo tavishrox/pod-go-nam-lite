@@ -3,6 +3,21 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-10: Hybrid mode, capture names always on, POD Go Companion
+
+- **Hybrid mode** joins six snapshots (`podgo/snap6/snap6.s`, `podgo/snapshots6.py`): in stomp footswitch mode,
+  hold MODE and the bottom row (▼ A B) selects snapshots 1 2 3 while the top row stays stomps, with snapshot tiles
+  and LED colours and no stomp-tile flash. Per-preset layouts: any of the six switches can be a stomp or snapshot
+  1–6, saved in the preset's six-snapshot store (set from POD Go Companion). The setup page's option is now
+  **Six snapshots and hybrid mode**; "Six snapshots only" carries it too.
+- The NAM build's Model knob always shows the capture's slot and name (`--no-model-names` turns it off); the
+  setup page no longer offers it as an option.
+- New pinned MD5s for every six-snapshot build: `284b022c` (Edition and names: installed and played on a POD Go
+  Wireless), `f3574eef` (names), `b90cd818` (Edition), `5bf33f8f` (neither), `8b430a28` (six only). The plain NAM
+  builds are unchanged.
+- POD Go Companion 0.9.0 for Mac (early test) is on the Releases page; `web/pod-go/companion.html` is its page.
+
+
 ## 2026-11-16: HX Effects on the setup page
 
 - The setup page's builder has a third option, **HX Effects: NAM A2 Lite**: upstream's HX Effects 3.80.0 build

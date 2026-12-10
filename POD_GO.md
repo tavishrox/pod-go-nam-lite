@@ -121,10 +121,10 @@ NAM's.
 | Polarity | Bias X | Inverts the phase above 5.0 |
 | (unused) | Bias | Nothing |
 
-### Capture names on the Model knob (experimental)
+### Capture names on the Model knob
 
-Tick **Show capture names on the Model knob** on the setup page (or `--model-names` on the command line) and
-Model reads as the slot and the IR's name, e.g. **18 Tweed Drive L**, instead of 1.7. Only the text changes: the
+Every NAM build includes them (on the command line, `--no-model-names` leaves them out). Model reads as the slot
+and the IR's name, e.g. **18 Tweed Drive L**, instead of 1.7. Only the text changes: the
 value, the sound, your presets and POD Go Edit are as before. Keep names short: the knob's space is narrow.
 A value in [brackets] is under snapshot control (as on any POD Go knob): handy, since each snapshot can pick
 a different capture.
@@ -315,7 +315,6 @@ Notes and the plan: [docs/research/HX_EFFECTS_NAM.md](docs/research/HX_EFFECTS_N
 
 - **One NAM block per preset**: the POD Go has one amp block.
 - **POD Go Edit** shows the block as Line 6 Elektrik with Elektrik's knob names and DSP figure.
-- **Model shows a number**, not the capture's name (unless you tick the names option).
 - **Six snapshots** (option): POD Go Edit shows four; copying a preset in the editor, .pgp files and backups
   drop 5 and 6.
 - **Input calibration** uses 11.5 dBu at full scale, the Helix family's figure; the POD Go measured

@@ -383,9 +383,9 @@
     var base = null;
     return r.map(function (m) {
       var idx = m.keys().next().value, info = m.get(idx);
-      if (info instanceof Map) return { index: idx, name: text(info.get(K.NAME) || new Uint8Array(0)) };
+      if (info instanceof Map) return { index: idx, number: idx, name: text(info.get(K.NAME) || new Uint8Array(0)) };
       if (base === null) base = idx;
-      return { index: idx - base, name: info instanceof Uint8Array ? text(info) : String(info == null ? "" : info) };
+      return { index: idx - base, number: idx, name: info instanceof Uint8Array ? text(info) : String(info == null ? "" : info) };
     });
   };
   PodGo.prototype.select = async function (preset, setlist) {

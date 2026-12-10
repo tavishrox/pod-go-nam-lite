@@ -1,6 +1,6 @@
 """The NAM block's Model knob shows the slot and its IR's name ("4 Mesa JP2C") instead of 0.3.
 
-Two parts (build_podgo.py --model-names):
+Two parts (on in every build_podgo.py build; --no-model-names leaves them out):
   Entry 3: the Model knob's displayType becomes 'dynamicList' (stock: only IR Select has it, an int
            knob). The knob stays a float 0..1 for the DSP and for POD Go Edit; only the text changes.
   Entry 0: the value formatter (0x28cc8f20) picks its float text by display type through a TBH table

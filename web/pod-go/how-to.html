@@ -112,7 +112,7 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
     <li><a href="#convert">Convert your captures</a></li>
     <li><a href="#import">Put a capture on the POD Go</a></li>
     <li><a href="#play">Set up a preset and play</a></li>
-    <li><a href="#six">Six snapshots (optional)</a></li>
+    <li><a href="#six">Six snapshots and hybrid mode (optional)</a></li>
     <li><a href="#recover">Going back to normal (recovery)</a></li>
     <li><a href="#help">Getting help</a></li>
     <li><a href="#links">All the links</a></li>
@@ -175,11 +175,10 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
     <li><div>
       <p>At the top, <b class="ui">NAM A2 Lite</b> is chosen. (<b class="ui">Six snapshots only</b> builds stock 2.50 with
         six snapshots and nothing else: no NAM. Choose it if that's all you want; the options below then hide.)</p>
-      <p>Choose your options (all optional; leave them unticked for the plain build):</p>
+      <p>Every NAM build shows the capture's slot and name on the Model knob (say, "4 Mesa JP2C" instead of 0.3). Choose your options (all optional; leave them unticked for the plain build):</p>
       <ul>
         <li><b class="ui">ToneShift Edition</b>: adds the "NAM A2 Edition" lettering to the POD Go's boot screen.</li>
-        <li><b class="ui">Show capture names on the Model knob</b> (experimental): the Model knob shows, say, "4 Mesa JP2C" instead of 0.3.</li>
-        <li><b class="ui">Six snapshots</b> (experimental): hold MODE for snapshots 1 to 6 on the footswitches, with coloured tiles (step 9).</li>
+        <li><b class="ui">Six snapshots and hybrid mode</b> (experimental): hold MODE for snapshots 1 to 6 on the footswitches, with coloured tiles, or in stomp mode for stomps and snapshots together (step 9).</li>
       </ul>
     </div></li>
     <li><div><p>Drag <code>POD_Go_v2.50.0_0x6e984472.hxf</code> from your Downloads folder onto the box that says
@@ -329,8 +328,8 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
 </section>
 
 <section id="six">
-  <h2><span class="n">9</span> Six snapshots (optional)</h2>
-  <p>Only if you ticked <b class="ui">Six snapshots</b> (or chose <b class="ui">Six snapshots only</b>) in step 3.</p>
+  <h2><span class="n">9</span> Six snapshots and hybrid mode (optional)</h2>
+  <p>Only if you ticked <b class="ui">Six snapshots and hybrid mode</b> (or chose <b class="ui">Six snapshots only</b>) in step 3.</p>
   <ol class="steps">
     <li><div><p>Set the footswitches to snapshot mode as usual, then <b>hold <kbd>MODE</kbd></b> (top right). The screen
       shows six tiles: <b>bottom row 1 2 3, top row 4 5 6</b>. Bank Up and Bank Down become snapshots 4 and 1.</p></div></li>
@@ -338,6 +337,16 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
       <b>save while on each snapshot you change</b>, as with the stock four.</p></div></li>
     <li><div><p><b>Hold <kbd>MODE</kbd> again</b> for the normal footswitches and banks. Snapshots 5 and 6 stay in the
       preset; with six snapshots off you reach them only by MIDI (CC69 values 4 and 5).</p></div></li>
+  </ol>
+  <h3>Hybrid mode: stomps and snapshots together</h3>
+  <ol class="steps">
+    <li><div><p>Set the footswitches to <b>stomp</b> mode as usual, then <b>hold <kbd>MODE</kbd></b>. The top row
+      (<b>▲ C D</b>) stays stomps; the bottom row (<b>▼ A B</b>) now selects <b>snapshots 1 2 3</b>, with snapshot tiles
+      and LED colours.</p></div></li>
+    <li><div><p><b>Hold <kbd>MODE</kbd> again</b> for normal stomp mode. Snapshot mode keeps its own MODE hold for six
+      snapshots.</p></div></li>
+    <li><div><p>Want a different mix? In <a href="companion.html">POD Go Companion</a>'s footswitch panel, choose
+      <b>Hybrid</b> and set each of the six switches to a stomp or a snapshot (1&ndash;6). It's saved with the preset.</p></div></li>
   </ol>
   <h3>Coloured tiles</h3>
   <p>Each snapshot's tile takes the snapshot's LED colour, exactly as stomp mode shows a block of that colour: the deeper

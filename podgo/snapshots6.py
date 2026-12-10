@@ -39,7 +39,7 @@ HOOKS = ('sel_hook', 'reset_hook', 'st_feac', 'st_fa6c', 'ser_hook', 'des_hook',
          'wrap_7944', 'wrap_8040', 'wrap_8240', 'wrap_84a8',
          'fs_hook', 'draw_hook', 'cur_virt', 'vname', 'mask_stub', 'rec_hook', 'idx_hook', 'open_hook',
          'sh_fs', 'sh_x', 'sh_y', 'sh_tx', 'sh_ty', 'sh_img', 'sh_snap', 'sh_c2t', 'sh_sel',
-         'cur_true', 'vcolor', 'sh_led', 'icon_n', 'icon_r', 'app_dec', 'app_rd')
+         'cur_true', 'vcolor', 'sh_led', 'icon_n', 'icon_r', 'app_dec', 'app_rd', 'led_on_hook', 'led_rgb_hook', 'img_set_lock', 'img_show_lock', 'img_pos_lock', 'txt_set_lock', 'txt_show_lock', 'txt_color_lock', 'txt_pos_lock', 'txt_style_lock')
 IMG_DIR = os.path.join(ROOT, 'build', 'snap6_img')   # tile images from the user's firmware (snap6_ui.py)
 # step (c): b.w / bl to a hook {address: (symbol, stock bytes, bl?)}
 UI_JUMPS = {0x28cae5bc: ('fs_hook', 'f0b50c46', False),    # footswitch events
@@ -55,7 +55,17 @@ UI_JUMPS = {0x28cae5bc: ('fs_hook', 'f0b50c46', False),    # footswitch events
             0x28cac29e: ('vcolor', '0cf0f9fa', True),
             0x28c9b246: ('cur_true', '1df089fd', True),    # top-right icon: the current one (bl 0x28cb8d5c)
             0x28c9b98e: ('cur_true', '1df0e5f9', True),
-            0x28c9c5c8: ('cur_true', '1cf0c8fb', True)}
+            0x28c9c5c8: ('cur_true', '1cf0c8fb', True),
+            0x28c7f778: ('led_on_hook', '08281bd8', False),   # hybrid: LED on / off
+            0x28c7f6f0: ('led_rgb_hook', '10b582b0', False),  # hybrid: LED colour
+            0x28c7df34: ('img_set_lock', '30b50446', False),
+            0x28c7e05c: ('img_show_lock', '38b50446', False),
+            0x28c7df90: ('img_pos_lock', '30b50446', False),
+            0x28c7e2ac: ('txt_set_lock', '70b50446', False),
+            0x28c7e518: ('txt_show_lock', '38b50446', False),
+            0x28c7e3e8: ('txt_color_lock', '38b50446', False),
+            0x28c7e370: ('txt_pos_lock', '30b50446', False),
+            0x28c7e418: ('txt_style_lock', 'f0b50446', False)}   # hybrid: bottom-row tiles locked
 UI_BYTES = {0x28cac280: ('042c', '062c')}               # snapshot LEDs: loop over six (cmp r4, #4 -> #6)
 # literal pool words of the screen / snapshot-switch code pointing at tables: {address: (symbol, stock word)}
 UI_POOLS = {0x28c9a9e8: ('sh_y', 0x28ce11f4), 0x28c9aa00: ('sh_x', 0x28ce11dc), 0x28c9aa0c: ('sh_tx', 0x28ce1224),
@@ -81,7 +91,7 @@ STOCK = {SELECT: '2de9f04f', RESET: '2de9f043', CC69_CMP: '032c', SER: '2de9f04f
          **{va: struct.pack('<I', w).hex() for va, (_, w) in APP_PTRS.items()}}
 STOCK_MD5 = 'e0ea3e1ed32f0f353b79f6ad39631838'
 OUT_NAME = 'POD_Go_v2.50.0_6Snap.hxf'                   # six snapshots on stock, nothing else (the page's "only" choice)
-BUILT_MD5 = 'e96852fe987acd896ca16bddfc3ea868'                                      # that build's .hxf: web/pod-go/firmware-worker.js compares
+BUILT_MD5 = '8b430a283861ef6a1cc7b7d632d1c604'                                      # that build's .hxf: web/pod-go/firmware-worker.js compares
 
 
 def assemble(stock, debug=True):

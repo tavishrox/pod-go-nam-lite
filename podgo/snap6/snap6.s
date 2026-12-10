@@ -275,6 +275,8 @@ reset_hook:
         strb    r3, [r2, #1]
         strb    r3, [r2, #2]
         strb    r3, [r2, #3]
+        ldr     r2, =lay
+        strb    r3, [r2, #6]            @ no layout (▼ A B = 1 2 3) until one is read
         push.w  {r4-r9, lr}             @ the stock first instruction
         ldr.w   pc, =RESET_BODY + 1
 
@@ -283,7 +285,7 @@ reset_hook:
 @ ---- step (b): snapshots 5 and 6 saved with the preset -------------------------------------------
 @ Only when a preset is written to the unit's own store (the two bl's in 0x28c95fb4 / 0x28c960e0 go
 @ through st_feac / st_fa6c, which set `storing`), the snapshot section becomes
-@   (0a) 87 0e c5 LL LL  holder mask 00 00  [records] 0a 86 06 ...
+@   (0a) 87 0e c5 LL LL  holder mask flags 00  [records] [layout: 6 bytes, when flags bit 0] 0a 86 06 ...
 @ a valid MessagePack map(7) {14: bin, 6: ..}: the bin ends with a copy of the key byte 0a and the stock
 @ serializer's own map(6) header 86. The loaders hand the reader the section from its key byte 0a on, so
 @ the stock reader is given the bytes from our 0a: `0a 86 06 ..`, and never sees key 14.
@@ -377,12 +379,17 @@ ser_hook:
         blo     5b
         ldr     r3, =dbg
         strb    r2, [r3, #3]            @ DEBUG n
-        cmp     r2, #0
+        ldr     r3, =lay
+        ldrb    r3, [r3, #6]            @ the preset has a hybrid layout
+        orrs    ip, r2, r3
         beq     9f                      @ nothing to keep: stock bytes
         mov     r8, r1                  @ mask
-        movw    r3, #RECSZ
-        muls    r2, r3, r2
-        adds    r2, #6                  @ L = 4 + n*RECSZ + 2 (our 0x0a, the stock 0x86)
+        movw    ip, #RECSZ
+        mul     r2, ip, r2
+        adds    r2, #6                  @ L = 4 + n*RECSZ (+ 6 layout) + 2 (our 0x0a, the stock 0x86)
+        cmp     r3, #0
+        it      ne
+        addne   r2, #6
         movs    r3, #0x87
         strb    r3, [sp]
         movs    r3, #0x0e
@@ -398,16 +405,19 @@ ser_hook:
         movlo   r3, #3
         strb    r3, [sp, #5]            @ holder
         strb    r1, [sp, #6]            @ mask
-        movs    r3, #0
-        strb    r3, [sp, #7]
+        ldr     r3, =lay
+        ldrb    r3, [r3, #6]
+        strb    r3, [sp, #7]            @ flags: bit 0 = a layout follows the records
         ldrd    r0, r3, [r5]
         mov     r1, sp
         movs    r2, #8
         blx     r3
+        movs    r3, #0
+        strb    r3, [sp, #7]
         ldrd    r0, r3, [r5]
         mov     r1, sp
         adds    r1, #7
-        movs    r2, #1                  @ the 4th state byte (0)
+        movs    r2, #1                  @ the 4th header byte (0)
         blx     r3
         movs    r7, #0                  @ i
 7:      lsr     r3, r8, r7
@@ -421,7 +431,13 @@ ser_hook:
 8:      adds    r7, #1
         cmp     r7, #3
         blo     7b
-        movs    r3, #0x0a               @ a copy of the key byte, so the stock reader can be handed 0a 86 ..
+        ldr     r1, =lay
+        ldrb    r3, [r1, #6]
+        cbz     r3, 10f
+        ldrd    r0, r3, [r5]
+        movs    r2, #6                  @ the layout
+        blx     r3
+10:     movs    r3, #0x0a               @ a copy of the key byte, so the stock reader can be handed 0a 86 ..
         strb    r3, [sp]
         ldrd    r0, r3, [r5]
         mov     r1, sp
@@ -603,6 +619,10 @@ des_hook:
         tst     ip, #1
         it      ne
         addne   r2, r3
+        ldrb    r10, [r5, #8]           @ flags: bit 0 = a hybrid layout (6 bytes) after the records
+        tst     r10, #1
+        it      ne
+        addne   r2, #6
         cmp     r2, r7
         bne     9f
         adds    r0, r4, #4
@@ -629,7 +649,19 @@ des_hook:
 5:      add     r9, r9, #1
         cmp     r9, #3
         blo     4b
-        adds    r0, r4, #4
+        ldr     r3, =lay                @ the layout, or none
+        movs    r0, #0
+        strb    r0, [r3, #6]
+        tst     r10, #1
+        beq     7f
+6:      ldrb    r1, [r5, r0]
+        strb    r1, [r3, r0]
+        adds    r0, #1
+        cmp     r0, #6
+        blo     6b
+        movs    r0, #1
+        strb    r0, [r3, #6]
+7:      adds    r0, r4, #4
         ldr     ip, =UNLOCK + 1
         blx     ip
         ldr     r3, =dbg
@@ -779,10 +811,10 @@ mirror: orr     ip, ip, #1
         .equ SNAP_LEDS,   0x28cac230     @ snapshot-mode LEDs
         .equ GET_COLOR,   0x28cb8894     @ (mgr, idx): record + 0x27c, the snapshot's colour
         .equ ENT8_0,      0x1000
-        .global fs_hook, draw_hook, cur_virt, cur_true, vcolor, vname, mask_stub, rec_hook, idx_hook, open_hook
+        .global led_on_hook, led_rgb_hook, fs_hook, draw_hook, cur_virt, cur_true, vcolor, vname, mask_stub, rec_hook, idx_hook, open_hook
 
 @ is the footswitch mode snapshots? The footswitch page's state (0x2811ec58: made with its handler 0x28cae5bc at
-@ 0x28c5faf6, which gets it as r1) byte +0x3c: 1 stomp, 2 snapshot, 3 preset (0x28cae74e picks the handler by it).
+@ 0x28c5faf6, which gets it as r1) byte +0x3c: 0 stomp (seen 2026-12-09), 2 snapshot, 3 preset (0x28cae74e picks the handler by it).
 @ r0 = 1 or 0. (Setting 0x14, read first, is "Snapshot Mode Switches"; 0x28121948 + 0x3c is not the mode.)
         .equ FS_STATE,    0x2811ec58
         .thumb_func
@@ -854,10 +886,20 @@ fs_hook:
         cmp     r7, #4                  @ MODE held: six mode on / off, once per hold
         bne     2f
         ldrb    r0, [r8, #2]
-        cbnz    r0, swallow
+        cmp     r0, #0
+        bne     swallow
         movs    r0, #1
         strb    r0, [r8, #2]
-        ldrb    r0, [r8]
+        ldr     r0, =FS_STATE           @ stomp footswitch mode (0, seen on the unit): hybrid on / off instead
+        ldrb    r0, [r0, #0x3c]
+        cmp     r0, #0
+        bne     6f
+        ldrb    r0, [r8, #3]
+        eor     r0, r0, #1
+        strb    r0, [r8, #3]
+        bl      hyb_refresh
+        b       swallow
+6:      ldrb    r0, [r8]
         eor     r0, r0, #1
         strb    r0, [r8]
         cbnz    r0, 3f
@@ -870,18 +912,49 @@ fs_hook:
         ldr     ip, =REFRESH + 1
         blx     ip
         bl      fs_is_snap
-        cbz     r0, swallow
+        cmp     r0, #0
+        beq     swallow
         ldr     ip, =SNAP_LEDS + 1
         blx     ip
         b       swallow
 2:      cmp     r7, #2                  @ its release after a hold
         bne     pass
         ldrb    r0, [r8, #2]
-        cbz     r0, pass
+        cmp     r0, #0
+        beq     pass
         movs    r0, #0
         strb    r0, [r8, #2]
         b       swallow
-4:      ldrb    r0, [r8]                @ Bank Up / Down in six mode, snapshot footswitch mode
+4:      ldrb    r0, [r8, #3]            @ hybrid (stomp footswitch mode): switches the layout makes snapshots
+        cbz     r0, 7f
+        ldr     r0, =FS_STATE
+        ldrb    r0, [r0, #0x3c]
+        cmp     r0, #0
+        bne     7f
+        subs    r0, r6, #0x0c           @ ▲ C D: switches 0 1 2
+        cmp     r0, #2
+        bls     11f
+        subs    r0, r6, #0x0d           @ ▼ A B (0x10..0x12): switches 3 4 5
+        cmp     r0, #3
+        blo     7f
+        cmp     r0, #5
+        bhi     7f
+11:     bl      lay_get
+        subs    r5, r0, #1              @ its snapshot 0..5, or -1: a stomp
+        bmi     7f
+        cmp     r7, #1                  @ press selects; release and hold do nothing
+        bne     swallow
+        bl      hyb_cur
+        cmp     r0, r5                  @ the current one again: no select (stock redraws that switch as a stomp)
+        beq     8f
+        ldr     ip, =GET_MGR + 1
+        blx     ip
+        mov     r1, r5
+        ldr     ip, =SELECT + 1
+        blx     ip
+8:      bl      hyb_refresh
+        b       swallow
+7:      ldrb    r0, [r8]                @ Bank Up / Down in six mode, snapshot footswitch mode
         cbz     r0, pass
         cmp     r6, #0x0c
         beq     5f
@@ -906,6 +979,351 @@ pass:   pop     {r0, r1, r4-r8, lr}
         mov     r4, r1
         ldr.w   pc, =FS_BODY + 1
 
+@ ---- hybrid mode (stomp footswitch mode, MODE held): ▼ A B select snapshots 1 2 3 -------------------------
+        .equ IMG_SET,     0x28c7df34     @ (image object, image id)
+        .equ TXT_POS,     0x28c7e370     @ (text, x, y)
+        .equ TXT_SHOW,    0x28c7e518     @ (text, 0/1)
+        .equ TXT_STYLE,   0x28c7e418     @ (text, 1): as the snapshot tiles' names
+        .equ TXT_COLOR,   0x28c7e3e8     @ (text, 0x00RRGGBB)
+        .equ TXT_SET,     0x28c7e2ac     @ (text, char *, length)
+        .equ STRLEN,      0x28c70440
+        .equ LED_ON,      0x28c7f778     @ (led, 0 off / 1 on)
+        .equ LED_RGB,     0x28c7f6f0     @ (led, 0x..RRGGBB)
+        .equ LED_OBJ,     0x28c5e85c
+        .equ LED_COLOUR,  0x28cb0b84     @ (LED_OBJ(), colour 1..11, bright 1 / dim 0): RGB
+        .equ LED_AUTO,    0x28ce23fc     @ word: the current snapshot's LED when its colour is Auto
+        .equ SETTING,     0x28c61754     @ (id, out[8]): out[4] the value
+        .equ FS_LEDS,     0x28cac7c8     @ (FS_STATE, 0): all footswitch LEDs for the mode
+
+@ hybrid now? (hybrid on and the stomp footswitch mode) r0 = 1 or 0. Clobbers r0, r3.
+        .thumb_func
+hyb_now:
+        ldr     r3, =six
+        ldrb    r0, [r3, #3]
+        cbz     r0, 1f
+        ldr     r0, =FS_STATE
+        ldrb    r0, [r0, #0x3c]
+        cmp     r0, #0
+        ite     eq
+        moveq   r0, #1
+        movne   r0, #0
+1:      bx      lr
+
+@ the hybrid layout for switch r0 (0..2 ▲ C D, 3..5 ▼ A B): 0 a stomp, 1..6 snapshot 1..6. The preset's own
+@ (lay, saved in key 14 with flag bit 0 of the header's third byte), else ▼ A B = 1 2 3. Clobbers r3, ip.
+        .thumb_func
+lay_get:
+        ldr     r3, =lay
+        ldrb    ip, [r3, #6]
+        cmp     ip, #0
+        beq     1f
+        ldrb    r0, [r3, r0]
+        cmp     r0, #6
+        it      hi
+        movhi   r0, #0
+        bx      lr
+1:      subs    r0, #2
+        cmp     r0, #1
+        it      lt
+        movlt   r0, #0
+        bx      lr
+
+@ the true current snapshot 0..5 (slot 4 as the one it holds). Clobbers r0-r3, ip.
+        .thumb_func
+hyb_cur:
+        push    {r4, lr}
+        ldr     ip, =GET_MGR + 1
+        blx     ip
+        bl      cur_true
+        pop     {r4, pc}
+
+@ r0 = LED: 1 if hybrid owns it now (LEDs 2..7 are switches 0..5). Clobbers r1-r3, ip.
+        .thumb_func
+led_mine:
+        push    {r4, lr}
+        subs    r4, r0, #2
+        bl      hyb_now
+        cbz     r0, 1f
+        mov     r0, r4
+        bl      lay_get
+        cmp     r0, #0
+        it      ne
+        movne   r0, #1
+1:      pop     {r4, pc}
+
+@ six mode or hybrid now: snapshots 4-6 have their own colours. Clobbers r0, r3.
+        .thumb_func
+six_or_hyb:
+        push    {r4, lr}
+        bl      six_now
+        cbnz    r0, 1f
+        bl      hyb_now
+1:      pop     {r4, pc}
+
+@ redraw the footswitch screen and the LEDs (after a hybrid select or the MODE hold)
+        .thumb_func
+hyb_refresh:
+        push    {r4, lr}
+        ldr     ip, =UI_OBJ + 1
+        blx     ip
+        ldr     ip, =UI_DRAW + 1
+        blx     ip
+        ldr     ip, =REFRESH + 1
+        blx     ip
+        ldr     r0, =FS_STATE
+        movs    r1, #0
+        ldr     ip, =FS_LEDS + 1
+        blx     ip
+        bl      hyb_leds
+        pop     {r4, pc}
+
+@ While hybrid is on, the stock code can't change the bottom row's tiles (no stomp flash on a snapshot change):
+@ the screen's widget calls (b.w at their entries) leave its objects alone; hyb_tiles uses the *_raw entries.
+@ Objects: the screen 0x28121948 (UI_OBJ) + images 0x864..0x8d0, texts 0xab0..0xb40, 0xd28..0xdb8, 0xfa0..0x1030.
+        .equ UI_BASE,     0x28121948
+        .equ IMG_SHOW,    0x28c7e05c     @ (image object, 0/1)
+        .equ IMG_POS,     0x28c7df90     @ (image object, x, y)
+@ r0 = object: r0 = 1 if it belongs to a tile the layout makes a snapshot and hybrid is on. Clobbers r1-r3, ip.
+        .thumb_func
+tile_locked:
+        push    {r4, lr}
+        ldr     r1, =UI_BASE
+        subs    r1, r0, r1
+        subw    r2, r1, #0x7f8          @ images: 36 bytes a tile
+        movs    r3, #36
+        cmp     r2, #216
+        blo     1f
+        movs    r3, #48                 @ texts: 48 bytes a tile
+        subw    r2, r1, #0xa20
+        cmp     r2, #288
+        blo     1f
+        subw    r2, r1, #0xc98
+        cmp     r2, #288
+        blo     1f
+        subw    r2, r1, #0xf10
+        cmp     r2, #288
+        blo     1f
+        movs    r0, #0
+        pop     {r4, pc}
+1:      udiv    r4, r2, r3              @ the tile 0..5
+        bl      hyb_now
+        cbz     r0, 2f
+        mov     r0, r4
+        bl      lay_get
+        cmp     r0, #0
+        it      ne
+        movne   r0, #1
+2:      pop     {r4, pc}
+
+        .macro  LOCKED name, addr, regs
+        .thumb_func
+        .global \name\()_lock
+        .type \name\()_lock, %function
+\name\()_lock:
+        push    {r0-r4, lr}
+        bl      tile_locked
+        mov     ip, r0
+        pop     {r0-r4, lr}
+        cmp     ip, #0
+        it      ne
+        bxne    lr
+        .thumb_func
+\name\()_raw:
+        push    {\regs}                @ the stock first two instructions
+        mov     r4, r0
+        ldr.w   pc, =\addr + 5
+        .endm
+        LOCKED  img_set,   IMG_SET,   "r4, r5, lr"
+        LOCKED  img_show,  IMG_SHOW,  "r3, r4, r5, lr"
+        LOCKED  img_pos,   IMG_POS,   "r4, r5, lr"
+        LOCKED  txt_set,   TXT_SET,   "r4, r5, r6, lr"
+        LOCKED  txt_show,  TXT_SHOW,  "r3, r4, r5, lr"
+        LOCKED  txt_color, TXT_COLOR, "r3, r4, r5, lr"
+        LOCKED  txt_pos,   TXT_POS,   "r4, r5, lr"
+        LOCKED  txt_style, TXT_STYLE, "r4, r5, r6, r7, lr"
+
+@ the tiles the layout makes snapshots, drawn as snapshot tiles after the stock stomp draw: r0 = the screen object.
+@ Tile t (= switch t: 0..2 top row, 3..5 bottom): image object +0x7f8 + 36t, texts +0xa20 / +0xc98 / +0xf10 + 48t
+@ (stomp uses all three; the snapshot screen names a tile with the last). Images: the six view's tile for that
+@ snapshot (154 px, in its LED colour; x 5/164/323 as stomp). Name at y 149 (top row) or 219 (bottom).
+        .thumb_func
+hyb_tiles:
+        push    {r4-r10, lr}
+        mov     r4, r0
+        bl      hyb_cur
+        mov     r8, r0                  @ the current snapshot, 0..5
+        movs    r5, #0                  @ switch = tile
+1:      mov     r0, r5
+        bl      lay_get
+        subs    r9, r0, #1              @ its snapshot, or -1: a stomp tile, left as stock drew it
+        bmi     8f
+        movs    r0, #48
+        mla     r7, r0, r5, r4
+        add     r0, r7, #0xa20
+        movs    r1, #0
+        bl      txt_show_raw
+        addw    r0, r7, #0xc98
+        movs    r1, #0
+        bl      txt_show_raw
+        movs    r0, #36
+        mla     r10, r0, r5, r4
+        add     r10, r10, #0x7f8
+        mov     r0, r10
+        movs    r1, #1
+        bl      img_show_raw
+        mov     r0, r10                 @ placed here: the stock code may have left it at the snapshot
+        ldr     r1, =six_x              @ screen's x (5/123/302, 0x28ce11dc); stomp y 111/181 (0x28ce11f4)
+        ldr     r1, [r1, r5, lsl #2]
+        movs    r2, #181
+        cmp     r5, #3
+        it      lo
+        movlo   r2, #111
+        bl      img_pos_raw
+        mov     r0, r10
+        addw    r1, r9, #IMG_ID0
+        cmp     r9, r8
+        it      eq
+        addeq   r1, r1, #6              @ selected
+        bl      img_set_raw
+        add     r7, r7, #0xf10          @ the name
+        mov     r0, r7
+        ldr     r1, =six_tx
+        ldr     r1, [r1, r5, lsl #2]
+        movs    r2, #219
+        cmp     r5, #3
+        it      lo
+        movlo   r2, #149
+        bl      txt_pos_raw
+        mov     r0, r7
+        movs    r1, #1
+        bl      txt_show_raw
+        mov     r0, r7
+        movs    r1, #1
+        bl      txt_style_raw
+        mov     r0, r7
+        mvn     r1, #0xff000000         @ white; dark on the selected tile, as stock
+        cmp     r9, r8
+        it      eq
+        moveq   r1, #0
+        bl      txt_color_raw
+        ldr     ip, =GET_MGR + 1
+        blx     ip
+        mov     r1, r9
+        bl      vname                   @ 4-6 from slot 4 or the store
+        mov     r6, r0
+        ldr     ip, =STRLEN + 1
+        blx     ip
+        mov     r2, r0
+        mov     r1, r6
+        mov     r0, r7
+        bl      txt_set_raw
+8:      adds    r5, #1
+        cmp     r5, #6
+        blo     1b
+        bl      hyb_leds
+        pop     {r4-r10, pc}
+
+@ the LEDs of the switches the layout makes snapshots (LED = switch + 2), while hybrid is on, lit as the
+@ snapshot LEDs (0x28cac230) light them: current bright (Auto: the word at LED_AUTO), others dim by colour, or off
+@ for Auto or when setting 25 is 0. The stock code can't change those LEDs meanwhile (led_on_hook / led_rgb_hook).
+        .thumb_func
+hyb_leds:
+        push    {r4-r10, lr}
+        sub     sp, #16
+        bl      hyb_now
+        cmp     r0, #0
+        beq     9f
+        bl      hyb_cur
+        mov     r7, r0
+        movs    r4, #0                  @ switch
+1:      mov     r0, r4
+        bl      lay_get
+        subs    r9, r0, #1              @ its snapshot
+        bmi     8f
+        ldr     ip, =GET_MGR + 1
+        blx     ip
+        mov     r1, r9
+        bl      vcolor                  @ 4-6 from slot 4 or the store
+        mov     r5, r0                  @ colour
+        adds    r6, r4, #2              @ LED
+        cmp     r9, r7
+        bne     3f
+        cbnz    r5, 2f
+        ldr     r1, =LED_AUTO           @ current, Auto
+        ldr     r1, [r1]
+        b       5f
+2:      movs    r8, #1                  @ current: bright
+        b       4f
+3:      cbz     r5, 6f                  @ not current: Auto is off
+        mov     r1, sp
+        movs    r0, #25
+        ldr     ip, =SETTING + 1
+        blx     ip
+        ldr     r0, [sp, #4]
+        cbz     r0, 6f                  @ dim LEDs off
+        mov     r8, #0
+4:      ldr     ip, =LED_OBJ + 1
+        blx     ip
+        mov     r2, r8
+        mov     r1, r5
+        ldr     ip, =LED_COLOUR + 1
+        blx     ip
+        bic     r1, r0, #0xff000000
+5:      mov     r0, r6
+        bl      led_rgb_raw
+        mov     r0, r6
+        movs    r1, #1
+        b       7f
+6:      mov     r0, r6
+        movs    r1, #0
+7:      bl      led_on_raw
+8:      adds    r4, #1
+        cmp     r4, #6
+        blo     1b
+9:      add     sp, #16
+        pop     {r4-r10, pc}
+
+@ the LED calls (b.w at their entries): (led, 0 off / 1..3) and (led, RGB). In hybrid, the LEDs of the layout's
+@ snapshot switches are left alone.
+        .thumb_func
+        .type led_on_hook, %function
+led_on_hook:
+        cmp     r0, #2
+        blo     led_on_raw
+        cmp     r0, #7
+        bhi     led_on_raw
+        push    {r0, r1, r3, lr}
+        bl      led_mine
+        mov     r2, r0
+        pop     {r0, r1, r3, lr}
+        cbz     r2, led_on_raw
+        bx      lr
+        .thumb_func
+led_on_raw:
+        cmp     r0, #8                  @ the stock first two instructions
+        bhi     1f
+        ldr.w   pc, =LED_ON + 5
+1:      bx      lr
+
+        .thumb_func
+        .type led_rgb_hook, %function
+led_rgb_hook:
+        cmp     r0, #2
+        blo     led_rgb_raw
+        cmp     r0, #7
+        bhi     led_rgb_raw
+        push    {r0, r1, r3, lr}
+        bl      led_mine
+        mov     r2, r0
+        pop     {r0, r1, r3, lr}
+        cbz     r2, led_rgb_raw
+        bx      lr
+        .thumb_func
+led_rgb_raw:
+        push    {r4, lr}                @ the stock first two instructions
+        sub     sp, #8
+        ldr.w   pc, =LED_RGB + 5
+
 @ the footswitch screen: fill the sh_ tables, then the stock draw
         .thumb_func
         .type draw_hook, %function
@@ -922,6 +1340,8 @@ draw_hook:
         ldr     r0, =FS_STATE
         ldrb    r0, [r0, #0x3c]
         strb    r0, [r3, #114]
+        ldrb    r0, [r4, #3]            @ [116] hybrid
+        strb    r0, [r3, #116]
         adds    r3, #115                @ [115] draws, mod 256
         ldrb    r0, [r3]
         adds    r0, #1
@@ -962,6 +1382,19 @@ draw_hook:
         cmp     r2, #4
         blo     7b
 9:      pop     {r0-r6, lr}
+        push    {r0, r1, r2, lr}
+        bl      hyb_now
+        cbz     r0, 10f
+        ldr     r0, [sp]                @ hybrid: the stock draw, then the bottom row as snapshots
+        bl      stock_draw
+        str     r0, [sp, #4]
+        ldr     r0, [sp]
+        bl      hyb_tiles
+        ldr     r0, [sp, #4]
+        add     sp, #12
+        pop     {pc}
+10:     pop     {r0, r1, r2, lr}
+stock_draw:
         push.w  {r4-r11, lr}            @ the stock first instruction
         ldr.w   pc, =DRAW_BODY + 1
 
@@ -1009,7 +1442,7 @@ cur_true:
 vcolor: cmp     r1, #3
         blo     3f
         push    {r0, r1, r4, lr}
-        bl      six_now
+        bl      six_or_hyb
         mov     r4, r0
         pop     {r0, r1}
         cbnz    r4, 1f
@@ -1252,7 +1685,8 @@ ff_nop: movs    r0, #0
         .align  2
 ff_vt:  .word   ff_read, ff_nop, ff_seek, ff_nop
 ffile:  .word   ff_vt, 0
-six:    .byte   0, 0, 0, 0              @ six mode, six mode on this screen, MODE hold seen
+six:    .byte   0, 0, 0, 0              @ six mode, six mode on this screen, MODE hold seen, hybrid
+lay:    .byte   0, 0, 0, 0, 0, 0, 0, 0  @ hybrid layout per switch (0 stomp, 1-6 snapshot), then: the preset has one
 defnames: .asciz "SNAPSHOT 4\0"
         .asciz  "SNAPSHOT 5\0"
         .asciz  "SNAPSHOT 6\0"

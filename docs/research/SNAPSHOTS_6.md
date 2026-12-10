@@ -278,3 +278,93 @@ So: to copy or move a preset that uses 5 and 6, save it to the new slot on the u
   until 4 was picked.
 - Emulator: all 20 tile images x 6 colours read through idx/open/ff_read in odd chunk sizes match
   `snap6_ui.draw`; the 55 checks pass (3 updated: tiles are drawn, four view uses images 562-569).
+
+## Hybrid mode: three stomps + three snapshots (2026-12-09)
+
+Owner's design: in stomp footswitch mode, hold MODE to turn hybrid mode on or off. Top row (▲ C D) stays stomps,
+toggling the blocks the preset has on footswitch indexes 0 1 2. Bottom row (▼ A B) selects snapshots 1 2 3.
+Snapshot footswitch mode keeps its own MODE hold (six snapshots).
+
+- Stock dispatch (`0x28cae5bc`, `tbb` at `0x28cae74e` on the footswitch state `+0x3c`): 0 -> `0x28cad9a4`,
+  1 stomp -> `0x28cacbcc`, 2 snapshot -> `0x28cad098`, 3 preset -> `0x28cad5b4`. `fs_hook` already sits on the
+  dispatcher's entry, so hybrid needs no new hook point.
+- Step 1 built (switches only): `six[3]` is the hybrid flag. MODE hold in stomp mode flips it and redraws;
+  in stomp mode with hybrid on, a press of 0x10 / 0x11 / 0x12 calls the select (through `sel_hook`) with
+  snapshot 0 / 1 / 2; their release and hold are swallowed. Top-row events pass to the stock handler untouched.
+- Known limits of step 1: the screen's bottom-row tiles and the bottom-row LEDs still show the stomp blocks on
+  ▼ A B (step 2: snapshot tiles and LEDs for that row). Hybrid stays on across presets until MODE is held again.
+- Build: `build/snap6_hybrid_debug.hxf` (debug, MD5 5ebf472aaf28693c1c8ce53f8fe8af7d; build/ only, never
+  published). Assembled and disassembled as intended; not run in the emulator or on the unit yet.
+
+### Test plan (RAM run, unit connected directly, not through the hub; POD Go Edit closed)
+1. Stomp mode, hold MODE: nothing else should change (step 1 doesn't redraw the bottom row).
+2. Press ▼, A, B: snapshots 1, 2, 3 (the top-right camera icon shows the number; sound changes).
+3. Press ▲, C, D: their blocks toggle as in stock.
+4. Hold MODE again: ▼ A B toggle their blocks again.
+5. Snapshot mode: hold MODE still gives six snapshots.
+
+### RAM run started (2026-12-09, unit on a Mac port, no hub)
+`hx_dfu_reboot.py --pid 0x424b` -> update mode; `firmware-ramboot-podgo.dfu` loaded (SDRAM ok, eMMC 7471104
+sectors); `hxf_ram.py run build/snap6_hybrid_debug.hxf --writes ram`: all regions checked, back on USB as POD Go
+after about 9 s. Owner testing the five steps above.
+- First try: hybrid never turned on. The debug record showed footswitch mode **0** at the last draw while the
+  owner was in stomp mode, with ▼ A B presses arriving (0x10/0x11/0x12, types 1 2 3). So stomp mode is
+  `+0x3c` = 0 (handler `0x28cad9a4`), not 1 as the earlier note said. Fixed (both checks now `cmp #0`); the
+  debug record also keeps the hybrid flag at dbg[116]. Rebuilt (MD5 c8f4f9185b9bf5fad9274d379bfed85d), RAM-run again.
+- **Second try: works (owner, 2026-12-09).** Stomp mode, hold MODE: ▼ A B select snapshots 1 2 3, ▲ C D toggle
+  their blocks, hold MODE again for stock. Next, step 2: the bottom row's tiles and LEDs show snapshots.
+
+### Step 2: the bottom row on screen and LEDs (2026-12-09, built, RAM run started)
+- Stomp screen (draw `0x28c9a320`, mode 0 branch `0x28c9a6ac`): tile t has an image object at +0x7f8 + 36t and
+  three texts at +0xa20 / +0xc98 / +0xf10 + 48t; tiles 0-5 = footswitch indexes 0-5 (▲ C D / ▼ A B), at
+  x 5/164/323, y 111/181: the same places as the six-snapshot view, so its 154-px coloured tiles 1-3 fit.
+- `draw_hook` in hybrid now calls the stock draw and then `hyb_tiles`: tiles 3-5 get snapshot 1-3's tile
+  (selected for the current one), the stomp texts hidden, the name at (82/241/400, 219), white or dark as stock.
+- LEDs: `0x28cac7c8(FS_STATE, n)` updates all footswitch LEDs by mode; stomp mode (0) calls `0x28cac0f4` from
+  `0x28cac7fa` (its only call), now `bl led_hook`: stock, then in hybrid LEDs 5 6 7 (▼ A B) as snapshots 1 2 3,
+  lit like the snapshot LEDs (`0x28cac230`): current bright (Auto: the word at `0x28ce23fc`), others dim by
+  colour, or off for Auto or when setting 25 is 0.
+- A hybrid select and the MODE hold now redraw and call `0x28cac7c8` (`hyb_refresh`).
+- Build MD5 fa0db306d7d1060cf9c8c9af60c9e3b2 (debug, build/ only).
+- First try of step 2 (owner): tiles fine, but ▼ A B kept the stomp LED rings, and re-pressing the current
+  snapshot showed the stomp tile under that switch. `0x28cac0f4` (mode 0 in `0x28cac7c8`) only lights a 4-way
+  row; the stomp rings are set elsewhere. Fix: `led_on_hook` / `led_rgb_hook` at the entries of the LED calls
+  `0x28c7f778` (led, on) and `0x28c7f6f0` (led, RGB) leave LEDs 5-7 alone while hybrid is on; `hyb_leds` sets them
+  through the unfiltered entries on every draw and refresh. A re-press of the current snapshot no longer calls
+  the select (just redraws). `0x28c5e84c` returns FS_STATE (`0x2811ec58`). Build cb6265ccd98dc1f8c6d303e5ca7532ea,
+  RAM-run again. Open: after hybrid is turned off, ▼ A B may keep the snapshot colours until the stock code next
+  sets their rings.
+- Flash fix: on a snapshot change the stock code updated the stomp tiles and the screen showed them before the
+  redraw. Now the screen's widget calls (`0x28c7df34` image, `0x28c7e05c` image show, `0x28c7df90` image place,
+  `0x28c7e2ac` text, `0x28c7e518` text show, `0x28c7e3e8` text colour, `0x28c7e370` text place, `0x28c7e418`
+  text style) are wrapped (`*_lock`, b.w at their entries): while hybrid is on they leave the bottom row's
+  objects alone (screen `0x28121948` + 0x864..0x8d0, 0xab0..0xb40, 0xd28..0xdb8, 0xfa0..0x1030); `hyb_tiles`
+  uses the unwrapped entries. Build 92a0235fdf1613f6ff234667bf2a8a4e. **Owner: working well (2026-12-09).**
+- Left before an install build: the non-debug build and the remaining stock behaviours (hybrid turned off
+  leaves ▼ A B LEDs on snapshot colours until the stock code next sets them: check), then the usual memory check.
+
+### Install build (2026-12-09)
+- Release code re-assembled (`--update-code`: snap6_code.bin 10784 B; with images the cave ends at 0x28cf01fc).
+- `build_podgo.py STOCK --edition --model-names --snapshots6 --no-check` (kernel unchanged, so the simulator
+  re-check was skipped, as the web builder does) -> `build/POD_Go_v2.50.0_NAM_TS_Names_6Snap_Hybrid.hxf`,
+  MD5 95baa9b148f5bd96c7000bc18bd8a4fc (the pinned six-snapshot MD5s are now stale: update them when publishing).
+- RAM run against stock refused: the unit's entry 2 is not stock 2.50, so a NAM build is installed. Against
+  the 16 Nov release (`POD_Go_v2.50.0_NAM_TS_Names_6Snap.hxf`, 22d63d13...) only the app differs (no overlay),
+  so it ran; which NAM build is installed exactly is not proven by this (no sectors compared). Owner testing.
+- **Owner, install build from RAM: all working** (NAM, hybrid, hybrid off, six snapshots, preset changes).
+  Ready to flash with Line 6 Updater (unit on a Mac port, not the dock). Not flashed yet.
+
+### Hybrid layouts per preset (2026-12-10, owner: "per preset")
+Any of the six switches can be a stomp or snapshot 1–6 in hybrid mode, saved with the preset.
+- Key 10.14 header `[holder, mask, flags, 0]`: flags bit 0 = a 6-byte layout follows the records (switches
+  ▲ C D ▼ A B; 0 stomp, 1..6 snapshot). The store is now written when there are records **or** a layout
+  (`ser_hook`); `des_hook` checks L = 6 + n·RECSZ (+6) and loads `lay` (reset clears it). No layout = ▼ A B = 1 2 3.
+  Older six-snapshot firmware fails the length check on a layout and keeps the stock part only (no crash).
+- `fs_hook`: switch → `lay_get` → SELECT (4–6 through `sel_hook`, six mode or not); `hyb_tiles` draws a snapshot
+  tile on any layout tile (name y 149 top row, 219 bottom: top row unverified); `hyb_leds`, `led_mine`
+  (LEDs 2..7 = switches 0..5) and `tile_locked` (tile from the object offset) follow the layout; `vcolor` treats
+  hybrid as six (`six_or_hyb`) so 5 and 6 get their own colours.
+- Companion: `hybridLayout` / `setHybridLayout` / `writeStore` (test/layout.test.js); `hasSix` now means records
+  or a lent slot 4, not just key 14. Hybrid view: a Stomp / Snapshot 1–6 menu per switch.
+- Debug build `build/snap6_layout_debug.hxf` (8dc87fd8…, on the tested NAM+names build 0b27b025…), RAM-run
+  2026-12-10 against the 16 Nov release. Owner testing.
