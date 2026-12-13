@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Help, recovery and FAQ · NAM A2 Lite for POD Go</title>
+<meta name="description" content="Getting a POD Go back to stock firmware, common questions about NAM A2 Lite, six snapshots, hybrid mode and POD Go Companion, known limits, and where to ask.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px; }
+.wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 40px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(34px, 7vw, 52px); }
+h2 { font-size: 26px; }
+h3 { font-size: 18px; margin-top: 8px; }
+p { margin: 0; max-width: 68ch; }
+header, section { display: grid; gap: 14px; }
+.lead { font-size: 18px; }
+.note { padding: 4px 0 4px 14px; }
+ol, ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+details { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px; }
+summary { cursor: pointer; font-weight: 600; }
+details > *:not(summary) { margin-top: 10px; }
+kbd { font: 500 0.9em var(--mono); border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; }
+footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 18px; }
+</style>
+<link rel="stylesheet" href="neon.css">
+</head>
+<body>
+<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a href="index.html" aria-current="true">POD Go</a><a href="../hx-effects/">HX Effects</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div><div class="ptabs" role="navigation" aria-label="POD Go pages"><span class="ptabs-label">POD Go</span><a href="index.html">Firmware</a><a href="how-to.html">Guide</a><a href="converter.html">Converter</a><a href="companion.html">Companion</a><a href="help.html" aria-current="page">Help</a></div></nav>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">POD Go · POD Go Wireless · help</div>
+  <h1>Help, recovery and FAQ</h1>
+  <p class="lead">Getting back to stock firmware, answers to common questions, and where to ask when something isn't covered here.</p>
+</header>
+
+<section id="recovery">
+  <h2>Recovery: back to stock</h2>
+  <p>Use this if the POD Go stops at the boot screen, an update fails, or you simply want the stock firmware back.</p>
+  <ol>
+    <li><b>Connect the POD Go straight to the computer</b> with its USB cable: a port on the Mac or PC itself, not a
+      USB hub or dock.</li>
+    <li>Turn the POD Go off.</li>
+    <li>Hold <kbd>Page &gt;</kbd> and turn it on. Keep holding until it's in update mode (the screen stays dark).</li>
+    <li>Open <b>Line 6 Updater</b>, click your POD Go, then <i>Local file › Choose File</i>, and pick the stock
+      <code>POD_Go_v2.50.0_0x6e984472.hxf</code>.</li>
+    <li>Click <b>Update</b> and wait until it's done. Don't unplug.</li>
+  </ol>
+  <p><b>The stock file</b> is Line 6's official firmware 2.50, the same file you build from (MD5
+    <code>e0ea3e1ed32f0f353b79f6ad39631838</code>). If you no longer have it, download it again from
+    <a href="https://line6.com/software/">line6.com/software</a> (<a href="how-to.html#stock">step 2 of the guide</a>).
+    Use it unchanged: never a file built on the setup page.</p>
+  <p>The mod never touches the bootloader, so this always works. To restore presets and IRs, use POD Go Edit's
+    <i>Restore From Backup</i>.</p>
+  <p class="note">On an <b>HX Effects</b>, hold <b>&gt;</b> (the right arrow) instead: see
+    <a href="../hx-effects/#recovery">the HX Effects page</a>.</p>
+</section>
+
+<section id="faq">
+  <h2>Questions</h2>
+
+  <h3>Firmware and NAM</h3>
+
+  <details><summary>Can I download the finished firmware?</summary>
+    <p>No. The NAM firmware contains Line 6's own code, which can't be shared. You download Line 6's official file
+      and the <a href="index.html#build">setup page</a> adds NAM to it on your own computer. Nothing is uploaded. For
+      the same reason, never share your built file.</p></details>
+
+  <details><summary>Does it work on a wired POD Go?</summary>
+    <p>It's built and tested on a POD Go Wireless. The wired POD Go runs the same firmware file, but it hasn't been
+      tried on one yet. If you try it, please <a href="#ask">tell us</a> how it went.</p></details>
+
+  <details><summary>Which firmware version?</summary>
+    <p>2.50 only. Update the POD Go to 2.50 the normal way first. Another version would need the build updated.</p></details>
+
+  <details><summary>Which captures work?</summary>
+    <p>NAM <b>A2 Lite</b> captures trained at <b>48 kHz</b>. A "slimmable" A2 file gives its A2 Lite part. Other
+      sizes (Standard, Lite, Feather, Nano, A2 Full) and other sample rates are refused, with the reason shown.
+      Up to 101 captures can be on the unit at once.</p></details>
+
+  <details><summary>Why does POD Go Edit call it Line 6 Elektrik?</summary>
+    <p>NAM takes Elektrik's place, and POD Go Edit only knows the stock list. It shows Elektrik's name, knob names
+      and DSP figure; the unit shows NAM's. See <a href="index.html#knobs">the knobs</a> for which is which.</p></details>
+
+  <details><summary>The block is silent.</summary>
+    <p>Check Model points at the slot holding the capture (Model = (slot − 1) ÷ 10), and that the slot holds a
+      converted capture, not a normal IR. See <a href="converter.html#slots-h">Slot → Model value</a>.</p></details>
+
+  <details><summary>It sounds like harsh noise.</summary>
+    <p>The cab/IR block is pointing at a NAM slot. Point it at a real IR, or turn it off.</p></details>
+
+  <details><summary>Can I try it without installing?</summary>
+    <p>Yes: <a href="index.html#ram">Run from RAM</a> on the setup page (Chrome or Edge on a computer) runs the new
+      firmware from the POD Go's memory for one session. Turn it off and on and it's back to what's installed.
+      Connect the POD Go straight to the computer, not through a hub or dock.</p></details>
+
+  <details><summary>Will I lose my presets and IRs?</summary>
+    <p>They normally stay through the update. Back up with POD Go Edit first anyway. If you use six snapshots, POD
+      Go Edit backups keep only four per preset: see <a href="how-to.html#six">six snapshots in the guide</a>.</p></details>
+
+  <h3>Six snapshots and hybrid mode</h3>
+
+  <details><summary>How do I get six snapshots and hybrid mode?</summary>
+    <p>On the <a href="index.html#build">setup page</a>, tick <b>Six snapshots and hybrid mode</b> with the NAM build,
+      or choose <b>Six snapshots only</b> for stock 2.50 with six snapshots and hybrid mode and nothing else.
+      Experimental: installed and tested on a POD Go Wireless.</p></details>
+
+  <details><summary>How does hybrid mode work?</summary>
+    <p>In <b>stomp</b> footswitch mode, hold <b>MODE</b>: the top row (<b>▲ C D</b>) stays stomps and the bottom row
+      (<b>▼ A B</b>) selects snapshots <b>1 2 3</b>, with snapshot tiles and LED colours. Hold MODE again for normal
+      stomp mode. With <a href="companion.html">POD Go Companion</a> you can choose, per preset, which of the six
+      switches are stomps and which select a snapshot (1–6); the choice is saved with the preset.</p></details>
+
+  <details><summary>Snapshots 5 and 6 disappeared.</summary>
+    <p>POD Go Edit only knows four snapshots. Saving on the POD Go, or from POD Go Edit, keeps 5 and 6. Copy and
+      paste or drag in POD Go Edit's preset list, exporting and importing <code>.pgp</code> files, and restoring a
+      backup (not tested; expect the same) replace them. To copy or move a preset that uses 5 and 6, save it to the
+      new slot on the POD Go itself.</p></details>
+
+  <h3>POD Go Companion</h3>
+
+  <details><summary>The Companion won't connect.</summary>
+    <ul>
+      <li><b>Quit POD Go Edit</b> first: only one app can talk to the POD Go at a time.</li>
+      <li><b>On Windows, install POD Go Edit</b>: it also installs Line 6's POD Go driver, which the Companion needs
+        to connect. Without that driver Windows can't hand the POD Go to the app.</li>
+      <li>Connect the POD Go straight to the computer, not through a hub or dock.</li>
+    </ul></details>
+
+  <details><summary>Windows says "The device was disconnected".</summary>
+    <p>Check that POD Go Edit (and with it Line 6's POD Go driver) is installed, then click <b>Connect POD Go</b>
+      again. Your preset stays open in the app. Windows is newer and less tested than the Mac; if it keeps happening,
+      please <a href="#ask">report it</a> with what you clicked just before.</p></details>
+
+  <details><summary>Blocks show as numbers instead of names.</summary>
+    <p>The Companion reads block names, ranges and defaults from your own copy of POD Go Edit. If it can't find it,
+      click <b>Find POD Go Edit…</b> and choose its folder; the app remembers it.</p></details>
+
+  <details><summary>Does the Companion work with a wired POD Go?</summary>
+    <p>It's supported but not yet tested on a wired unit. It's tested on a POD Go Wireless.</p></details>
+
+  <details><summary>Something seems wrong after saving from the Companion.</summary>
+    <p>Saving presets to the POD Go is still being tested, so back up with POD Go Edit before saving anything to the
+      unit. If the POD Go doesn't start up properly, reinstalling the firmware brings it back: see
+      <a href="#recovery">Recovery</a>. More on the <a href="companion.html">Companion page</a>.</p></details>
+
+  <details><summary>I have an HX Stomp, XL or HX Effects.</summary>
+    <p>HX Effects: see <a href="../hx-effects/">the HX Effects page</a>. HX Stomp and XL: use
+      <a href="https://github.com/nocaseguy/hx-stomp-nam-lite">hx-stomp-nam-lite</a>.</p></details>
+</section>
+
+<section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><b>One NAM block per preset</b>: the POD Go has one amp block.</li>
+    <li><b>POD Go Edit</b> shows the block as Line 6 Elektrik, with Elektrik's knob names and DSP figure.</li>
+    <li><b>Six snapshots</b> (option): POD Go Edit shows four; copying a preset in the editor, <code>.pgp</code>
+      files and backups drop 5 and 6.</li>
+    <li><b>Input calibration</b> uses 11.5 dBu at full scale; the POD Go measured 11.44 dBu. If a drive capture
+      still feels off, adjust Input.</li>
+    <li><b>Firmware 2.50 only.</b></li>
+  </ul>
+</section>
+
+<section id="ask">
+  <h2>Getting help</h2>
+  <p>Open an issue on GitHub so others can find the answer too:
+    <a href="https://github.com/tavishrox/pod-go-nam-lite/issues/new/choose">github.com/tavishrox/pod-go-nam-lite/issues</a>.
+    Say whether you have a POD Go or POD Go Wireless, what you did and what happened (a photo of the screen helps).
+    <b>Never attach firmware files.</b></p>
+</section>
+
+<footer>
+  <p>Unofficial and experimental. Not made or supported by Line 6 or Yamaha Guitar Group. Installing modified firmware is at your own risk and may void your warranty.</p>
+  <p>No Line 6 firmware, code or artwork is included, and no NAM captures.</p>
+</footer>
+</div>
+</body>
+</html>
