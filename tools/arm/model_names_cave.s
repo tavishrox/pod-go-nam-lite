@@ -30,7 +30,7 @@ cave:
     movs    r2, #0x20
     strb    r2, [r7], #1            @ "4 "
     subs    r8, r6, r0
-    sub     r8, r8, #2              @ room left for the name, less its NUL
+    sub     r8, r8, #4              @ room left for the name, less its NUL and 2 for the snapshot brackets
     subs    r0, r4, #1
     rsb     r0, r0, r0, lsl #4      @ (slot - 1) * 15
     ldr     r1, knames
@@ -40,7 +40,9 @@ cave:
     bl      STRNCPY
     adds    r3, r5, r6
     movs    r2, #0
-    strb    r2, [r3, #-1]           @ always terminated
+    strb    r2, [r3, #-3]           @ always terminated, at most r6 - 3 chars: under snapshot control the
+                                    @ unit copies "[" + text + "]" into a 17-byte zeroed buffer
+                                    @ (0x28ca55c8..0x28ca5614) and adds no NUL after the "]"
     b.w     EXIT
 fallback:
     b.w     DEFAULT

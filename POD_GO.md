@@ -127,7 +127,8 @@ Every NAM build includes them (on the command line, `--no-model-names` leaves th
 and the IR's name, e.g. **18 Tweed Drive L**, instead of 1.7. Only the text changes: the
 value, the sound, your presets and POD Go Edit are as before. Keep names short: the knob's space is narrow.
 A value in [brackets] is under snapshot control (as on any POD Go knob): handy, since each snapshot can pick
-a different capture.
+a different capture. Save the preset after setting each snapshot's capture: the POD Go switches captures between
+snapshots once the preset is saved. Under brackets the name is cut to 14 characters so the brackets fit.
 
 ### Six snapshots (experimental)
 

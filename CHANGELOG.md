@@ -13,6 +13,18 @@ Major changes, newest first. The repository has no version numbers, so each entr
   `web/pod-go/firmware-worker.js`, unchanged), install steps and recovery. The HX Effects option, notes and
   recovery text moved there from the POD Go setup page and guide.
 
+## 2026-12-13: Capture names under snapshot control; a capture per snapshot
+
+- The Model knob's names no longer show stray characters when Model is under snapshot control ("[11 65
+  PrinceVerb]((" before): the name stops at 14 characters, so the unit's brackets fit
+  (`tools/arm/model_names_cave.s`, two bytes in `podgo/model_names.py`). Ran from RAM on a POD Go Wireless.
+- Each snapshot can play its own capture: put Model under snapshot control (it always could be) and save the
+  preset; the POD Go switches captures between snapshots once the preset is saved. Tested on the unit with the
+  POD Go Companion's new SNAP button on the capture menu.
+- New pinned MD5s for the builds with names: `82c4cb95` (names), `5d1d4ffa` (Edition and names), `ace8e003`
+  (six snapshots and names), `bf170727` (Edition, names and six snapshots: the one RAM-run). Builds without
+  names are unchanged.
+
 ## 2026-12-10: Hybrid mode, capture names always on, POD Go Companion
 
 - **Hybrid mode** joins six snapshots (`podgo/snap6/snap6.s`, `podgo/snapshots6.py`): in stomp footswitch mode,

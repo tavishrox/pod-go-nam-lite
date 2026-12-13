@@ -27,11 +27,11 @@ var KERNEL_ARGS = ["--mid-sweep", "--podgo", "--plexi", "--static-sdram", "--blo
 var OUT_NAME = "POD_Go_v2.50.0_NAM.hxf";
 var BUILT_MD5_EDITION = "70cfd341bb4bf00422f7ea19c5b49e95";
 var OUT_NAME_EDITION = "POD_Go_v2.50.0_NAM_TS.hxf";
-var BUILT_MD5_NAMES = "2cb121444bfe5e4a9259903b7ea2dc83";
-var BUILT_MD5_EDITION_NAMES = "0b27b025a84fc4a6d7af77f72f85d5ea";
+var BUILT_MD5_NAMES = "82c4cb95a1f2825120f6dc5504393cd3";
+var BUILT_MD5_EDITION_NAMES = "5d1d4ffa6e3d2fe4a793e43b5b017cd5";
 // --snapshots6: "edition,names" -> MD5 (build_podgo.BUILT_MD5_SNAP6)
 var BUILT_MD5_SNAP6 = {"false,false": "5bf33f8fe1e53f8eccca31f422bdc2eb", "true,false": "b90cd8183c1b3fb9db0253d0a3c58b5d",
-  "false,true": "f3574eefed22f695f9cdeb417f48c7c7", "true,true": "284b022c03b51d0039e64a342072088c"};
+  "false,true": "ace8e0037b28ebf317303fd9b7cd734c", "true,true": "bf170727aa8c48b1986c80801385b507"};
 // six snapshots only: podgo/snapshots6.py's OUT_NAME and BUILT_MD5
 var OUT_NAME_ONLY6 = "POD_Go_v2.50.0_6Snap.hxf";
 var BUILT_MD5_ONLY6 = "8b430a283861ef6a1cc7b7d632d1c604";

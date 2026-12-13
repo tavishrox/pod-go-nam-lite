@@ -32,9 +32,9 @@ STOCK = {0x28cc906e: 'dfe813f0',                    # tbh [pc, r3, lsl #1]
 CAVE = bytes.fromhex(
     '0c2e2cd3dfed177a68ee277ab6ee007a77ee877afdeee77a17ee904a0134012c1ddb802c1bdc20462946'
     '00f021f8'                                  # 0x2a bl ITOA
-    '2f18202207f8012bb6eb0008a8f10208601ec0eb0010084901ebc00138464246'
+    '2f18202207f8012bb6eb0008a8f10408601ec0eb0010084901ebc00138464246'
     '00f010f8'                                  # 0x4e bl STRNCPY
-    'ab19002203f8012c'
+    'ab19002203f8032c'
     '00f007b8'                                  # 0x5a b.w EXIT
     '00f006b8'                                  # 0x5e b.w DEFAULT
     '00bf'                                      # nop

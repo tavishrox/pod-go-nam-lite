@@ -516,3 +516,9 @@ kernel, presets and POD Go Edit are unchanged.
 - Brackets round the value ("[18 Tweed Drive L]") are the stock sign of snapshot control (0x28ca55f8, from
   0x28cb4794), not the patch.
 - MD5s pinned: 2cb12144 (Elektrik), 0b27b025 (Edition); the browser builder makes the same bytes.
+- Fix (2026-12-13): under snapshot control the unit copies "[" + text + "]" into a 17-byte buffer it zeroes
+  (0x28ca55c8, memset 17 at sp+72), strcats the formatter's text (sp+52, size r6 = 17) and stores "]" at
+  strlen with no NUL after it (0x28ca5614). A 16-character name pushed the "]" to byte 17, past the zeroed
+  bytes, so stray characters followed ("[11 65 PrinceVerb]((" on the unit). The cave now keeps the text to
+  r6 - 3 (14) characters: room for the name is r6 - digits - 4 and the NUL goes at r6 - 3. RAM-run on the
+  POD Go Wireless: brackets clean. New MD5s: 82c4cb95 (names), 5d1d4ffa (Edition and names).

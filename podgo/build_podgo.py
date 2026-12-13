@@ -39,16 +39,17 @@ OUT_NAME = 'POD_Go_v2.50.0_NAM.hxf'
 OUT_NAME_EDITION = 'POD_Go_v2.50.0_NAM_TS.hxf'          # TS: the ToneShift Edition
 BUILT_MD5_EDITION = '70cfd341bb4bf00422f7ea19c5b49e95'                                    # the --edition build's .hxf
 # Model-knob names (podgo/model_names.py, on unless --no-model-names): the same builds with the Model knob's names
-BUILT_MD5_NAMES = '2cb121444bfe5e4a9259903b7ea2dc83'
-BUILT_MD5_EDITION_NAMES = '0b27b025a84fc4a6d7af77f72f85d5ea'
+BUILT_MD5_NAMES = '82c4cb95a1f2825120f6dc5504393cd3'
+BUILT_MD5_EDITION_NAMES = '5d1d4ffa6e3d2fe4a793e43b5b017cd5'
 EDITION = {'Splash': ('overlay', os.path.join(ROOT, 'art', 'nam-a2-edition', 'wired.png')),
            'Splash_Wireless': ('overlay', os.path.join(ROOT, 'art', 'nam-a2-edition', 'wireless.png'))}
 
 
 # --snapshots6 (experimental, podgo/snapshots6.py, with hybrid mode and per-preset layouts): {(edition, names): MD5}.
-# (True, True) is the build installed and tested on a POD Go Wireless (2026-12-10).
+# (True, True): installed and tested on a POD Go Wireless (2026-12-10, 284b022c), then the 2026-12-13 names fix (two
+# bytes in model_names.CAVE) ran from RAM on it; the other names builds share that fix.
 BUILT_MD5_SNAP6 = {(False, False): '5bf33f8fe1e53f8eccca31f422bdc2eb', (True, False): 'b90cd8183c1b3fb9db0253d0a3c58b5d',
-                   (False, True): 'f3574eefed22f695f9cdeb417f48c7c7', (True, True): '284b022c03b51d0039e64a342072088c'}
+                   (False, True): 'ace8e0037b28ebf317303fd9b7cd734c', (True, True): 'bf170727aa8c48b1986c80801385b507'}
 
 
 def pinned_md5(edition, names, snap6=False):
