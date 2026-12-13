@@ -3,6 +3,18 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-13: POD Go Companion 0.9.3 to 0.9.5
+
+- **Frozen snapshot switching fixed.** A preset keeps a count of its controller assignments (pedals and snapshot
+  knobs) and expects them at the top of each snapshot's list. Companion 0.9.2 could leave that out of step when a
+  wah lost its pedal, and the first snapshot change then stopped footswitch snapshot switching in every preset
+  until a restart (stock 2.50 firmware too; tested on a POD Go Wireless). 0.9.3 kept wahs on their pedals; 0.9.4
+  keeps the count and lists in step on every save, and flags presets that are out of step when opened.
+- **Preset list:** paste in one click (Copy, then click the slot), and **Delete**, which makes a slot a free
+  "New Preset" again after backing it up (0.9.5).
+- **Steady layout:** the window no longer shrinks per preset; bigger text, and Settings > Text size (0.9.4, 0.9.5).
+- Downloads: the Releases page (`companion-v0.9.5`); the Companion page links to the latest.
+
 ## 2026-12-10: The pages split by device
 
 - A start page at the site's root (it used to redirect to the POD Go page) with three cards: POD Go, HX Effects
