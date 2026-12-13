@@ -3,6 +3,14 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-13: POD Go Companion 0.9.7 (bug fixes)
+
+- A wah added to an empty block (also after removing one) goes on EXP 1 and the toe switch, as in the POD Go's
+  own presets, and starts off next to a volume pedal so the toe switch swaps them; a volume pedal goes on EXP 2.
+  Before, it came back with no pedal or toe switch. Checked on a POD Go Wireless.
+- Text size no longer squeezes the layout: it grows only as far as the window has room for, chain names don't
+  break mid-word, and the Settings sections no longer overlap (0.9.6, released with 0.9.7).
+
 ## 2026-12-13: POD Go Companion 0.9.3 to 0.9.5
 
 - **Frozen snapshot switching fixed.** A preset keeps a count of its controller assignments (pedals and snapshot
@@ -13,7 +21,7 @@ Major changes, newest first. The repository has no version numbers, so each entr
 - **Preset list:** paste in one click (Copy, then click the slot), and **Delete**, which makes a slot a free
   "New Preset" again after backing it up (0.9.5).
 - **Steady layout:** the window no longer shrinks per preset; bigger text, and Settings > Text size (0.9.4, 0.9.5).
-- Downloads: the Releases page (`companion-v0.9.5`); the Companion page links to the latest.
+- Downloads: the Releases page; the Companion page links to the latest.
 
 ## 2026-12-10: The pages split by device
 
