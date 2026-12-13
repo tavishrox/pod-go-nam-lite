@@ -58,7 +58,21 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
     Use it unchanged: never a file built on the setup page.</p>
   <p>The mod never touches the bootloader, so this always works. To restore presets and IRs, use POD Go Edit's
     <i>Restore From Backup</i>.</p>
-  <p class="note">On an <b>HX Effects</b>, hold <b>&gt;</b> (the right arrow) instead: see
+  <h3 id="reset">Last resort: reset the POD Go</h3>
+  <p class="note"><b>These erase the presets on your POD Go.</b> Back up first with POD Go Edit or POD Go Companion.
+    Try update mode (above) first, and use these only if the POD Go still won't work after reinstalling the stock
+    firmware.</p>
+  <p>Start with the POD Go off, then hold the footswitches while you turn it on:</p>
+  <ul>
+    <li><b>C + D: factory reset.</b> Erases all your presets and loads the factory ones. This is the reset Line 6's
+      <a href="https://kb.line6.com/pod-go-2-50">POD Go 2.50 notes</a> describe.</li>
+    <li><b>A + B: clears everything.</b> Clears all presets, and the factory presets don't load. This one isn't in
+      Line 6's manual or official knowledge base; it comes from Line 6's
+      <a href="https://line6.com/support/page/kb/pod/pod-go/pod-go-factory-reset-demo-mode-and-update-mode-r943/">community
+      knowledge base</a>, which says to hold the footswitches for 5–8 seconds.</li>
+  </ul>
+  <p>Afterwards, restore your presets and IRs from your backup.</p>
+  <p class="note">On an <b>HX Effects</b>, update mode is <b>&gt;</b> (the right arrow) at power-on: see
     <a href="../hx-effects/#recovery">the HX Effects page</a>.</p>
 </section>
 
