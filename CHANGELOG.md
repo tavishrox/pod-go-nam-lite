@@ -3,6 +3,15 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-13: POD Go Companion 0.9.9 (bug fixes)
+
+- **Remove 5 and 6** takes a preset back to four snapshots, with snapshots 1 to 4 unchanged, including when the
+  six-snapshot firmware has moved snapshot 4 into its store; hybrid switches set to 5 or 6 become stomps. Tested
+  on a POD Go Wireless (0.9.8).
+- No cut-off "6-snap" tag on the snapshots; the live bar is gone (the top bar names the live slot); the
+  six-snapshot firmware note moved to the start screen; On/off grid sits with the signal chain.
+- Lost USB connections are logged with their reason in `connection.log` in the app's data folder.
+
 ## 2026-12-13: POD Go Companion 0.9.7 (bug fixes)
 
 - A wah added to an empty block (also after removing one) goes on EXP 1 and the toe switch, as in the POD Go's
