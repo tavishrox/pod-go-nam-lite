@@ -3,6 +3,17 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-16: POD Go Companion 0.9.12
+
+- **Five more effects:** on a POD Go running the "Five more effects" firmware option, the Companion offers Vital
+  Dist, Vital Boost, Cosmos Echo, Nonlinear and Dynamic Bloom, with their knobs, list settings and DSP cost. It
+  checks the connected unit's firmware first; elsewhere they are greyed, and presets using them aren't sent to a
+  unit that can't play them. Ran on a POD Go Wireless: each added, changed live, saved and reloaded identical.
+- The MORF-X pad has Line 6's Focus tones for Cosmos Echo.
+- **Snapshot on/off saves in every snapshot** (0.9.10): the app tracked the wrong snapshot as the playing one, so
+  an on/off or SNAP change in snapshots 2 to 4 could be undone by Save to POD Go. Fixed; checked on a POD Go Wireless.
+- Save to POD Go keeps the selected block and snapshot.
+
 ## 2026-12-16: Five more effects (POD Go option)
 
 - **Five more effects** (`--hidden-blocks`, a tick box on the setup page; `podgo/hidden_blocks.py`): Vital Dist and
