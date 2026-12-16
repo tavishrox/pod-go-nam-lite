@@ -522,3 +522,28 @@ kernel, presets and POD Go Edit are unchanged.
   bytes, so stray characters followed ("[11 65 PrinceVerb]((" on the unit). The cave now keeps the text to
   r6 - 3 (14) characters: room for the name is r6 - digits - 4 and the NUL goes at r6 - 3. RAM-run on the
   POD Go Wireless: brackets clean. New MD5s: 82c4cb95 (names), 5d1d4ffa (Edition and names).
+
+## Hidden blocks (2026-12-16, on the unit from RAM)
+
+A read-only comparison of Entry 3 (620 models), Table 1 (583 rows of {name index, preset id, 0, cost} at
+0x28001e10..0x28003964) and the menus (570 models with an item) finds 50 models with no menu item. Most are
+parts: 16 mics, harnesses, the tuner, null models, flow in/out, gain-stage sub-models. Five are complete
+effects with no Table 1 row and no item: **Cosmos Echo, Vital Dist, Vital Boost, Nonlinear, Dynamic Bloom**.
+Each has its blob (Entry 4), every primitive it calls (Entry 2), Entry 3's slot-list permission (slot 44
+stereo, 45 mono) and a Table 2 row. Selectable but menu-less: the 2204 Mod preamp (276), Gain (220), Volume
+Pedal (221, the fixed block), FX Loop 2 (120), Sends/Returns (213/214/217, 195/196/199), IR 2048 (126).
+
+- **Menus:** two fixed tables of 18 categories x 4 folders: list pointers at 0x28cddb78 and item counts at
+  0x28cddc98 (row 1 Distortion 55, 2 Dynamics 18, 3 EQ 8, 4 Modulation 55, 5 Delay 42, 6 Reverb 23, ...;
+  only the cab row has a second folder). Items are 48 bytes: {type, name index, -1, preset id u16, name[26],
+  tail}; mono/stereo is not in the item.
+- **Table 1:** the app sorts it and builds a 626-entry preset-id -> name-index array from it at boot
+  (0x28c636e0, end pointer 0x28003964), so a row can be re-pointed in place. No 32-bit compare of the
+  Send/Return ids exists in the app; the 16-bit `cmp #195/#217` hits are the preset reader's msgpack type
+  bytes (0xc3, 0xd9) and address halves.
+- **Test 1** (in place over Legacy items, RAM): all five play. **Test 2** (`podgo/hidden_blocks.py`): the
+  Send/Return rows re-pointed, the three lists copied with the new items to a cave after segment 6: all five
+  play and the stock blocks still work (RAM, POD Go Wireless, on the Edition + six-snapshot build).
+  `--edition --snapshots6 --hidden-blocks` from stock gives the file that ran (MD5 102867dc).
+- POD Go Edit has its own model list and does not know the five.
+

@@ -163,6 +163,24 @@ To copy or move a preset that uses 5 and 6, save it to the new slot on the POD G
 images are drawn at build time from your own firmware's snapshot images (`podgo/snap6_ui.py`); the code is
 `podgo/snap6/snap6.s` (committed assembled as `snap6_code.bin`). How it works: `docs/research/SNAPSHOTS_6.md`.
 
+### Five more effects (experimental)
+
+Tick **Five more effects** on the setup page (or `--hidden-blocks` on the command line). Five effects are already
+complete in Line 6's POD Go 2.50 firmware but have no menu item; this adds them at the end of their lists. Every
+stock block stays (`podgo/hidden_blocks.py`).
+
+| Menu | Added |
+|---|---|
+| Distortion | Vital Dist (Gain, Filter, Level, Clipping, Octave), Vital Boost (Boost) |
+| Delay | Cosmos Echo (16 knobs) |
+| Reverb | Nonlinear (19 knobs), Dynamic Bloom (11 knobs) |
+
+- They take the preset IDs of five Send/Return blocks the POD Go never offers in its menus (213, 214, 195, 196,
+  217). Their DSP costs are the HX Stomp's plus 15%.
+- **POD Go Edit doesn't know these five models.** Edit and save presets that use them on the POD Go.
+- Tested from RAM on a POD Go Wireless (with six snapshots and the ToneShift Edition): all five play, every
+  knob works, presets keep them, and the stock blocks, Legacy ones included, still work.
+
 ### DSP use
 
 NAM takes about **28%** of the POD Go's DSP (measured on the unit). The unit counts it as **2,850** of
@@ -294,6 +312,7 @@ It checks your file's MD5, builds the NAM code and runs it in a SHARC simulator 
 | DSP | NAM measured at 28.3% (median) of the 393.2 MHz DSP; heaviest admitted preset plays clean |
 | Install | Installed with Line 6 Updater; presets intact, NAM loads and plays |
 | Six snapshots | Installed: six-snapshot screen, LEDs, switches, MIDI, save and reload, power-cycle; POD Go Edit opens and saves. Coloured tiles and the return of snapshot 4 from RAM |
+| Five more effects | From RAM: all five play, knobs work, presets keep them; stock blocks unchanged. Not yet installed |
 
 ## HX Effects
 
@@ -318,6 +337,7 @@ Notes and the plan: [docs/research/HX_EFFECTS_NAM.md](docs/research/HX_EFFECTS_N
 - **POD Go Edit** shows the block as Line 6 Elektrik with Elektrik's knob names and DSP figure.
 - **Six snapshots** (option): POD Go Edit shows four; copying a preset in the editor, .pgp files and backups
   drop 5 and 6.
+- **Five more effects** (option): POD Go Edit doesn't know the five models.
 - **Input calibration** uses 11.5 dBu at full scale, the Helix family's figure; the POD Go measured
   11.44 dBu, the same. If a drive capture still feels off, adjust Input.
 - **Firmware 2.50 only.** Another firmware version needs the build updated.

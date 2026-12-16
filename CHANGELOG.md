@@ -3,6 +3,14 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-16: Five more effects (POD Go option)
+
+- **Five more effects** (`--hidden-blocks`, a tick box on the setup page; `podgo/hidden_blocks.py`): Vital Dist and
+  Vital Boost (Distortion), Cosmos Echo (Delay), Nonlinear and Dynamic Bloom (Reverb). They are complete in the
+  stock POD Go 2.50 firmware but have no menu item; this adds them at the end of their lists and keeps every stock
+  block. Entry 0 only, no code changes. Ran from RAM on a POD Go Wireless: all five play, presets keep them, and
+  the stock blocks still work. POD Go Edit doesn't know the five models. Experimental.
+
 ## 2026-12-13: POD Go Companion 0.9.9 (bug fixes)
 
 - **Remove 5 and 6** takes a preset back to four snapshots, with snapshots 1 to 4 unchanged, including when the

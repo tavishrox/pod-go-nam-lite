@@ -4,7 +4,7 @@
 // desktop build calls), l6ia_verify.py and hxf.py pack. The result's MD5 is compared with the build the
 // project tested (build_podgo.BUILT_MD5): a match means these are the very bytes that ran on a POD Go.
 //
-// Messages in:  { stock: ArrayBuffer, edition: bool, names: bool, snap6: bool }   (names: the Model knob shows the IR's name,
+// Messages in:  { stock: ArrayBuffer, edition: bool, names: bool, snap6: bool, hidden: bool }   (names: the Model knob shows the IR's name,
 //   podgo/model_names.py; snap6: hold MODE for six snapshots, podgo/snapshots6.py)
 //               { stock: ArrayBuffer, hxfx: true }   NAM A2 Lite for the HX Effects 3.80.0 (build.py, tools/effects.py)
 //               { stock: ArrayBuffer, only6: true }   six snapshots on stock 2.50, no NAM (snapshots6.make_image)
@@ -32,6 +32,11 @@ var BUILT_MD5_EDITION_NAMES = "5d1d4ffa6e3d2fe4a793e43b5b017cd5";
 // --snapshots6: "edition,names" -> MD5 (build_podgo.BUILT_MD5_SNAP6)
 var BUILT_MD5_SNAP6 = {"false,false": "5bf33f8fe1e53f8eccca31f422bdc2eb", "true,false": "b90cd8183c1b3fb9db0253d0a3c58b5d",
   "false,true": "ace8e0037b28ebf317303fd9b7cd734c", "true,true": "bf170727aa8c48b1986c80801385b507"};
+// --hidden-blocks: "edition,names,snap6" -> MD5 (build_podgo.BUILT_MD5_HIDDEN)
+var BUILT_MD5_HIDDEN = {"false,true,false": "158c8cf22e75af66c9381bf32c41b17c", "false,true,true": "a426ae3e274ebf1153cab1c1f71e7e8b",
+  "false,false,false": "e9dd569c1d35a8ec69bd0fc41cce24b4", "false,false,true": "628526479306c95a52a522f62bb77763",
+  "true,true,false": "9ed00ec58d33150f2d050f6ab5d788c0", "true,true,true": "102867dcb8d13734bc3230206abb8e58",
+  "true,false,false": "fe679c5880ad449afa37e3c635737664", "true,false,true": "69d49d3dc7ff5357dc8d84aeabc5546c"};
 // six snapshots only: podgo/snapshots6.py's OUT_NAME and BUILT_MD5
 var OUT_NAME_ONLY6 = "POD_Go_v2.50.0_6Snap.hxf";
 var BUILT_MD5_ONLY6 = "8b430a283861ef6a1cc7b7d632d1c604";
@@ -64,6 +69,7 @@ var SOURCES = [
   "podgo/podgo_e2.py",
   "podgo/model_names.py",
   "podgo/snapshots6.py",
+  "podgo/hidden_blocks.py",
   "podgo/snap6_ui.py",
   "podgo/snap6/snap6_code.bin",
   "podgo/snap6/snap6_syms.json",
@@ -86,14 +92,14 @@ var DRIVER = [
   "        if e.code not in (None, 0):",
   "            raise RuntimeError(out.getvalue() + str(e.code))",
   "    return out.getvalue()",
-  "def make(edition=False, names=False, snap6=False):",
+  "def make(edition=False, names=False, snap6=False, hidden=False):",
   "    import build_podgo, patch_amp",
   "    out = io.StringIO()",
   "    with contextlib.redirect_stdout(out):",
   "        data, _ = patch_amp.load_l6ia_from_any('/repo/build/stock.hxf')",
   "        image = build_podgo.make_image(data, open('/repo/build/nam_lite.asm').read(),",
   "                                       splashes=build_podgo.EDITION if edition else None, model_names=names,",
-  "                                       snapshots6=snap6)",
+  "                                       snapshots6=snap6, hidden_blocks=hidden)",
   "    open('/repo/build/nam_lite.l6ia', 'wb').write(image)",
   "    return out.getvalue()",
   "def make6():",
@@ -143,15 +149,17 @@ async function loadEdition(p) {
   editionLoaded = true;
 }
 
-async function build(stock, edition, names, snap6, only6, hxfx) {
+async function build(stock, edition, names, snap6, only6, hxfx, hidden) {
   if (hxfx) return buildHxfx(stock);
   var of = only6 ? 5 : 6;
   var outName = edition ? OUT_NAME_EDITION : OUT_NAME;
   if (names) outName = outName.replace(".hxf", "_Names.hxf");
   if (snap6) outName = outName.replace(".hxf", "_6Snap.hxf");
+  if (hidden && !only6) outName = outName.replace(".hxf", "_FX5.hxf");
   var pinnedMd5 = names ? (edition ? BUILT_MD5_EDITION_NAMES : BUILT_MD5_NAMES) : (edition ? BUILT_MD5_EDITION : BUILT_MD5);
   if (snap6) pinnedMd5 = BUILT_MD5_SNAP6[!!edition + "," + !!names];
-  if (only6) { edition = names = false; snap6 = true; outName = OUT_NAME_ONLY6; pinnedMd5 = BUILT_MD5_ONLY6; }
+  if (hidden) pinnedMd5 = BUILT_MD5_HIDDEN[!!edition + "," + !!names + "," + !!snap6];
+  if (only6) { edition = names = hidden = false; snap6 = true; outName = OUT_NAME_ONLY6; pinnedMd5 = BUILT_MD5_ONLY6; }
   progress(1, of, "Loading the build tools (about 15 MB, once)…");
   var p = await boot();
   if (edition) await loadEdition(p);
@@ -185,7 +193,7 @@ async function build(stock, edition, names, snap6, only6, hxfx) {
       step(n++, "Building the NAM kernel…", ["tools/sharc/nam_multi.py"].concat(KERNEL_ARGS, ["-o", "build/nam_lite.asm"]));
       progress(n++, of, "Adding NAM A2 Lite to the model list…");
       post({ type: "log", text: "$ build_podgo.make_image\n" });
-      post({ type: "log", text: make(!!edition, !!names, !!snap6) });
+      post({ type: "log", text: make(!!edition, !!names, !!snap6, !!hidden) });
     }
     var report = step(n++, "Checking every checksum…", ["tools/l6ia_verify.py", "build/nam_lite.l6ia"]);
     if (report.indexOf("ALL OK") < 0) throw new Error("The built image failed its checksum check.");
@@ -201,7 +209,7 @@ async function build(stock, edition, names, snap6, only6, hxfx) {
     try { p.FS.unlink("/repo/build/" + f); } catch (e) { /* gone */ }
   });
   var buf = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-  post({ type: "done", file: outName, bytes: buf, md5: outMd5, pinned: outMd5 === pinnedMd5, edition: !!edition, names: !!names, snap6: !!snap6, only6: !!only6 }, [buf]);
+  post({ type: "done", file: outName, bytes: buf, md5: outMd5, pinned: outMd5 === pinnedMd5, edition: !!edition, names: !!names, snap6: !!snap6, only6: !!only6, hidden: !!hidden }, [buf]);
 }
 
 // NAM A2 Lite for the HX Effects 3.80.0: build.py's steps for that unit (no simulator check, as above).
@@ -284,7 +292,7 @@ self.onmessage = function (e) {
     });
     return;
   }
-  build(e.data.stock, e.data.edition, e.data.names, e.data.snap6, e.data.only6, e.data.hxfx).catch(function (err) {
+  build(e.data.stock, e.data.edition, e.data.names, e.data.snap6, e.data.only6, e.data.hxfx, e.data.hidden).catch(function (err) {
     post({ type: "error", text: err && err.message ? err.message : String(err) });
   });
 };
