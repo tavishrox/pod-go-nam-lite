@@ -49,7 +49,7 @@ def test_sources_exist_and_cover_the_imports():
     names = {os.path.splitext(os.path.basename(p))[0] for p in sources}
     for mod in ('build_podgo', 'podgo_model', 'podgo_e2', 'kit_patch_amp', 'patch_amp', 'effects', 'l6ia',
                 'hxf', 'sasm', 'ssim', 'entry4_blob', 'nam_multi', 'nam_lite', 'nam_pack', 'l6ia_verify',
-                'model_names', 'snapshots6', 'snap6_ui', 'hidden_blocks'):
+                'model_names', 'snapshots6', 'snap6_ui', 'hidden_blocks', 'builds'):
         assert mod in names, mod
 
 

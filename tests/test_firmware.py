@@ -16,10 +16,13 @@ pytestmark = pytest.mark.firmware
 # Both units: the ten-knob NAM A2 Lite with its tone stack in Amp > NAM on Xenomorph Fuzz Mono's ID 555
 # (build.py's STEPS), the kernel's --mid-sweep, DSP cost 2275. The HX Stomp's is the image that ran on an
 # HX Stomp from RAM (the on-device smoke suite, every EQ band measured); the XL's has not run on an XL.
+sys.path.insert(0, str(ROOT / "tools"))
+import builds  # noqa: E402  (builds.json: the pins)
+
 BUILT_MD5 = {
-    "HX_STOMP_HXF": "a37659d04cf97218bd1c470c6519cdad",
-    "HX_STOMP_XL_HXF": "8918ab60ebff62ebfccd4fccb2bed85a",     # not run on an XL
-    "HX_EFFECTS_HXF": "2efb98791581b67116ba82c5ecd30ea2",      # Distortion > Mono (tools/effects.py); 4d2a4a8a ran on an HX Effects, this not yet
+    "HX_STOMP_HXF": builds.pin("hxstomp", ["nam"]),
+    "HX_STOMP_XL_HXF": builds.pin("hxstompxl", ["nam"]),      # not run on an XL
+    "HX_EFFECTS_HXF": builds.pin("hxfx", ["nam"]),            # Distortion > Mono (tools/effects.py); installed on an HX Effects 2026-11-16
 }
 
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NAM A2 Lite for POD Go and HX Effects · ToneShift</title>
-<meta name="description" content="Neural Amp Modeler captures on the Line 6 POD Go and HX Effects, built in your browser from your own firmware file. Plus MORF-X.">
+<title>NAM A2 Lite for Line 6 units · ToneShift</title>
+<meta name="description" content="Neural Amp Modeler captures and more on the Line 6 POD Go and HX Effects, built in your browser from your own firmware file.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -12,21 +12,50 @@
 body { margin: 0; font: 16px/1.6 var(--body);
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 32px 64px; }
-.wrap { max-width: 960px; margin: 0 auto; display: grid; gap: 36px; }
-h1, h2, p { margin: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 40px; }
+h1, h2, h3, p, ul { margin: 0; }
 h1 { font-size: clamp(34px, 7vw, 54px); }
+h2 { font-size: 22px; }
 header { display: grid; gap: 12px; }
-.lead { font-size: 18px; max-width: 62ch; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-.card { display: grid; gap: 10px; align-content: start; padding: 22px; border-radius: 14px; background: var(--panel);
-  border: 1px solid var(--rule); color: var(--ink); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
-.card:hover, .card:focus-visible { border-color: var(--cyan); transform: translateY(-2px); color: var(--ink); outline: none; }
-.card h2 { font-size: 26px; }
-.card p { color: var(--muted); font-size: 15px; }
-.card .go { font: 600 14px/1 var(--body); color: var(--cyan); margin-top: 4px; }
-.note { padding: 4px 0 4px 14px; font-size: 15px; max-width: 75ch; }
+.lead { font-size: 18px; max-width: 62ch; color: var(--ink); }
+
+/* three steps */
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; counter-reset: s; }
+.steps li { counter-increment: s; padding: 16px 18px; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); color: var(--muted); font-size: 15px; }
+.steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 8px;
+  border-radius: 50%; border: 1px solid var(--cyan); color: var(--cyan); font: 600 13px/1 var(--mono); }
+.steps b { color: var(--ink); }
+
+/* device cards */
+.devices { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.dev { display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; padding: 22px; border-radius: 14px; background: var(--panel); border: 1px solid var(--rule); }
+.dev .top { display: flex; gap: 14px; align-items: center; }
+.dev img { width: 88px; height: 64px; object-fit: contain; flex: none; }
+.dev h2 { font-family: var(--display); font-size: 26px; line-height: 1.1; }
+.dev .fw { font: 500 12px/1.2 var(--mono); color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.feats { list-style: none; padding: 0; display: grid; gap: 8px; }
+.feats li { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 15px; border-bottom: 1px solid var(--rule); padding-bottom: 7px; }
+.feats li span:first-child { color: var(--ink); }
+.chip { flex: none; font: 500 11px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 7px; border-radius: 5px; border: 1px solid; }
+.chip.t { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 50%, transparent); }
+.chip.e { color: var(--pink); border-color: color-mix(in srgb, var(--pink) 50%, transparent); }
+.chip.x { color: var(--muted); border-color: var(--rule); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.acts a { text-decoration: none; padding: 10px 14px; }
+.dev .ext { color: var(--muted); font-size: 15px; }
+
+/* apps */
+.apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.app { display: grid; gap: 8px; padding: 20px; border-radius: 14px; background: var(--panel); border: 1px solid var(--rule); color: var(--ink); text-decoration: none; transition: border-color 0.15s; }
+.app:hover, .app:focus-visible { border-color: var(--cyan); outline: none; color: var(--ink); }
+.app p { color: var(--muted); font-size: 15px; }
+.app.later { border-style: dashed; opacity: 0.75; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: 14px; }
+.legend span { display: inline-flex; gap: 8px; align-items: center; }
+.note { padding: 4px 0 4px 14px; border-left: 2px solid var(--pink); font-size: 15px; max-width: 75ch; color: var(--muted); }
+.note b { color: var(--ink); }
 footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 18px; }
-@media (prefers-reduced-motion: reduce) { .card:hover, .card:focus-visible { transform: none; } }
 </style>
 <link rel="stylesheet" href="web/pod-go/neon.css">
 </head>
@@ -34,37 +63,80 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
 <nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="./">ToneShift</a><div class="links"><a href="web/pod-go/">POD Go</a><a href="web/hx-effects/">HX Effects</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div></nav>
 <div class="wrap">
   <header>
-    <div class="eyebrow">Neural Amp Modeler on Line 6 hardware</div>
-    <h1>NAM A2 Lite</h1>
-    <p class="lead">Neural Amp Modeler captures of real amps and pedals, running on the unit's own DSP. Pick your device.</p>
+    <div class="eyebrow">Mods for Line 6 units</div>
+    <h1>NAM A2 Lite and more</h1>
+    <p class="lead">Neural Amp Modeler captures running on your unit's own DSP, plus a few extras. Built in your browser from your own copy of Line 6's firmware: nothing to install, nothing uploaded.</p>
   </header>
 
-  <div class="cards">
-    <a class="card" href="web/pod-go/">
-      <div class="eyebrow">Firmware 2.50</div>
-      <h2>POD Go</h2>
-      <p>POD Go and POD Go Wireless: NAM A2 Lite in the amp block, six snapshots and hybrid mode, the capture converter, the step-by-step guide and POD Go Companion.</p>
-      <span class="go">Firmware · Guide · Converter · Companion →</span>
-    </a>
-    <a class="card" href="web/hx-effects/">
-      <div class="eyebrow">Firmware 3.80.0</div>
-      <h2>HX Effects</h2>
-      <p>NAM A2 Lite under Distortion &gt; Mono, built from your own stock file. Based on hx-stomp-nam-lite; installed and tested on an HX Effects.</p>
-      <span class="go">Build, install, recovery →</span>
-    </a>
-    <a class="card" href="https://tavishrox.github.io/morf-x/">
-      <div class="eyebrow">Its own site</div>
-      <h2>MORF-X</h2>
-      <p>Blend one block between five tones on an X-Y pad, live over USB.</p>
-      <span class="go">tavishrox.github.io/morf-x →</span>
-    </a>
+  <ol class="steps" aria-label="How it works">
+    <li><b>Pick your device</b> below and drop Line 6's stock firmware file on its page.</li>
+    <li><b>Your browser builds it</b> and checks it byte for byte against the tested build: it says <b>Verified</b>.</li>
+    <li><b>Install it</b> with Line 6 Updater or Central, after a backup. Line 6's recovery always works.</li>
+  </ol>
+
+  <section class="devices" aria-label="Devices">
+    <article class="dev">
+      <div class="top"><img src="web/pod-go/devices/podgo.webp" alt=""><div><h2>POD Go</h2><div class="fw">POD Go · Wireless · firmware 2.50</div></div></div>
+      <div class="eyebrow">What you can add</div>
+      <ul class="feats">
+        <li><span>NAM A2 Lite in the amp block</span><span class="chip t">Tested</span></li>
+        <li><span>Capture names on the Model knob</span><span class="chip t">Tested</span></li>
+        <li><span>Six snapshots and hybrid mode</span><span class="chip t">Tested</span></li>
+        <li><span>ToneShift boot screen</span><span class="chip t">Tested</span></li>
+        <li><span>Five more effects</span><span class="chip e">Experimental</span></li>
+      </ul>
+      <div class="acts"><a class="btn" href="web/pod-go/#build">Build my firmware</a><a class="btn ghost" href="web/pod-go/how-to.html">Guide</a><a class="btn ghost" href="web/pod-go/converter.html">Converter</a><a class="btn ghost" href="web/pod-go/help.html">Help</a></div>
+    </article>
+
+    <article class="dev">
+      <div class="top"><img src="web/pod-go/devices/hxfx.webp" alt=""><div><h2>HX Effects</h2><div class="fw">Firmware 3.80.0</div></div></div>
+      <div class="eyebrow">What you can add</div>
+      <ul class="feats">
+        <li><span>NAM A2 Lite (Distortion &gt; Mono), up to three a preset</span><span class="chip t">Tested</span></li>
+        <!-- DRAFT: only if the amps/cabs/preamps build goes public (plan decision 3/4) -->
+        <!-- <li><span>Amps, preamps and classic cabs</span><span class="chip e">Experimental</span></li> -->
+      </ul>
+      <div class="acts"><a class="btn" href="web/hx-effects/#build">Build my firmware</a><a class="btn ghost" href="web/pod-go/converter.html">Converter</a><a class="btn ghost" href="web/hx-effects/#recovery">Recovery</a></div>
+    </article>
+
+    <article class="dev">
+      <div class="top"><img src="web/pod-go/devices/stomp.webp" alt=""><div><h2>HX Stomp / XL</h2><div class="fw">Firmware 3.80.0</div></div></div>
+      <div class="eyebrow">Where to go</div>
+      <ul class="feats">
+        <li><span>NAM A2 Lite in the amp list</span><span class="chip x">Derek Bui's project</span></li>
+      </ul>
+      <p class="ext">The original project this is built on covers the HX Stomp and XL.</p>
+      <div class="acts"><a class="btn ghost" href="https://github.com/nocaseguy/hx-stomp-nam-lite">hx-stomp-nam-lite →</a></div>
+    </article>
+  </section>
+
+  <div class="legend" aria-label="Labels">
+    <span><span class="chip t">Tested</span> that exact file was installed and played on a unit</span>
+    <span><span class="chip e">Experimental</span> ran from RAM, or installed only with other options</span>
   </div>
 
-  <p class="note"><b>Unofficial and experimental.</b> Not made or supported by Line 6 or Yamaha Guitar Group. Installing modified firmware is at your own risk and may void your warranty. HX Stomp and HX Stomp XL: use <a href="https://github.com/nocaseguy/hx-stomp-nam-lite">hx-stomp-nam-lite</a>.</p>
+  <section aria-labelledby="apps-h" style="display:grid;gap:14px">
+    <h2 id="apps-h">Apps</h2>
+    <div class="apps">
+      <a class="app" href="https://tavishrox.github.io/morf-x/">
+        <div class="eyebrow">Mac · Windows · Linux</div>
+        <h3>MORF-X</h3>
+        <p>Morph one block between five tones on an X-Y pad, live over USB.</p>
+      </a>
+      <!-- DRAFT: only if HX-Companion goes public again (plan decision) -->
+      <div class="app later" aria-label="HX-Companion, not public yet">
+        <div class="eyebrow">Coming back · experimental</div>
+        <h3>HX-Companion</h3>
+        <p>Edit presets, snapshots, blocks and IRs on POD Go, Helix and HX Effects, with the mods understood.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="note"><b>Unofficial and experimental.</b> Not made or supported by Line 6 or Yamaha Guitar Group. Installing modified firmware is at your own risk and may void your warranty. If you'd be uncomfortable recovering a unit, sleep on it.</p>
 
   <footer>
-    <p>Built on <a href="https://github.com/nocaseguy/hx-stomp-nam-lite">hx-stomp-nam-lite</a> by Derek Bui (HX Stomp, HX Stomp XL, HX Effects). <a href="https://www.neuralampmodeler.com">Neural Amp Modeler</a> by Steven Atkinson. POD Go port © 2026 Mark Daniels (TavishRox, ToneShift). GPL-3.0-or-later.</p>
-    <p>No Line 6 firmware, code or artwork is included, and no NAM captures.</p>
+    <p>Built on <a href="https://github.com/nocaseguy/hx-stomp-nam-lite">hx-stomp-nam-lite</a> by Derek Bui (HX Stomp, HX Stomp XL, HX Effects). <a href="https://www.neuralampmodeler.com">Neural Amp Modeler</a> by Steven Atkinson. POD Go port and extras © 2026 Mark Daniels (TavishRox, ToneShift). GPL-3.0-or-later.</p>
+    <p>No Line 6 firmware, code or artwork is included, and no NAM captures. Developers: <a href="https://github.com/tavishrox/pod-go-nam-lite">source, docs and builds.json on GitHub</a>.</p>
   </footer>
 </div>
 </body>

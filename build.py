@@ -30,11 +30,11 @@ import os
 import subprocess
 import sys
 
-STOCK_MD5 = {
-    "a2cd8f4ae56f49415380270ebc484bf1": "HX_Stomp",       # HX_Stomp_v3.80.0_0x103966115.hxf
-    "329e3a26d60d3de1988b6785fa833ee1": "HX_Stomp_XL",    # HX_Stomp_XL_v3.80.0_0x103966115.hxf (untried on a unit)
-    "7c2ebdf1bffb6bcc5f89dda97f91e40c": "HX_Effects",     # HX_Effects_v3.80.0_0xd97239907.hxf (ran on a unit)
-}
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+import builds  # noqa: E402  (tools/builds.py: builds.json, every pinned build in one place)
+
+UNIT = {"hxstomp": "HX_Stomp", "hxstompxl": "HX_Stomp_XL", "hxfx": "HX_Effects"}
+STOCK_MD5 = {builds.stock_md5(dev): unit for dev, unit in UNIT.items()}   # the three 3.80.0 stock files (builds.json)
 # The kernel and the patch_amp.py steps, per unit. Each step reads the previous one's output: patch_amp.py CMD IN OUT ARGS...
 #
 # The earlier four-knob build (NAM4; patch_amp.py add-fx-model --knobs nam4, kernel --no-tone): Model,

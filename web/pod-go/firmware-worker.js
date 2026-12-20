@@ -50,6 +50,8 @@ var EDITION_SOURCES = ["podgo/splash.py", "art/nam-a2-edition/wired.png", "art/n
 
 // What the build needs, relative to the repository root.
 var SOURCES = [
+  "builds.json",
+  "tools/builds.py",
   "tools/hxf.py",
   "tools/l6ia.py",
   "tools/l6ia_verify.py",
