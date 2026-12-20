@@ -3,6 +3,14 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-21: HX-Companion 1.0.1 (MORF-X point names)
+
+- **Name your MORF-X points**: double-click a point's name on the pad, docked or popped out, and type. Enter saves,
+  Esc cancels. Renaming alone keeps Line 6's knobs; clearing the name or Restore brings the original back.
+- **Save to MORF-X** has a Point name field, filled with the picked point's name. Favourites keep your names.
+- **Enter saves** in the Save to MORF-X and ★ Save as favourite dialogs.
+- Self-tested on POD Go, Helix and HX Effects presets, and checked by the owner on the app.
+
 ## 2026-12-20: HX-Companion 1.0.0, HX Effects amps, feature tags, short build names
 
 - **HX-Companion 1.0.0** (was POD Go Companion): one editor for the POD Go, the HX Effects and the Helix. New look;
