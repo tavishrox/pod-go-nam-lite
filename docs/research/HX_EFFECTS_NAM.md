@@ -5,8 +5,8 @@ the HX Effects was `hx_ctl.py --pid 0x4245 status` (read-only).
 
 ## Summary
 
-The HX Effects is already supported by upstream (Derek Bui's `hx-stomp-nam-lite`, which this repo
-forks), on **firmware 3.80.0 only**. The code is in this repo too (`build.py`, `tools/effects.py`,
+The HX Effects is already supported by the build this repo
+forks, on **firmware 3.80.0 only**. The code is in this repo too (`build.py`, `tools/effects.py`,
 `nam_multi.py --effects`), so no porting is needed for a first install. A Python build with the
 owner's own stock file should give a byte-identical copy of upstream's image (MD5 pinned in
 `tests/test_firmware.py`). What is missing is the **RAM run**: upstream's RAM loader is the Stomp's
@@ -33,9 +33,8 @@ Line 6 Updater) or a RAM loader port first (safer, more work).
 | Build | `python3 build.py HX_Effects_v3.80.0_0xd97239907.hxf` writes `build/HX_Effects_v3.80.0_NAM_A2_Lite.hxf` (~2 min, mostly the SHARC simulator check). Steps: `nam_multi.py --mid-sweep --effects` (kernel), `patch_amp.py effects-eq` (`tools/effects.py`), `patch_amp.py patch`, `l6ia_verify.py`, `hxf.py pack` |
 | Expected output | MD5 `2efb98791581b67116ba82c5ecd30ea2` (`tests/test_firmware.py`, the same pin upstream uses) |
 | Browser build | Upstream's setup page builds it in Chrome from the stock file. This fork's ToneShift page (`web/pod-go/`) is POD Go only and has no HX Effects path |
-| Tested on a unit? | **The previous build ran** on an HX Effects (Jerry Chuang, PRs #6 and #9; build `4d2a4a8a`). **The current build has not**: it adds only the loudness step to the DSP code, the same change that runs on the Stomp |
+| Tested on a unit? | **The previous build ran** on an HX Effects (PRs #6 and #9; build `4d2a4a8a`). **The current build has not**: it adds only the loudness step to the DSP code, the same change that runs on the Stomp |
 | RAM run | **None.** Upstream README: "the RAM loader is the HX Stomp's" |
-| Credits | Scott's first HX Effects port (`scottlynn73/hx-effects-nam-lite`) found the User IR store and model tables; Jerry Chuang the browser and display fixes |
 
 How it differs from the Stomp build (`tools/effects.py`):
 

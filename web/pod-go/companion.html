@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>POD Go Companion</title>
-<meta name="description" content="POD Go Companion: a free preset and snapshot editor for the Line 6 POD Go, for Mac and Windows.">
+<title>HX-Companion</title>
+<meta name="description" content="HX-Companion: a free preset and snapshot editor with the MORF-X tone pad, for the Line 6 POD Go, HX Effects and Helix, on Mac and Windows.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -15,178 +15,376 @@
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #15181a; --panel: #1d2124; --ink: #e8ebe9; --muted: #9aa3a7; --rule: #343a3e;
-    --accent: #f0782f; --accent-ink: #1a0d05; --ok: #5cc28a; --warn: #e3a447; --bad: #f2786d; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #15181a; --panel: #1d2124; --ink: #e8ebe9; --muted: #9aa3a7; --rule: #343a3e;
-  --accent: #f0782f; --accent-ink: #1a0d05; --ok: #5cc28a; --warn: #e3a447; --bad: #f2786d; color-scheme: dark;
-}
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); padding: 28px 16px 64px; }
-.wrap { max-width: 820px; margin: 0 auto; display: grid; gap: 30px; }
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 56px; }
 h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 800; font-stretch: 85%; line-height: 1.04; }
-h2 { font-size: 23px; font-weight: 700; font-stretch: 90%; display: flex; gap: 12px; align-items: baseline; }
-h2 .n { font: 600 13px/1 var(--mono); color: var(--accent-ink); background: var(--accent); border-radius: 4px; padding: 5px 7px; }
-h3 { font-size: 16px; font-weight: 700; }
-p { margin: 0; max-width: 68ch; }
+h1 { font-size: clamp(38px, 5.6vw, 62px); line-height: 0.98; white-space: nowrap; }
+h2 { font-size: clamp(26px, 3.6vw, 34px); line-height: 1.08; }
+h3 { font-size: 18px; }
+p { margin: 0; max-width: 66ch; }
 a { color: var(--accent); }
-code, kbd, .mono { font-family: var(--mono); font-size: 0.9em; }
-kbd { border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--panel); white-space: nowrap; }
-b.ui { font-weight: 600; background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 3px; padding: 0 3px; }
-.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-.lead { color: var(--muted); font-size: 16px; }
-header, section { display: grid; gap: 14px; }
-section { border-top: 1px solid var(--rule); padding-top: 22px; }
-ol.steps { margin: 0; padding-left: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
-ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
-ol.steps > li::before { content: counter(s); font: 600 13px/26px var(--mono); text-align: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); }
-ol.steps > li > div { padding-top: 2px; display: grid; gap: 4px; }
-ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
-.note, .warn, .ok { border-left: 4px solid var(--muted); background: var(--panel); border-radius: 0 8px 8px 0; padding: 12px 14px; display: grid; gap: 6px; }
-.warn { border-color: var(--warn); }
-.ok { border-color: var(--ok); }
-.bad { color: var(--bad); font-weight: 600; }
-table { border-collapse: collapse; width: 100%; font-size: 14px; }
-th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-th { font-weight: 600; color: var(--muted); }
-.tablewrap { overflow-x: auto; }
-.links td:first-child { white-space: nowrap; font-weight: 600; }
-.links td a { word-break: break-all; }
-.check { list-style: none; padding: 0; }
-.check li::before { content: "☐ "; font-family: var(--mono); }
-.toc { columns: 2 240px; padding-left: 20px; display: block; }
-footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-top: 1px solid var(--rule); padding-top: 18px; }
+code, .mono { font-family: var(--mono); font-size: 0.9em; }
+.eyebrow { font: 500 12px/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.lead { font-size: 18px; color: var(--muted); }
+.muted { color: var(--muted); }
+section { display: grid; gap: 18px; }
 .btnrow { display: flex; flex-wrap: wrap; gap: 10px; }
-.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; padding: 9px 14px; border-radius: 8px; }
-.btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
-@media print {
-  :root { --bg: #fff; --panel: #f4f5f3; }
-  body { padding: 0; font-size: 11.5pt; }
-  .btnrow { display: none; }
-  section { break-inside: auto; }
-  h2, h3 { break-after: avoid; }
-  ol.steps > li, .note, .warn, .ok, tr { break-inside: avoid; }
-  a { color: var(--ink); }
-  .links td a { color: var(--accent); }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; padding: 11px 16px; border-radius: 8px; border: 1.5px solid var(--accent); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+.btn.big { font-size: 16px; padding: 13px 18px; }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 13px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); }
+.tablewrap tr:last-child td { border-bottom: 0; }
+
+/* labels */
+.lbl { display: inline-block; font: 600 11px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 7px 4px; border-radius: 5px; white-space: nowrap; vertical-align: 2px; }
+.lbl.t { color: #0c0a18; background: var(--ok); }
+.lbl.x { color: var(--pink, #ec7bb6); border: 1px solid currentColor; padding: 4px 6px 3px; }
+
+/* hero: text left, a stack of screenshots right */
+.hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
+.hero .txt { display: grid; gap: 18px; align-content: center; }
+.devs { display: flex; flex-wrap: wrap; gap: 8px; }
+.devs span { font: 500 13px/1 var(--mono); padding: 8px 10px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); background: var(--panel); display: inline-flex; gap: 7px; align-items: center; }
+.devs span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.devs span.x::before { background: var(--pink, #ec7bb6); }
+.stack { position: relative; aspect-ratio: 1.18; }
+.stack img { position: absolute; display: block; height: auto; border-radius: 10px; border: 1px solid var(--rule); box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+.stack .back { width: 82%; right: 0; top: 0; opacity: 0.92; }
+.stack .front { width: 82%; left: 0; top: 24%; }
+.stack .pad { width: 25%; right: 3%; bottom: 0; border-color: #5fe0db88; box-shadow: 0 0 0 1px #5fe0db33, 0 18px 50px rgba(0,0,0,.6), 0 0 60px #5fe0db30; }
+.stack .tagline { position: absolute; left: 2%; bottom: 2%; font: 500 12px/1.3 var(--mono); color: var(--muted); max-width: 52%; }
+
+/* MORF-X spotlight */
+.morf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; padding: 34px; border-radius: 18px;
+  border: 1px solid #5fe0db55; background: radial-gradient(circle at 15% 20%, #5fe0db18, transparent 55%), radial-gradient(circle at 90% 90%, #ec7bb614, transparent 50%), var(--panel); }
+.morf .txt { display: grid; gap: 14px; }
+.morf .facts { list-style: none; padding: 0; display: grid; gap: 8px; }
+.morf .facts li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
+.morf .facts li::before { content: "◆"; color: var(--cyan, #5fe0db); font-size: 12px; line-height: 1.9; }
+.demo { display: grid; gap: 10px; width: 100%; max-width: 420px; justify-self: center; }
+.demo .padbox { position: relative; aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--rule); background:
+  linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 12.5% 12.5%, linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 12.5% 12.5%, #0b0a17;
+  touch-action: none; cursor: crosshair; user-select: none; overflow: hidden; }
+.demo .padbox::before, .demo .padbox::after { content: ""; position: absolute; background: #ffffff22; }
+.demo .padbox::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.demo .padbox::after { top: 50%; left: 0; right: 0; height: 1px; }
+.demo .c { position: absolute; font: 500 12px/1 var(--mono); color: #a8a2c0; z-index: 1; pointer-events: none; }
+.demo .c.on { color: #ebe8f5; }
+.demo .c0 { left: 10px; top: 10px; } .demo .c1 { right: 10px; top: 10px; } .demo .c2 { left: 10px; bottom: 10px; }
+.demo .c3 { right: 10px; bottom: 10px; } .demo .c4 { left: 50%; top: calc(50% + 16px); transform: translateX(-50%); }
+/* the puck and its glow move by transform only (no layout), at most once per frame */
+.demo .puck, .demo .glow { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+.demo .puck { width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #fff; z-index: 2;
+  box-shadow: 0 0 0 6px #ffffff14, 0 0 26px 8px #5fe0db55; }
+.demo .glow { width: 60%; aspect-ratio: 1; margin: -30% 0 0 -30%; border-radius: 50%; background: radial-gradient(closest-side, #ec7bb640, transparent); }
+.demo .amp { display: grid; gap: 10px; padding: 12px 12px 10px; border: 1px solid var(--rule); border-radius: 12px; background: linear-gradient(#1a1730, #120f22); }
+.demo .amphead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font: 600 13px/1.2 var(--body); }
+.demo .amphead small { font: 500 11px/1 var(--mono); color: var(--muted); }
+.demo .tone { font: 600 12px/1 var(--mono); color: var(--cyan, #5fe0db); }
+.demo .knobs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.demo .k { display: grid; justify-items: center; gap: 5px; font: 500 10px/1.1 var(--mono); color: var(--muted); text-align: center; }
+.demo .k .dial { position: relative; width: 100%; max-width: 44px; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3a3550, #1b1828 70%); border: 1px solid #ffffff1f; box-shadow: 0 2px 6px #0008; }
+.demo .k .dial::after { content: ""; position: absolute; left: 50%; top: 7%; width: 3px; height: 34%; margin-left: -1.5px; border-radius: 2px;
+  background: var(--cyan, #5fe0db); transform-origin: 50% 126%; transform: rotate(var(--a, 0deg)); will-change: transform; }
+.demo .k b { font: 600 11px/1 var(--mono); color: #ebe8f5; }
+.demo .cap { font-size: 13px; color: var(--muted); }
+
+/* feature grid: a bento of crops from the app */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.tile { grid-column: span 2; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--rule); border-radius: 14px; background: var(--panel); overflow: hidden; transition: border-color .15s; }
+.tile:hover { border-color: #5fe0db66; }
+.tile.w3 { grid-column: span 3; } .tile.w4 { grid-column: span 4; }
+.tile .shot { background: #0b0a17; border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.tile .shot img { display: block; width: 100%; height: auto; }
+.tile .shot.pad { padding: 18px 18px 0; } .tile .shot.pad img { border-radius: 8px 8px 0 0; }
+.tile .body { padding: 16px 18px 18px; display: grid; gap: 7px; align-content: start; }
+.tile .body p { font-size: 14px; color: var(--muted); }
+.tile.text .shot { min-height: 150px; font: 600 15px/1.3 var(--mono); color: var(--ink); padding: 20px; text-align: center; flex-direction: column; gap: 10px; }
+.glyph { font: 700 44px/1 var(--display); background: linear-gradient(135deg, var(--pink, #ec7bb6), var(--cyan, #5fe0db)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* big screenshot band */
+.band { display: grid; gap: 12px; }
+.band img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--rule); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.band .switch { display: flex; gap: 6px; }
+.band .switch button { font: 600 13px/1 var(--body); padding: 9px 13px; border-radius: 8px; border: 1px solid var(--rule); background: transparent; color: var(--muted); cursor: pointer; }
+.band .switch button[aria-pressed="true"] { color: #0c0a18; background: var(--cyan, #5fe0db); border-color: var(--cyan, #5fe0db); }
+.band figcaption { color: var(--muted); font-size: 13px; }
+
+/* install and notes */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.box { border: 1px solid var(--rule); background: var(--panel); border-radius: 12px; padding: 18px 20px; display: grid; gap: 10px; align-content: start; }
+.box ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.box h3 { font-size: 17px; }
+.warn { border-left: 3px solid var(--pink, #ec7bb6); background: var(--panel); border-radius: 0 12px 12px 0; padding: 16px 18px; display: grid; gap: 8px; }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-top: 1px solid var(--rule); padding-top: 18px; }
+
+@media (max-width: 860px) {
+  .hero, .morf, .two { grid-template-columns: 1fr; }
+  .morf { padding: 22px; }
+  .bento { grid-template-columns: 1fr 1fr; }
+  .tile, .tile.w3, .tile.w4 { grid-column: span 2; }
 }
-@page { size: A4; margin: 16mm 14mm; }
-.openbox { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; }
-.openbox h3 { font-size: 19px; }
-.hero-shot { margin: 18px 0 4px; }
-.hero-shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule, #333); box-shadow: 0 12px 40px rgba(0,0,0,.45); }
-.hero-shot figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
-.openbox ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 16px; }
-.btn.big { font-size: 17px; padding: 12px 18px; }
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
 </style>
 <link rel="stylesheet" href="neon.css">
 </head>
 <body>
-<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a href="index.html" aria-current="true">POD Go</a><a href="../hx-effects/">HX Effects</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div><div class="ptabs" role="navigation" aria-label="POD Go pages"><span class="ptabs-label">POD Go</span><a href="index.html">Firmware</a><a href="how-to.html">Guide</a><a href="converter.html">Converter</a><a href="companion.html" aria-current="page">Companion</a><a href="help.html">Help</a></div></nav>
+<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a class="nav-home" href="../../" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a href="./">POD Go</a><a href="../hx-effects/">HX Effects</a><a href="companion.html" aria-current="page">HX-Companion</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div></nav>
 <main class="wrap">
 
-<header>
-  <p class="eyebrow">POD Go · POD Go Wireless · Mac · Windows · free</p>
-  <h1>POD Go Companion</h1>
-  <p class="lead">A preset and snapshot editor for the POD Go. Edit blocks and snapshots, morph between settings with
-    the MORF-X pad, set up footswitches and EXP, and load NAM captures, with your POD Go connected over USB.</p>
-  <div class="btnrow">
-    <a class="btn big" href="https://github.com/tavishrox/pod-go-nam-lite/releases/latest">Download for Mac (.dmg)</a>
-    <a class="btn big" href="https://github.com/tavishrox/pod-go-nam-lite/releases/latest">Download for Windows (.exe)</a>
-    <a class="btn ghost" href="#need">What you need</a>
+<header class="hero">
+  <div class="txt">
+    <p class="eyebrow">Mac · Windows · free · experimental</p>
+    <h1>HX-Companion</h1>
+    <p class="lead">A preset and snapshot editor for your Line 6 unit, with the <b>MORF-X</b> tone pad built in.
+      Edit blocks, snapshots and footswitches live over USB, load NAM captures and IRs from TONE3000, and blend
+      a block between five tones with one drag.</p>
+    <div class="devs" aria-label="Works with">
+      <span title="Tested">POD Go</span><span class="x" title="Experimental">HX Effects</span><span class="x" title="Experimental">Helix</span>
+    </div>
+    <div class="btnrow">
+      <a class="btn big" href="https://github.com/tavishrox/pod-go-nam-lite/releases/latest">Download for Mac</a>
+      <a class="btn big" href="https://github.com/tavishrox/pod-go-nam-lite/releases/latest">Download for Windows</a>
+      <a class="btn ghost" href="#need">What you need</a>
+    </div>
   </div>
-
-  <figure class="hero-shot">
-    <img src="companion-studio.webp" width="2000" height="1276" alt="POD Go Companion in the Studio theme: snapshots, the signal chain, a delay block's knobs, footswitches and the MORF-X tone pad">
-    <figcaption>The NAM Full Board template, with the delay block open.</figcaption>
-  </figure>
-
-  <div class="openbox" id="open">
-    <h3>Mac: opening it the first time, allow it in Privacy &amp; Security</h3>
-    <p><b>POD Go Companion isn't signed by Apple, so the first time you open it your Mac will block it.
-      That's expected. To open it:</b></p>
-    <ol>
-      <li><b>Open the .dmg and drag POD Go Companion into Applications.</b></li>
-      <li><b>Double-click POD Go Companion. When your Mac says it can't verify it, click Done</b> (not Move to Bin).</li>
-      <li><b>Open System Settings → Privacy &amp; Security, scroll down and click Open Anyway</b> next to POD Go Companion.</li>
-      <li><b>Click Open Anyway again and enter your Mac password.</b></li>
-    </ol>
-    <p>You only do this once; after that it opens normally. On macOS 14 Sonoma or older you can instead
-      <b>right-click (or Control-click) the app and choose Open</b>, then Open again.</p>
-  </div>
-
-  <div class="openbox" id="open-win">
-    <h3>Windows: installing it the first time</h3>
-    <p><b>The installer isn't signed, so Windows will warn you about it. That's expected. To install:</b></p>
-    <ol>
-      <li><b>Double-click POD Go Companion Setup.</b></li>
-      <li><b>When Windows says "Windows protected your PC", click More info, then Run anyway.</b></li>
-      <li><b>Follow the installer, then open POD Go Companion from the Start menu.</b></li>
-    </ol>
-    <p>Install <b>POD Go Edit</b> first: it also installs Line 6's POD Go driver, which the Companion needs to connect.</p>
-  </div>
-
-  <div class="warn">
-    <p><b>Unofficial and experimental.</b> Not made or supported by Line 6 or Yamaha Guitar Group. Use it at your own risk.</p>
-    <p><b>This is an early test version, and it will have bugs.</b> The POD Go may sometimes disconnect from the app;
-      if it does, click Connect POD Go again. Your preset stays open in the app. Please
-      <a href="https://github.com/tavishrox/pod-go-nam-lite/issues/new/choose">report anything odd on GitHub</a>,
-      with what you clicked just before it happened.</p>
-    <p><b>Saving presets to your POD Go is still being tested.</b> An earlier version was taken offline after a POD Go
-      stopped starting up following preset saves. Changes you make live to the current tone have been tested on a
-      POD Go Wireless. Before saving anything to the unit, back up with POD Go Edit, and keep Line 6 Updater handy:
-      reinstalling the firmware brings a POD Go back.</p>
+  <div class="stack" aria-label="Screenshots">
+    <img class="back" src="shots/editor-hxfx.webp" width="2000" height="1278" alt="HX-Companion connected to an HX Effects, with a Helix amp block from the modded firmware">
+    <img class="front" src="shots/editor-podgo.webp" width="2000" height="1278" alt="HX-Companion editing a POD Go preset: snapshots, the signal chain, the on/off grid, footswitches and the MORF-X pad">
+    <img class="pad" src="shots/morf-x-pad.webp" width="408" height="646" alt="The MORF-X pad: five tones of the Hall reverb, with Restore and Save as favourite">
   </div>
 </header>
 
-<section id="need">
-  <h2>What you need</h2>
-  <ul>
-    <li><b>A Mac</b> (Apple silicon or Intel) <b>or a Windows 10 or 11 PC</b> (64-bit). Windows is newer and less tested than the Mac.</li>
-    <li><b>POD Go Edit installed.</b> The Companion reads block names, ranges and defaults from your own copy of POD Go
-      Edit, and on Windows it connects through the Line 6 driver POD Go Edit installs. Quit POD Go Edit before
-      connecting, as only one app can talk to the POD Go at a time.</li>
-    <li><b>A POD Go or POD Go Wireless on firmware 2.50</b>, connected over USB. Tested on a POD Go Wireless; the wired POD Go is supported but not yet tested.</li>
-  </ul>
+<section class="morf" id="morf-x" aria-labelledby="morf-h">
+  <div class="txt">
+    <p class="eyebrow">Get to your tone fast with</p>
+    <h2 id="morf-h">MORF-X, built in</h2>
+    <p>The pad is always in view beside the editor. Click a block and it plays that block's five tones, on the
+      corners and the middle. Drag the puck and the block's knobs blend between them, live on your unit. It mirrors
+      the Focus View idea from Line 6's Stadium, on the units you already own.</p>
+    <ul class="facts">
+      <li>Tone sets for amps, drives, delays, reverbs and more, ready to play</li>
+      <li>Make a point your own: dial the knobs in and <b>Save to MORF-X…</b> keeps them on one of the five points, in this preset. Switch between <b>This preset</b> and the <b>Originals</b>, and <b>Restore…</b> puts back one point or all five</li>
+      <li>Keep a block's five points as a <b>MORF-X favourite</b>, saved on your computer, for any preset</li>
+      <li>Pop the pad out into its own window and keep it beside the editor</li>
+      <li>Knobs set to SNAP change in the current snapshot only</li>
+      <li>Works on the POD Go, the HX Effects and the Helix</li>
+    </ul>
+  </div>
+  <div class="demo" id="demo">
+    <div class="padbox" role="img" aria-label="A MORF-X pad to try: move over it to blend five tones of the Grammatico GSG amp">
+      <div class="glow"></div>
+      <span class="c c0">Dirty Blues</span><span class="c c1">Rippin'</span><span class="c c2">Lead 2</span><span class="c c3">Rock Rhythm</span><span class="c c4">Sing Clean</span>
+      <div class="puck"></div>
+    </div>
+    <div class="amp" aria-hidden="true">
+      <div class="amphead"><span>Grammatico GSG <small>amp block</small></span><span class="tone" id="dtone"></span></div>
+      <div class="knobs" id="dknobs"></div>
+    </div>
+    <p class="cap">Try it: drag across the pad. The amp's knobs blend between its five MORF-X tones, as they do on your unit in the app.</p>
+  </div>
 </section>
 
-<section id="firmware">
-  <h2>Which firmware?</h2>
-  <p>Most of the Companion works on Line 6's normal firmware 2.50. Three features need modified firmware from the
-    <a href="index.html">setup page</a>, and the app tells you when you're using one of them:</p>
+<section aria-labelledby="feat-h">
+  <h2 id="feat-h">Everything on one screen</h2>
+  <div class="bento">
+    <article class="tile w4">
+      <div class="shot"><img src="shots/snapshots-grid.webp" width="1200" height="682" alt="The signal chain and the snapshot on/off grid" loading="lazy"></div>
+      <div class="body"><h3>Blocks and snapshots</h3><p>Add, move and swap blocks, then switch each one on or off per snapshot from a single grid. Up to six snapshots with the POD Go's six-snapshot firmware.</p></div>
+    </article>
+    <article class="tile">
+      <div class="shot pad"><img src="shots/footswitches.webp" width="596" height="752" alt="Footswitch assignments" loading="lazy"></div>
+      <div class="body"><h3>Footswitches</h3><p>Name and assign every switch, in stomp or hybrid mode.</p></div>
+    </article>
+    <article class="tile w3">
+      <div class="shot"><img src="shots/amp-block.webp" width="1200" height="478" alt="A Helix amp block open on an HX Effects" loading="lazy"></div>
+      <div class="body"><h3>Amps on the HX Effects <span class="lbl x">Experimental</span></h3><p>With the amps firmware, the HX Effects gets Helix amps, preamps and classic cabs, and HX-Companion edits them like any other block.</p></div>
+    </article>
+    <article class="tile w3 text">
+      <div class="shot"><span class="glyph">T3K</span>Capture or IR, picked on TONE3000, straight onto the unit</div>
+      <div class="body"><h3>TONE3000, built in</h3><p>Sign in with your own TONE3000 account, pick a NAM capture or an IR, and it goes into the NAM block or a free IR slot. Each keeps its creator and licence.</p></div>
+    </article>
+    <article class="tile w4">
+      <div class="shot"><img src="shots/feature-chips.webp" width="1240" height="100" alt="The connection chip: HX Effects 3.80 with NAM, AMPS and CABS" loading="lazy"></div>
+      <div class="body"><h3>It knows your firmware</h3><p>New builds from this site carry a feature tag. HX-Companion reads it when you connect and shows what your unit has: NAM, amps, preamps, cabs. Then it only offers what will play.</p></div>
+    </article>
+    <article class="tile text">
+      <div class="shot"><span class="glyph">NAM</span>Captures by name</div>
+      <div class="body"><h3>The NAM block</h3><p>Pick a capture by name, with its own tone stack, on NAM firmware.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="look-h">
+  <h2 id="look-h">Have a look</h2>
+  <div class="switch" role="group" aria-label="Screenshot">
+    <button type="button" aria-pressed="true" data-src="shots/editor-podgo.webp" data-cap="POD Go: the NAM Full Board template, with the Hall reverb open and its MORF-X pad on the right.">POD Go</button>
+    <button type="button" aria-pressed="false" data-src="shots/editor-hxfx.webp" data-cap="HX Effects on the amps firmware: an A30 Fawn amp, a delay and a reverb, with the amp's MORF-X pad. The chip at the top shows NAM, AMPS and CABS.">HX Effects</button>
+  </div>
+  <figure style="margin:0; display:grid; gap:10px">
+    <img id="lookimg" src="shots/editor-podgo.webp" width="2000" height="1278" alt="HX-Companion's main window" loading="lazy">
+    <figcaption id="lookcap">POD Go: the NAM Full Board template, with the Hall reverb open and its MORF-X pad on the right.</figcaption>
+  </figure>
+</section>
+
+<section id="devices" aria-labelledby="dev-h">
+  <h2 id="dev-h">What it does on each unit</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Unit</th><th>What HX-Companion does</th><th>Status</th></tr>
+    <tr><td><b>POD Go</b>, POD Go Wireless</td><td>Edit presets, blocks and snapshots live; footswitches and EXP; MORF-X; the NAM block; TONE3000 captures and IRs; six snapshots and hybrid mode with that firmware</td><td><span class="lbl t">Tested</span></td></tr>
+    <tr><td><b>HX Effects</b></td><td>Edit blocks and snapshots live; MORF-X; IRs; the NAM block; TONE3000; amps, preamps and cabs with the amps firmware. Saving to the unit goes to preset 23A only for now; other presets open read-only</td><td><span class="lbl x">Experimental</span></td></tr>
+    <tr><td><b>Helix</b> Floor</td><td>Edit presets and snapshots; MORF-X. The Helix stays on Line 6's own firmware</td><td><span class="lbl x">Experimental</span></td></tr>
+  </table></div>
+  <p class="muted"><b>Tested</b>: used and checked on that unit. <b>Experimental</b>: works on a unit, still being proven. Back up first.</p>
+</section>
+
+<section id="need" aria-labelledby="need-h">
+  <h2 id="need-h">What you need</h2>
+  <div class="two">
+    <div class="box">
+      <h3>A computer</h3>
+      <ul>
+        <li>A <b>Mac</b> (Apple silicon or Intel) or a <b>Windows 10 or 11</b> PC (64-bit). Windows is newer and less tested.</li>
+        <li>A USB cable to your unit.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Line 6's editor for your unit</h3>
+      <ul>
+        <li><b>POD Go</b>: POD Go Edit installed, firmware 2.50.</li>
+        <li><b>HX Effects</b> and <b>Helix</b>: HX Edit installed. HX Effects firmware 3.80.</li>
+        <li>HX-Companion reads block names, ranges and defaults from your own copy of the editor; on Windows it also uses the driver the editor installs. Quit the editor before connecting: only one app can talk to the unit at a time.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="firmware" aria-labelledby="fw-h">
+  <h2 id="fw-h">Which firmware?</h2>
+  <p>Most of HX-Companion works on Line 6's own firmware. A few features need a modified build from this site, and the app tells you when you're using one:</p>
   <div class="tablewrap"><table>
     <tr><th>Feature</th><th>Firmware needed</th></tr>
-    <tr><td>Everything else: blocks, snapshots 1–4, MORF-X, footswitches, EXP</td><td>Normal Line 6 firmware 2.50</td></tr>
-    <tr><td>The NAM block</td><td>NAM firmware (on normal firmware it plays as a Line 6 amp)</td></tr>
-    <tr><td>Snapshots 5 and 6</td><td>The <b>Six snapshots and hybrid mode</b> option (or Six snapshots only)</td></tr>
-    <tr><td>Hybrid footswitch mode</td><td>The same option: <b>Six snapshots and hybrid mode</b></td></tr>
+    <tr><td>Blocks, snapshots, MORF-X, footswitches, EXP, IRs</td><td>Line 6's own firmware</td></tr>
+    <tr><td>The NAM block</td><td>NAM firmware: <a href="index.html">POD Go</a> or <a href="../hx-effects/">HX Effects</a> (on stock firmware the block plays as a Line 6 model)</td></tr>
+    <tr><td>POD Go snapshots 5 and 6, hybrid footswitch mode</td><td>The POD Go's <b>Six snapshots and hybrid mode</b> option</td></tr>
+    <tr><td>Amps, preamps and cabs on the HX Effects</td><td>The HX Effects' <b>Helix amps, preamps and classic cabs</b> option</td></tr>
   </table></div>
-  <div class="btnrow"><a class="btn ghost" href="index.html">Get or build the firmware</a></div>
+  <div class="btnrow"><a class="btn ghost" href="index.html">POD Go firmware</a><a class="btn ghost" href="../hx-effects/">HX Effects firmware</a></div>
 </section>
 
-<section id="t3k">
-  <h2>NAM captures from TONE3000</h2>
-  <p>Sign in with your own TONE3000 account to browse captures and load them straight into a NAM block. Each capture
-    keeps its creator, gear and licence. Powered by <a href="https://www.tone3000.com">TONE3000</a>.</p>
+<section id="install" aria-labelledby="inst-h">
+  <h2 id="inst-h">Installing it the first time</h2>
+  <div class="two">
+    <div class="box" id="open">
+      <h3>Mac: allow it in Privacy &amp; Security</h3>
+      <p>HX-Companion isn't signed by Apple, so your Mac blocks it the first time. That's expected.</p>
+      <ol>
+        <li>Open the .dmg and drag HX-Companion into Applications.</li>
+        <li>Double-click it. When your Mac says it can't verify it, click <b>Done</b> (not Move to Bin).</li>
+        <li>Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
+        <li>Click <b>Open Anyway</b> again and enter your Mac password.</li>
+      </ol>
+      <p class="muted">Only once. On macOS 14 or older: right-click the app, choose Open, then Open again.</p>
+    </div>
+    <div class="box" id="open-win">
+      <h3>Windows: past SmartScreen</h3>
+      <p>The installer isn't signed, so Windows warns you. That's expected.</p>
+      <ol>
+        <li>Double-click <b>HX-Companion Setup</b>.</li>
+        <li>At "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Follow the installer, then open HX-Companion from the Start menu.</li>
+      </ol>
+      <p class="muted">Install Line 6's editor first (POD Go Edit or HX Edit): it also installs the driver HX-Companion needs.</p>
+    </div>
+  </div>
+  <div class="warn">
+    <p><b>Unofficial and experimental.</b> Not made or supported by Line 6 or Yamaha Guitar Group. Use it at your own risk.</p>
+    <p><b>Back up before saving to your unit</b>, with POD Go Edit or HX Edit, and keep Line 6 Central handy: reinstalling
+      the firmware brings a unit back. An earlier version was taken offline after a POD Go stopped starting up following
+      preset saves; live changes to the current tone are tested, and saving is still being proven.</p>
+    <p>If the unit disconnects, click Connect again: your preset stays open in the app. Please
+      <a href="https://github.com/tavishrox/pod-go-nam-lite/issues/new/choose">report anything odd on GitHub</a>, with what you clicked just before.</p>
+  </div>
 </section>
 
-<section id="help">
-  <h2>Help and problems</h2>
-  <p>The app has a built-in guide: click <b>Guide</b> at the top. Connection problems and common questions: <a href="help.html#faq">Help</a>. To report a problem,
-    <a href="https://github.com/tavishrox/pod-go-nam-lite/issues/new/choose">open an issue on GitHub</a>.</p>
+<section id="help" aria-labelledby="help-h">
+  <h2 id="help-h">Help</h2>
+  <p>The app has a built-in guide: click <b>Guide</b> at the top. Connection problems and common questions are on the
+    <a href="help.html#faq">Help page</a>. To report a problem, <a href="https://github.com/tavishrox/pod-go-nam-lite/issues/new/choose">open an issue on GitHub</a>.</p>
 </section>
 
 <footer>
-  <p>POD Go Companion © 2026 Mark Daniels (TavishRox, ToneShift). Free to use.</p>
-  <p>Line 6, POD Go and POD Go Edit are trademarks of Yamaha Guitar Group, Inc., used here only to say what this works with.
-    No Line 6 firmware, code, data or artwork is included: the Companion reads them from your own POD Go Edit install.
-    TONE3000 is a trademark of its owner.</p>
+  <p>HX-Companion © 2026 Mark Daniels (TavishRox, ToneShift). Free to use. TONE3000 features powered by <a href="https://www.tone3000.com">TONE3000</a>.</p>
+  <p>Line 6, POD Go, POD Go Edit, HX Effects, Helix, HX Edit and Stadium are trademarks of Yamaha Guitar Group, Inc., used here only
+    to say what this works with. No Line 6 firmware, code, data or artwork is included: HX-Companion reads them from your own
+    Line 6 editor install. TONE3000 is a trademark of its owner.</p>
 </footer>
 
 </main>
+<script>
+(function () {
+  // The MORF-X demo: the Grammatico GSG amp's five MORF-X tones (centre and corners), blended the way the app does it.
+  var box = document.querySelector("#demo .padbox"), puck = box.querySelector(".puck"), glow = box.querySelector(".glow");
+  var labels = box.querySelectorAll(".c"), toneEl = document.getElementById("dtone"), kbox = document.getElementById("dknobs");
+  var KN = ["Drive", "Bass", "Mid", "Treble", "Presence", "Ch Vol", "Master"];
+  // tones in label order: top left, top right, bottom left, bottom right, centre; knob values 0..1
+  var T = [
+    ["Dirty Blues", [0.40, 0.45, 0.40, 0.40, 0.50, 0.31, 0.31]],
+    ["Rippin'",     [0.72, 0.28, 0.49, 0.32, 0.27, 0.38, 0.35]],
+    ["Lead 2",      [0.56, 0.45, 0.33, 0.40, 0.42, 0.38, 0.35]],
+    ["Rock Rhythm", [0.56, 0.59, 0.40, 0.33, 0.20, 0.36, 0.31]],
+    ["Sing Clean",  [0.59, 0.45, 0.40, 0.32, 0.42, 0.31, 0.35]]
+  ];
+  var dials = [], vals = [];
+  KN.forEach(function (n) {
+    var k = document.createElement("div"); k.className = "k";
+    k.innerHTML = '<div class="dial"></div><b></b><span></span>'; k.lastChild.textContent = n;
+    kbox.appendChild(k); dials.push(k.firstChild); vals.push(k.children[1]);
+  });
+  function weights(x, y) {          // x, y in -1..1 (y up): centre and corners, as in the app
+    var c = (1 - Math.abs(x)) * (1 - Math.abs(y)), s = (x + 1) / 2, t = (y + 1) / 2, r = 1 - c;
+    return [r * (1 - s) * t, r * s * t, r * (1 - s) * (1 - t), r * s * (1 - t), c];
+  }
+  var px = 0.72, py = 0.3, queued = false, lastTop = -1;
+  function draw() {
+    queued = false;
+    var W = box.clientWidth, H = box.clientHeight, tr = "translate(" + (px * W).toFixed(1) + "px," + (py * H).toFixed(1) + "px)";
+    puck.style.transform = tr; glow.style.transform = tr;
+    var w = weights(px * 2 - 1, 1 - py * 2), top = w.indexOf(Math.max.apply(null, w));
+    for (var i = 0; i < KN.length; i++) {
+      var v = 0; for (var j = 0; j < 5; j++) v += w[j] * T[j][1][i];
+      dials[i].style.setProperty("--a", (-135 + v * 270).toFixed(1) + "deg");
+      vals[i].textContent = (v * 10).toFixed(1);
+    }
+    if (top !== lastTop) { lastTop = top; toneEl.textContent = "≈ " + T[top][0]; labels.forEach(function (l, k) { l.classList.toggle("on", k === top); }); }
+  }
+  function set(x, y) { px = Math.min(1, Math.max(0, x)); py = Math.min(1, Math.max(0, y)); if (!queued) { queued = true; requestAnimationFrame(draw); } }
+  var rect = null;
+  function at(e) { if (!rect) rect = box.getBoundingClientRect(); set((e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height); }
+  var down = false;
+  box.addEventListener("pointerdown", function (e) { down = true; rect = null; box.setPointerCapture(e.pointerId); at(e); });
+  box.addEventListener("pointermove", function (e) { if (down || e.pointerType === "mouse") at(e); });
+  box.addEventListener("pointerup", function () { down = false; });
+  box.addEventListener("pointerenter", function () { rect = null; });
+  window.addEventListener("scroll", function () { rect = null; }, { passive: true });
+  window.addEventListener("resize", function () { rect = null; set(px, py); });
+  set(px, py);
+
+  // The screenshot switch
+  var img = document.getElementById("lookimg"), cap = document.getElementById("lookcap");
+  document.querySelectorAll(".band .switch button").forEach(function (b, _, all) {
+    b.addEventListener("click", function () {
+      all.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      img.src = b.dataset.src; cap.textContent = b.dataset.cap;
+    });
+  });
+})();
+</script>
 </body>
 </html>

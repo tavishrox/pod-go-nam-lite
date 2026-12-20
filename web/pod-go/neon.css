@@ -35,6 +35,11 @@ a:hover { color: #9cefeb; }
 .neon-nav .links a { font: 500 14px/1.8 var(--body); color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
 .neon-nav .links a:hover { color: var(--ink); }
 .neon-nav .links a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--cyan); }
+.neon-nav .links { align-items: center; }
+.neon-nav .links a.nav-home { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; margin-right: 6px;
+  border: 1px solid var(--rule); border-radius: 8px; color: var(--muted); }
+.neon-nav .links a.nav-home:hover, .neon-nav .links a.nav-home:focus-visible { color: var(--cyan); border-color: var(--cyan); }
+.neon-nav .links a.nav-home[aria-current="page"] { color: var(--cyan); border-color: #5fe0db88; }
 
 /* ---------- type ---------- */
 h1, h2, h3 { font-family: var(--display); font-stretch: normal; color: var(--ink); }
@@ -150,3 +155,4 @@ footer { color: var(--muted); border-top-color: var(--rule); }
   .ptabs a { white-space: nowrap; padding: 7px 12px; font-size: 13px; }
 }
 @media print { .ptabs { display: none !important; } }
+.neon-nav .links a.nav-home svg { width: 24px; height: 24px; }

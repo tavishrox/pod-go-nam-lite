@@ -4,9 +4,8 @@ A Neural Amp Modeler block for the **Line 6 POD Go and POD Go Wireless, firmware
 [NAM](https://www.neuralampmodeler.com) "A2 Lite" captures of real amps and pedals on the POD Go's own
 DSP, as an amp block, next to everything the POD Go already does.
 
-This is a port of [hx-stomp-nam-lite](https://github.com/nocaseguy/hx-stomp-nam-lite) by Derek Bui,
-which does the same for the HX Stomp, HX Stomp XL and HX Effects. POD Go port by Mark Daniels (TavishRox, ToneShift).
-The [HX Effects page](https://tavishrox.github.io/pod-go-nam-lite/web/hx-effects/) builds upstream's HX Effects 3.80.0 build, tested on an HX Effects
+POD Go port by Mark Daniels (TavishRox, ToneShift).
+The [HX Effects page](https://tavishrox.github.io/pod-go-nam-lite/web/hx-effects/) builds the HX Effects 3.80.0 build, tested on an HX Effects
 ([HX Effects](#hx-effects) below).
 
 > **Unofficial and experimental.** Not affiliated with, endorsed by or supported by Line 6 or Yamaha
@@ -60,8 +59,8 @@ The bootloader is never touched, which is what keeps [Recovery](#recovery) possi
 ## What's needed
 
 - A POD Go or POD Go Wireless with **firmware 2.50**, and the official
-  `POD_Go_v2.50.0_0x6e984472.hxf` (Line 6 Updater downloads it; MD5 `e0ea3e1ed32f0f353b79f6ad39631838`).
-- A Mac or Windows computer with **Line 6 Updater** and **POD Go Edit**.
+  `POD_Go_v2.50.0_0x6e984472.hxf` (from [line6.com/software](https://line6.com/software/); MD5 `e0ea3e1ed32f0f353b79f6ad39631838`).
+- **Line 6 Central** (Mac or Windows) and **POD Go Edit**.
 - To build the firmware: Python 3.10 or newer with `numpy` (see [Building](#building)).
 
 No Line 6 firmware is included in this project, and **built firmware must not be shared**: it contains
@@ -134,7 +133,7 @@ snapshots once the preset is saved. Under brackets the name is cut to 14 charact
 
 Tick **Six snapshots** on the setup page (or `--snapshots6` on the command line). Or choose **Six snapshots
 only** at the top of the builder for stock 2.50 with six snapshots and nothing else: no NAM, Elektrik as it
-was (`python3 podgo/snapshots6.py POD_Go_v2.50.0_0x6e984472.hxf` on the command line; MD5 d4fde819, the same
+was (`python3 podgo/snapshots6.py POD_Go_v2.50.0_0x6e984472.hxf` on the command line; MD5 e7000fe0, the same
 six-snapshot code as the NAM builds).
 
 - **Hold MODE** (top right) and the footswitches become six snapshot switches: bottom row **1 2 3**, top row
@@ -178,7 +177,7 @@ stock block stays (`podgo/hidden_blocks.py`).
 - They take the preset IDs of five Send/Return blocks the POD Go never offers in its menus (213, 214, 195, 196,
   217). Their DSP costs are the HX Stomp's plus 15%.
 - **POD Go Edit doesn't know these five models.** Edit and save presets that use them on the POD Go, or with the
-  POD Go Companion 0.9.12 or later.
+  HX-Companion 0.9.12 or later.
 - Tested from RAM on a POD Go Wireless (with six snapshots and the ToneShift Edition): all five play, every
   knob works, presets keep them, and the stock blocks, Legacy ones included, still work.
 
@@ -261,8 +260,7 @@ it is not changed. A build with an image based on Line 6's artwork is for your o
 
 1. Turn the POD Go off and on, so it is running its installed firmware.
 2. **Back up** with POD Go Edit (presets and IRs). Quit POD Go Edit.
-3. Open **Line 6 Updater**, work offline if offered, choose your POD Go, choose **Choose File** (or
-   *use local file*), and pick the built `.hxf`.
+3. Open **Line 6 Central**, choose your POD Go, install from a local file, and pick the built `.hxf`.
 4. Don't unplug or power off until the update has finished and the unit has restarted.
 
 Presets and IRs stay on the unit.
@@ -283,7 +281,7 @@ If the unit stops at the splash screen or an update fails:
 
 1. Turn the POD Go off.
 2. Hold **Page >** and turn it on: update mode.
-3. In Line 6 Updater, install the stock `POD_Go_v2.50.0_0x6e984472.hxf` with Choose File.
+3. In Line 6 Central, install the stock `POD_Go_v2.50.0_0x6e984472.hxf` from a local file.
 
 On the HX Effects: hold **>** (the right arrow) at power-on instead, and install the stock
 `HX_Effects_v3.80.0_0xd97239907.hxf`.
@@ -300,8 +298,39 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 ```
 
 It checks your file's MD5, builds the NAM code and runs it in a SHARC simulator against a reference
-(bit for bit, including the 32-sample call test), then writes `build/POD_Go_v2.50.0_NAM.hxf` (`_NAM_TS` for the ToneShift Edition, then `_Names` and `_6Snap` for those options).
+(bit for bit, including the 32-sample call test), then writes `build/PG250_NAM-NAMES.hxf`: `PG250_` and the features joined by `-` in the order `NAM`, `ED` (ToneShift Edition),
+`NAMES` (on unless `--no-model-names`), `6SNAP`, `FX5`; for example `PG250_NAM-ED-NAMES-6SNAP-FX5.hxf`. Six snapshots only
+writes `PG250_6SNAP.hxf`.
+Every build carries the feature tag HX-Companion reads in its version string (`v2.01-19-g6e98f` plus two hex digits
+of feature bits); every pinned MD5 is in [builds.json](builds.json).
 `--donor plexi` builds the earlier variant that replaces Brit Plexi Brt instead of Elektrik.
+
+### Every build
+
+All 17 POD Go builds, from [builds.json](builds.json) (the source of truth). The setup page makes the ones with
+capture names and `PG250_6SNAP.hxf`; the rest need `--no-model-names` on the command line. Labels: **tested**, that
+exact file installed and played on a POD Go; **experimental**, run from RAM or only another combination installed.
+Install every one as in [Install](#install); [Recovery](#recovery) is the same for all.
+
+| File | Adds | Command | Label | Feature tag | MD5 |
+|---|---|---|---|---|---|
+| `PG250_NAM.hxf` | NAM A2 Lite | `podgo/build_podgo.py --no-model-names` | tested | `v2.01-19-g6e98f01` | `45f2b8ba63c325d101ce100b5faa2313` |
+| `PG250_NAM-ED.hxf` | NAM A2 Lite, ToneShift Edition boot screen | `podgo/build_podgo.py --edition --no-model-names` | tested | `v2.01-19-g6e98f81` | `97e5bd337fbbfa1b37839c7ecc63dd13` |
+| `PG250_NAM-NAMES.hxf` | NAM A2 Lite, capture names on the Model knob | `podgo/build_podgo.py` | tested | `v2.01-19-g6e98f41` | `69b2fb668f950322710a5ec56acd10dc` |
+| `PG250_NAM-ED-NAMES.hxf` | NAM A2 Lite, ToneShift Edition boot screen, capture names on the Model knob | `podgo/build_podgo.py --edition` | tested | `v2.01-19-g6e98fc1` | `d49085a90cf480ba2338cef33bf64890` |
+| `PG250_NAM-6SNAP.hxf` | NAM A2 Lite, six snapshots and hybrid mode | `podgo/build_podgo.py --snapshots6 --no-model-names` | experimental | `v2.01-19-g6e98f21` | `c5e9b06fd573e1c3c74c04cecc11652f` |
+| `PG250_NAM-ED-6SNAP.hxf` | NAM A2 Lite, ToneShift Edition boot screen, six snapshots and hybrid mode | `podgo/build_podgo.py --edition --snapshots6 --no-model-names` | experimental | `v2.01-19-g6e98fa1` | `68f5aea88374faf331fd18eff4d1b50a` |
+| `PG250_NAM-NAMES-6SNAP.hxf` | NAM A2 Lite, capture names on the Model knob, six snapshots and hybrid mode | `podgo/build_podgo.py --snapshots6` | experimental | `v2.01-19-g6e98f61` | `4a6380767b441211605b3e7cd0bb6d6f` |
+| `PG250_NAM-ED-NAMES-6SNAP.hxf` | NAM A2 Lite, ToneShift Edition boot screen, capture names on the Model knob, six snapshots and hybrid mode | `podgo/build_podgo.py --edition --snapshots6` | tested | `v2.01-19-g6e98fe1` | `79310b77a1ee0eb590b718ca8982d5b4` |
+| `PG250_6SNAP.hxf` | six snapshots and hybrid mode | `podgo/snapshots6.py` | experimental | `v2.01-19-g6e98f20` | `e7000fe0b8a92e862488f0b347787b41` |
+| `PG250_NAM-FX5.hxf` | NAM A2 Lite, five more effects | `podgo/build_podgo.py --hidden-blocks --no-model-names` | experimental | `v2.01-19-g6e98f11` | `fc097cf8215e95fdf92208372c418c9b` |
+| `PG250_NAM-6SNAP-FX5.hxf` | NAM A2 Lite, six snapshots and hybrid mode, five more effects | `podgo/build_podgo.py --snapshots6 --hidden-blocks --no-model-names` | experimental | `v2.01-19-g6e98f31` | `700603836e867a0f8eca2fbc8210529a` |
+| `PG250_NAM-NAMES-FX5.hxf` | NAM A2 Lite, capture names on the Model knob, five more effects | `podgo/build_podgo.py --hidden-blocks` | experimental | `v2.01-19-g6e98f51` | `3f840e93cfc045fb937d839089df5961` |
+| `PG250_NAM-NAMES-6SNAP-FX5.hxf` | NAM A2 Lite, capture names on the Model knob, six snapshots and hybrid mode, five more effects | `podgo/build_podgo.py --snapshots6 --hidden-blocks` | experimental | `v2.01-19-g6e98f71` | `d69c184594e485f58524f5a191fd68a6` |
+| `PG250_NAM-ED-FX5.hxf` | NAM A2 Lite, ToneShift Edition boot screen, five more effects | `podgo/build_podgo.py --edition --hidden-blocks --no-model-names` | experimental | `v2.01-19-g6e98f91` | `074c3cd49276e174b719cfc178329c8a` |
+| `PG250_NAM-ED-6SNAP-FX5.hxf` | NAM A2 Lite, ToneShift Edition boot screen, six snapshots and hybrid mode, five more effects | `podgo/build_podgo.py --edition --snapshots6 --hidden-blocks --no-model-names` | experimental | `v2.01-19-g6e98fb1` | `b08a653241aa6c119d3f057c726af798` |
+| `PG250_NAM-ED-NAMES-FX5.hxf` | NAM A2 Lite, ToneShift Edition boot screen, capture names on the Model knob, five more effects | `podgo/build_podgo.py --edition --hidden-blocks` | experimental | `v2.01-19-g6e98fd1` | `e8e2480682278058867734b249fe2f68` |
+| `PG250_NAM-ED-NAMES-6SNAP-FX5.hxf` | NAM A2 Lite, ToneShift Edition boot screen, capture names on the Model knob, six snapshots and hybrid mode, five more effects | `podgo/build_podgo.py --edition --snapshots6 --hidden-blocks` | experimental | `v2.01-19-g6e98ff1` | `9aa41c86f386fb9e71e4dce7d72e8b05` |
 
 ## Tested on the unit
 
@@ -317,18 +346,41 @@ It checks your file's MD5, builds the NAM code and runs it in a SHARC simulator 
 
 ## HX Effects
 
-The [HX Effects page](https://tavishrox.github.io/pod-go-nam-lite/web/hx-effects/) builds upstream's HX Effects 3.80.0 build
-(`build.py`, `tools/effects.py`; Derek Bui, HX Effects port by Jerry Chuang and Scott) from your own stock
-`HX_Effects_v3.80.0_0xd97239907.hxf` (MD5 `7c2ebdf1bffb6bcc5f89dda97f91e40c`). The result is checked against
-upstream's pinned MD5 `2efb98791581b67116ba82c5ecd30ea2`; `python3 build.py HX_Effects_v3.80.0_0xd97239907.hxf`
-gives the same bytes.
+The [HX Effects page](https://tavishrox.github.io/pod-go-nam-lite/web/hx-effects/) builds the HX Effects 3.80.0 build
+(`build.py`, `tools/effects.py`) from your own stock
+`HX_Effects_v3.80.0_0xd97239907.hxf` (MD5 `7c2ebdf1bffb6bcc5f89dda97f91e40c`), always with the feature tag
+HX-Companion reads (`tools/hxfx_tag.py`; `d972f` plus feature bits). Ticked, the Helix amps, preamps and classic
+cabs option adds those as well, from Line 6's own `HX_Stomp_v3.80.0_0x103966115.hxf`
+(`tools/hx_effects_amps.py`). The page checks the result against the pins in [builds.json](builds.json); the
+command line gives the same bytes:
+
+```bash
+python3 build.py HX_Effects_v3.80.0_0xd97239907.hxf --tag
+python3 build.py HX_Effects_v3.80.0_0xd97239907.hxf --amps HX_Stomp_v3.80.0_0x103966115.hxf
+```
+
+With no option, `build.py` makes the untagged build (MD5 `2efb98791581b67116ba82c5ecd30ea2`), the one first
+installed.
+
+| File | Adds | Command | Label | Feature tag | MD5 |
+|---|---|---|---|---|---|
+| `HXE380_NAM.hxf` | NAM A2 Lite and the feature tag | `build.py HX_Effects_v3.80.0_0xd97239907.hxf --tag` | experimental | `d972f01` | `253abc7aca603743f490030a2a24d533` |
+| `HXE380_NAM-AMP-PRE-CAB.hxf` | NAM A2 Lite, Helix amps and preamps, the 41 classic cabs, and the feature tag | `build.py HX_Effects_v3.80.0_0xd97239907.hxf --amps HX_Stomp_v3.80.0_0x103966115.hxf` | experimental | `d972f0f` | `86ad250a60954aee2c38c4b5748ed511` |
+| `HX_Effects_v3.80.0_NAM_A2_Lite.hxf` | NAM A2 Lite, no feature tag (HX-Companion sees stock firmware) | `build.py HX_Effects_v3.80.0_0xd97239907.hxf (no option)` | tested | `d972399` | `2efb98791581b67116ba82c5ecd30ea2` |
+
+The installed amps image (`d972f07`, built outside the repository before the preamp bit existed) and the
+research builds with extra effects are in [builds.json](builds.json) but are not offered here.
 
 - **Tested:** installed with Line 6 Updater on an HX Effects and played (2026-11-16): NAM plays, Model switches
   captures, presets with NAM save and reopen from HX Edit. The first run of this build on an HX Effects.
 - **Where:** Distortion > Mono, in Xenomorph Fuzz Mono's place (presets that used it open NAM). HX Edit shows the
   block as "Xenomorph Fuzz". Up to three NAM blocks a preset; DSP use not measured on this unit.
 - **Captures:** the same `.wav` files as the POD Go, imported as User IRs in HX Edit.
-- **No run from RAM** (no RAM loader for this unit yet). Recovery: hold **>** at power-on, stock file, Line 6 Updater.
+- **Helix amps, preamps and classic cabs** *(experimental)*: the HX Stomp's 111 amps and its preamps under
+  Wah > Amps + Preamps (up to three amps a preset), and the 41 classic cabs under EQ > Cabs. Installed with Line 6
+  Central on an HX Effects and played (2026-12-20).
+- **No run from RAM** (no RAM loader for this unit yet). Recovery: hold **>** at power-on, then install the stock
+  file with Line 6 Central.
 
 Notes and the plan: [docs/research/HX_EFFECTS_NAM.md](docs/research/HX_EFFECTS_NAM.md).
 
@@ -338,7 +390,7 @@ Notes and the plan: [docs/research/HX_EFFECTS_NAM.md](docs/research/HX_EFFECTS_N
 - **POD Go Edit** shows the block as Line 6 Elektrik with Elektrik's knob names and DSP figure.
 - **Six snapshots** (option): POD Go Edit shows four; copying a preset in the editor, .pgp files and backups
   drop 5 and 6.
-- **Five more effects** (option): POD Go Edit doesn't know the five models (the Companion 0.9.12 does).
+- **Five more effects** (option): POD Go Edit doesn't know the five models (HX-Companion 0.9.12 does).
 - **Input calibration** uses 11.5 dBu at full scale, the Helix family's figure; the POD Go measured
   11.44 dBu, the same. If a drive capture still feels off, adjust Input.
 - **Firmware 2.50 only.** Another firmware version needs the build updated.
@@ -358,9 +410,6 @@ For anyone porting further, the full log is `docs/PODGO_PORT_MAP.md`. In short:
 
 ## Credits and licence
 
-- [hx-stomp-nam-lite](https://github.com/nocaseguy/hx-stomp-nam-lite) by **Derek Bui**: the NAM
-  kernel, converter, build tools and RAM loader this port is built on.
-- [Neural Amp Modeler](https://www.neuralampmodeler.com) by Steven Atkinson: the A2 model format.
 - POD Go port: this project, copyright (C) 2026 Mark Daniels (TavishRox, ToneShift), GPL-3.0-or-later.
 
-GPL-3.0, as the upstream project. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+GPL-3.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

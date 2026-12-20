@@ -12,7 +12,9 @@ The setup pages run these same Python tools in your browser (Pyodide), so both g
 python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 ```
 
-POD Go 2.50 (NAM and Model-knob names by default; add `--edition`, `--snapshots6`, `--hidden-blocks`):
+POD Go 2.50 (NAM and Model-knob names by default; add `--edition`, `--snapshots6`, `--hidden-blocks`, or
+`--no-model-names` to leave the names out). Output names are `PG250_` and the features, e.g.
+`PG250_NAM-ED-NAMES-6SNAP-FX5.hxf`; all 17, with MD5s, in [POD_GO.md](../POD_GO.md#every-build):
 
 ```bash
 .venv/bin/python podgo/build_podgo.py POD_Go_v2.50.0_0x6e984472.hxf
@@ -29,6 +31,16 @@ HX Effects, HX Stomp or HX Stomp XL 3.80.0:
 ```bash
 .venv/bin/python build.py HX_Effects_v3.80.0_0xd97239907.hxf
 ```
+
+HX Effects with the feature tag HX-Companion reads (`--tag`), or with the Helix amps, preamps and classic cabs as well
+(`--amps`, which also needs Line 6's HX Stomp 3.80.0 file, where their menus and tables come from):
+
+```bash
+.venv/bin/python build.py HX_Effects_v3.80.0_0xd97239907.hxf --tag
+.venv/bin/python build.py HX_Effects_v3.80.0_0xd97239907.hxf --amps HX_Stomp_v3.80.0_0x103966115.hxf
+```
+
+They write `HXE380_NAM.hxf` and `HXE380_NAM-AMP-PRE-CAB.hxf` (MD5s in [POD_GO.md](../POD_GO.md#hx-effects)).
 
 Outputs go to `build/`. Each build compares its MD5 with the pinned one and says whether it's the project's build.
 Try a POD Go build from RAM before installing it: [RAM_RUN.md](../RAM_RUN.md).
@@ -58,7 +70,8 @@ The port in detail: [PODGO_PORT_MAP.md](PODGO_PORT_MAP.md).
   128 user presets load with NAM unaffected; NAM measured at 28.3% of the DSP and counted as 2,850 of the unit's
   9,000 budget units; the heaviest preset the unit admits plays clean. Wired POD Go: same firmware file, not yet tried.
 - **HX Effects 3.80.0:** upstream's build, byte for byte, installed and played
-  ([research/HX_EFFECTS_NAM.md](research/HX_EFFECTS_NAM.md)).
+  ([research/HX_EFFECTS_NAM.md](research/HX_EFFECTS_NAM.md)); the NAM, amps, preamps and cabs image installed
+  with Line 6 Central and played (2026-12-20).
 - Per build: the `label` in [builds.json](../builds.json).
 
 ## Layout

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one column; a hero with the video, then the steps in order, then reference and credits */
+/* Layout: one column; a hero with the video, then the steps in order, then reference */
 :root {
   --bg: #e9ebe8; --panel: #f6f7f5; --ink: #1a1d1f; --muted: #5d6468; --rule: #c9cdca;
   --accent: #c2410c; --accent-ink: #ffffff; --lcd: #13262b; --lcd-ink: #9fe3d6; --warn: #a15c07;
@@ -101,12 +101,12 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
 <link rel="stylesheet" href="../pod-go/neon.css">
 </head>
 <body>
-<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a href="../pod-go/">POD Go</a><a href="./" aria-current="page">HX Effects</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div></nav>
+<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a class="nav-home" href="../../" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a href="../pod-go/">POD Go</a><a href="./" aria-current="page">HX Effects</a><a href="../pod-go/companion.html">HX-Companion</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div></nav>
 <div class="wrap">
   <header>
     <div class="eyebrow">HX Effects · firmware 3.80.0</div>
     <h1>NAM A2 Lite for HX Effects</h1>
-    <p class="lead"><b>HX Effects: NAM A2 Lite</b> from stock HX Effects 3.80.0 · tested on an HX Effects by ToneShift · based on <a href="https://github.com/nocaseguy/hx-stomp-nam-lite">hx-stomp-nam-lite</a> (Derek Bui; HX Effects port by Jerry Chuang and Scott)</p>
+    <p class="lead"><b>HX Effects: NAM A2 Lite</b> from stock HX Effects 3.80.0 · tested on an HX Effects by ToneShift · <b>Helix amps, preamps and cabs unlocked</b></p>
     <div class="cta">
       <a class="btn" href="../pod-go/converter.html">Convert your captures</a>
       <a class="btn ghost" href="https://github.com/tavishrox/pod-go-nam-lite/blob/main/docs/research/HX_EFFECTS_NAM.md">HX Effects notes</a>
@@ -124,34 +124,52 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
         <div class="builder">
           <div class="s6info" id="hxfxinfo">
             <p><b>For the HX Effects.</b> Drop Line 6's stock <code>HX_Effects_v3.80.0_0xd97239907.hxf</code> (about 4 MB). NAM A2 Lite appears under <b>Distortion &gt; Mono</b>, in place of Xenomorph Fuzz Mono (presets using that model open NAM instead; Xenomorph Fuzz Stereo stays). Up to three NAM blocks per preset. Captures go in User IR slots with HX Edit, picked with the <b>Model</b> knob; the knob pop-up shows the capture's name. HX Edit shows the block as "Xenomorph Fuzz".</p>
-            <p><b>No run from RAM</b> on the HX Effects: install it with Line 6 Updater. <b>Recovery:</b> hold <b>&gt;</b> while turning it on (update mode) and install the stock file with Line 6 Updater.</p>
+            <p><b>No run from RAM</b> on the HX Effects: install it with Line 6 Central. <b>Recovery:</b> hold <b>&gt;</b> while turning it on (update mode) and install the stock file with Line 6 Central.</p>
           </div>
+          <label class="opt" id="fwampsopt"><input type="checkbox" id="fwamps"> <span><b>Helix amps, preamps and classic cabs</b> <i>(experimental)</i>: the HX Stomp's 111 amps and its preamps under <b>Wah &gt; Amps + Preamps</b> (up to three amps a preset), and the 41 classic cabs under <b>EQ &gt; Cabs</b>. Needs Line 6's <code>HX_Stomp_v3.80.0_0x103966115.hxf</code> as well (about 45 MB, free from Line 6), where their menus and settings come from. Installed and played on an HX Effects.</span></label>
+          <p class="small">Every build carries a feature tag, so <a href="../pod-go/companion.html">HX-Companion</a> knows what your firmware has and offers it.</p>
           <label class="drop" id="fwdrop" tabindex="0" for="fwpick">
             <strong id="fwdroptitle">Drop HX_Effects_v3.80.0_0xd97239907.hxf here</strong>
             <span id="fwdropsize">or click to choose · about 4 MB · it stays on this computer</span>
             <span>Always the stock file: every build starts from your own copy of Line 6's file, because their code can't be shared.</span>
           </label>
-          <input type="file" id="fwpick" accept=".hxf" hidden>
+          <input type="file" id="fwpick" accept=".hxf" multiple hidden>
           <div class="fwstatus" id="fwstatus" role="status" hidden></div>
           <div class="row" id="fwdone" hidden><a class="btn" id="fwsave" href="#" download>Download firmware</a><button class="btn ghost" id="fwagain" type="button">Build another</button></div>
           <details id="fwlogbox" hidden><summary>Technical details</summary><pre id="fwlog"></pre></details>
         </div>
         <p class="small">The first build downloads the build tools (about 15 MB) and takes 30–90 seconds. Keep this tab open until it finishes. It checks your file's fingerprint first, and at the end compares the result with the build the project tested on that unit: it says <b>Verified</b> only when every byte matches.</p>
         <details><summary>Prefer the command line?</summary>
-        <pre>python3 build.py HX_Effects_v3.80.0_0xd97239907.hxf</pre>
-        <p class="small">Upstream's build (<code>build.py</code>, <code>tools/effects.py</code>); the result is checked against upstream's pinned MD5 <code>2efb98791581b67116ba82c5ecd30ea2</code>, the same bytes as this page.</p></details></div></li>
-      <li><div><h3>Install with Line 6 Updater</h3><p>Quit HX Edit, open Line 6 Updater, choose <b>Choose File</b> and pick the built file. Don't unplug until it has restarted. Presets and IRs stay.</p></div></li>
+        <pre>python3 build.py HX_Effects_v3.80.0_0xd97239907.hxf --tag
+python3 build.py HX_Effects_v3.80.0_0xd97239907.hxf --amps HX_Stomp_v3.80.0_0x103966115.hxf</pre>
+        <p class="small">The same bytes as this page (<code>build.py</code>, <code>tools/effects.py</code>, <code>tools/hxfx_tag.py</code>, <code>tools/hx_effects_amps.py</code>), checked against the pins in <code>builds.json</code>. With no option, <code>build.py</code> makes the untagged build, pinned MD5 <code>2efb98791581b67116ba82c5ecd30ea2</code>.</p></details></div></li>
+      <li><div><h3>Install with Line 6 Central</h3><p>Quit HX Edit. Open <b>Line 6 Central</b>, install from a local file and pick the built file. Don't unplug until it has restarted. Presets and IRs stay.</p></div></li>
       <li><div><h3>Convert your captures</h3><p>On the <a href="../pod-go/converter.html">converter page</a>: drop in NAM <b>A2 Lite</b> captures (48 kHz) and download the .wav files. Nothing is uploaded. The same <code>.wav</code> files as the POD Go, imported as User IRs in HX Edit.</p></div></li>
     </ol>
   </section>
 
+  <section aria-labelledby="builds">
+    <h2 id="builds">Every build</h2>
+    <p>Every HX Effects 3.80.0 build this page or <code>build.py</code> makes, from the project's list of pinned builds
+      (<a href="https://github.com/tavishrox/pod-go-nam-lite/blob/main/builds.json">builds.json</a>). The page says <b>Verified</b> only when your file's
+      MD5 matches. <b>Tested</b>: that exact file was installed and played on an HX Effects. <b>Experimental</b>: the same image was installed
+      with an earlier feature tag (only the tag and checksums differ), or the build is still being proven. Install any of them with
+      Line 6 Central, as above; <a href="#recovery">Recovery</a> is the same for all.</p>
+    <div style="overflow-x:auto"><table>
+      <tr><th>File</th><th>What it adds</th><th>How to make it</th><th>Label</th><th>Tag</th><th>MD5</th></tr>
+      <tr><td><code>HXE380_NAM.hxf</code></td><td>NAM A2 Lite and the feature tag</td><td>page: the plain build<br><code>build.py HX_Effects_v3.80.0_0xd97239907.hxf --tag</code></td><td>experimental</td><td><code>d972f01</code></td><td class="num">253abc7aca603743f490030a2a24d533</td></tr>
+      <tr><td><code>HXE380_NAM-AMP-PRE-CAB.hxf</code></td><td>NAM A2 Lite, Helix amps and preamps, the 41 classic cabs, and the feature tag</td><td>page: <b>Helix amps, preamps and classic cabs</b> ticked, with the HX Stomp 3.80.0 file<br><code>build.py HX_Effects_v3.80.0_0xd97239907.hxf --amps HX_Stomp_v3.80.0_0x103966115.hxf</code></td><td>experimental</td><td><code>d972f0f</code></td><td class="num">86ad250a60954aee2c38c4b5748ed511</td></tr>
+      <tr><td><code>HX_Effects_v3.80.0_NAM_A2_Lite.hxf</code></td><td>NAM A2 Lite, no feature tag (HX-Companion sees stock firmware)</td><td>command line only<br><code>build.py HX_Effects_v3.80.0_0xd97239907.hxf (no option)</code></td><td>tested</td><td><code>d972399</code></td><td class="num">2efb98791581b67116ba82c5ecd30ea2</td></tr>
+    </table></div>
+  </section>
+
   <section aria-labelledby="recovery">
     <h2 id="recovery">Recovery</h2>
-    <p><b>HX Effects:</b> turn it off, <b>hold &gt; (the right arrow) while you turn it on</b> (update mode), then install the stock <code>HX_Effects_v3.80.0_0xd97239907.hxf</code> with Line 6 Updater's Choose File. The bootloader is untouched here too.</p>
+    <p><b>HX Effects:</b> turn it off, <b>hold &gt; (the right arrow) while you turn it on</b> (update mode), then install the stock <code>HX_Effects_v3.80.0_0xd97239907.hxf</code> with Line 6 Central (install from a local file). Restore presets and IRs from your HX Edit backup if they are gone. The bootloader is untouched here too.</p>
   </section>
 
   <footer>
-    <p>Built on <a href="https://github.com/nocaseguy/hx-stomp-nam-lite">hx-stomp-nam-lite</a> by Derek Bui (HX Stomp, HX Stomp XL, HX Effects); HX Effects port by Jerry Chuang and Scott. <a href="https://www.neuralampmodeler.com">Neural Amp Modeler</a> by Steven Atkinson. GPL-3.0-or-later.</p>
+    <p>HX Effects page and builds © 2026 Mark Daniels (TavishRox, ToneShift). GPL-3.0-or-later.</p>
     <p>No Line 6 firmware, code or artwork is included, and no NAM captures. The HX Effects build was installed and tested on an HX Effects.</p>
   </footer>
 </div>
@@ -172,13 +190,32 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
     drop.classList.add("busy");
     return;
   }
-  function start(buf, name) {
-    if (name && /\.nam$/i.test(name)) { status("bad", "That's a NAM capture, not firmware.", " Captures go on the converter page. Here, drop Line 6's firmware file (it ends in .hxf)."); return; }
-    if (buf.byteLength < 2e6 || buf.byteLength > 20e6) {
-      if (buf.byteLength >= 20e6 && buf.byteLength <= 80e6) status("bad", "That's the POD Go firmware.", " This page needs Line 6's stock HX_Effects_v3.80.0_0xd97239907.hxf. For the POD Go, use the POD Go page (in the menu above).");
-      else status("bad", "That doesn't look like the HX Effects firmware file.", " The stock HX Effects 3.80.0 file is about 4 MB and ends in .hxf.");
-      return;
-    }
+  var amps = $("fwamps"), have = { fx: null, stomp: null };
+  function dropTitle() {
+    $("fwdroptitle").textContent = amps.checked
+      ? (have.fx ? "Now drop HX_Stomp_v3.80.0_0x103966115.hxf" : have.stomp ? "Now drop HX_Effects_v3.80.0_0xd97239907.hxf" : "Drop both files here: HX Effects and HX Stomp 3.80.0")
+      : "Drop HX_Effects_v3.80.0_0xd97239907.hxf here";
+    $("fwdropsize").textContent = amps.checked ? "or click to choose both · about 4 MB and 45 MB · they stay on this computer" : "or click to choose · about 4 MB · it stays on this computer";
+  }
+  amps.addEventListener("change", function () { have.stomp = null; dropTitle(); });
+  function take(buf, name) {                 // -> true once everything needed is here
+    if (name && /\.nam$/i.test(name)) { status("bad", "That's a NAM capture, not firmware.", " Captures go on the converter page. Here, drop Line 6's firmware file (it ends in .hxf)."); return false; }
+    if (buf.byteLength >= 2e6 && buf.byteLength < 20e6) { have.fx = buf; }
+    else if (buf.byteLength >= 20e6 && buf.byteLength <= 80e6 && (amps.checked || /stomp/i.test(name || ""))) {
+      if (!amps.checked) { amps.checked = true; }
+      have.stomp = buf;
+    } else if (buf.byteLength >= 20e6 && buf.byteLength <= 80e6) {
+      status("bad", "That's the POD Go firmware (or the HX Stomp's).", " This page needs Line 6's stock HX_Effects_v3.80.0_0xd97239907.hxf. For the POD Go, use the POD Go page (in the menu above). The HX Stomp file is only needed with the amps option ticked.");
+      return false;
+    } else { status("bad", "That doesn't look like the HX Effects firmware file.", " The stock HX Effects 3.80.0 file is about 4 MB and ends in .hxf."); return false; }
+    dropTitle();
+    if (!have.fx) { status("work", "Got the HX Stomp file.", " Now drop the stock HX Effects 3.80.0 file."); return false; }
+    if (amps.checked && !have.stomp) { status("work", "Got the HX Effects file.", " Now drop Line 6's HX_Stomp_v3.80.0_0x103966115.hxf for the amps, preamps and cabs (or untick that option)."); return false; }
+    return true;
+  }
+  function start() {
+    var buf = have.fx, stomp = amps.checked ? have.stomp : null;
+    have = { fx: null, stomp: null };
     if (url) { URL.revokeObjectURL(url); url = null; }
     done.hidden = true; log.textContent = ""; logbox.hidden = false; drop.classList.add("busy");
     status("work", "Building…", " Starting.");
@@ -191,30 +228,32 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
         reset();
         url = URL.createObjectURL(new Blob([m.bytes], { type: "application/octet-stream" }));
         save.href = url; save.download = m.file; done.hidden = false;
-        if (m.pinned && m.hxfx) status("ok", "Verified: your HX Effects firmware is ready.", " It is byte for byte the HX Effects NAM A2 Lite build (MD5 " + m.md5 + "), the build installed and tested on an HX Effects. Download it, then install it with Line 6 Updater (Choose File). NAM is under Distortion > Mono.");
+        if (m.pinned && m.hxfx) status("ok", "Verified: your HX Effects firmware is ready.", " It is byte for byte the project's " + (m.amps ? "NAM, amps, preamps and cabs" : "NAM A2 Lite") + " build (MD5 " + m.md5 + "): " + (m.amps ? "the build installed and played on the project's HX Effects, with the feature tag for HX-Companion" : "the build installed and played on an HX Effects, with only the feature tag for HX-Companion added") + (m.label === "experimental" ? " (experimental)" : "") + ". Download it, then install it with Line 6 Central (install from a local file). NAM is under Distortion > Mono" + (m.amps ? "; amps and preamps under Wah > Amps + Preamps; cabs under EQ > Cabs." : "."));
         else status("bad", "Built, but not the tested file.", " Every checksum passed, but the result differs from the tested build (MD5 " + m.md5 + "). That shouldn't happen: please report it before installing.");
       } else if (m.type === "error") {
         reset();
         if (m.text.indexOf("PODGO_FILE") === 0) status("bad", "That's the POD Go firmware.", " This page needs Line 6's stock HX_Effects_v3.80.0_0xd97239907.hxf. For the POD Go, use the POD Go page (in the menu above).");
+        else if (m.text.indexOf("WRONG_STOMP") === 0) status("bad", "That isn't the stock HX Stomp 3.80.0 firmware.", " The amps option needs Line 6's own HX_Stomp_v3.80.0_0x103966115.hxf, unchanged (not the XL's, and only version 3.80.0). Its fingerprint is " + m.text.split(" ")[1] + ".");
         else if (m.text.indexOf("WRONG_HXFX") === 0) status("bad", "This isn't the stock HX Effects 3.80.0 firmware.", " Use Line 6's own HX_Effects_v3.80.0_0xd97239907.hxf, unchanged (not a file built here, and only version 3.80.0). Its fingerprint is " + m.text.split(" ")[1] + ".");
         else status("bad", "The build stopped.", " Nothing was written. Check your internet connection (the tools download the first time) and try again; the technical details say what happened. " + m.text.slice(0, 300));
       }
     };
-    worker.postMessage({ stock: buf, hxfx: true }, [buf]);
+    worker.postMessage({ stock: buf, hxfx: true, stomp: stomp }, stomp ? [buf, stomp] : [buf]);
   }
   function fromFile(f) {
     if (!f) return;
     var r = new FileReader();
-    r.onload = function () { start(r.result, f.name); };
+    r.onload = function () { if (take(r.result, f.name)) start(); };
     r.onerror = function () { status("bad", "The file couldn't be read.", " Choose it again; if it's on a USB stick or network drive, copy it to this computer first."); };
     r.readAsArrayBuffer(f);
   }
-  window.hxfxBuild = start;                  // for testing: hxfxBuild(arrayBuffer)
-  pick.addEventListener("change", function () { fromFile(pick.files[0]); pick.value = ""; });
+  window.hxfxBuild = function (buf, stomp) { have = { fx: buf, stomp: stomp || null }; amps.checked = !!stomp; start(); };   // for testing
+  function fromFiles(list) { Array.prototype.forEach.call(list || [], fromFile); }
+  pick.addEventListener("change", function () { fromFiles(pick.files); pick.value = ""; });
   drop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick.click(); } });
   ["dragenter", "dragover"].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
   ["dragleave", "drop"].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
-  drop.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files[0]) fromFile(e.dataTransfer.files[0]); });
+  drop.addEventListener("drop", function (e) { if (e.dataTransfer) fromFiles(e.dataTransfer.files); });
   $("fwagain").addEventListener("click", function () { done.hidden = true; st.hidden = true; pick.click(); });
 })();
 </script>

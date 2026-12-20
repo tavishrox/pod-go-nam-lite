@@ -146,7 +146,7 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
 </style>
 <link rel="stylesheet" href="neon.css">
 
-<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a href="index.html" aria-current="true">POD Go</a><a href="../hx-effects/">HX Effects</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div><div class="ptabs" role="navigation" aria-label="POD Go pages"><span class="ptabs-label">POD Go</span><a href="index.html">Firmware</a><a href="how-to.html">Guide</a><a href="converter.html" aria-current="page">Converter</a><a href="companion.html">Companion</a><a href="help.html">Help</a></div></nav>
+<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a class="nav-home" href="../../" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a href="./" aria-current="true">POD Go</a><a href="../hx-effects/">HX Effects</a><a href="companion.html">HX-Companion</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div><div class="ptabs" role="navigation" aria-label="POD Go pages"><span class="ptabs-label">POD Go</span><a href="index.html">Firmware</a><a href="how-to.html">Guide</a><a href="converter.html" aria-current="page">Converter</a><a href="companion.html">HX-Companion</a><a href="help.html">Help</a></div></nav>
 <div class="wrap">
   <header class="face">
     <div style="display:grid; gap:10px; min-width:0">
@@ -224,12 +224,12 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
       <div><h3>What it does</h3><p>It adds a Neural Amp Modeler block to the POD Go. NAM captures are AI models of real amps and pedals, made by players and shared on sites like TONE3000. This build runs the small "A2 Lite" size of model on the POD Go's own DSP, as an amp block, with the cab usually baked in. Normal amps, cabs, effects and IRs all keep working.</p></div>
       <div><h3>How it works</h3><p>The POD Go can't load new files of its own kind, but it can store IRs. So each capture is packed into an IR-sized file: the converter writes the model's numbers into it, and the NAM block reads them back from the slot the Model knob picks. Played through the cab block, that file would sound like harsh noise, so keep captures and real IRs in separate slots.</p></div>
       <div><h3>What it costs</h3><p>NAM takes about 28% of the POD Go's DSP, so the unit counts it as 2,850 of its 9,000 budget units, more than the amp it replaces. Drive before it and delay and reverb after it fit easily. POD Go Edit's DSP meter still uses Elektrik's lower figure; the unit's own limit is the real one.</p></div>
-      <div><h3>If something goes wrong</h3><p>Hold <b>Page &gt;</b> while powering on to enter update mode, then install the stock 2.50 firmware with Line 6 Updater. The mod never touches the bootloader, so this always works. Your presets and IRs stay.</p></div>
+      <div><h3>If something goes wrong</h3><p>Hold <b>Page &gt;</b> while powering on to enter update mode, then install the stock 2.50 firmware with Line 6 Central. The mod never touches the bootloader, so this always works. Your presets and IRs stay.</p></div>
     </div>
   </section>
 
   <footer>
-    <p>Unofficial and experimental; not made or supported by Line 6 or Yamaha Guitar Group. The converter is the one from <a href="https://github.com/nocaseguy/hx-stomp-nam-lite">hx-stomp-nam-lite</a> by Derek Bui (GPL-3.0), unchanged except for its wording; it gives the same bytes as the build's own tool, checked against the captures running on the unit.</p>
+    <p>Unofficial and experimental; not made or supported by Line 6 or Yamaha Guitar Group. The converter gives the same bytes as the build's own tool, checked against the captures running on the unit.</p>
     <p>POD Go page, capture naming and port © 2026 Mark Daniels (TavishRox, ToneShift), GPL-3.0-or-later.</p>
     <p>Captures it refuses: other NAM sizes (Standard, Lite, Feather, Nano, A2 Full), models trained at other sample rates, and anything that isn't a .nam file.</p>
   </footer>

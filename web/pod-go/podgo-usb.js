@@ -593,7 +593,7 @@
     await dev.open();
     if (dev.configuration === null) await dev.selectConfiguration(1);
     try { await dev.claimInterface(0); }
-    catch (e) { try { await dev.close(); } catch (x) { /* */ } throw fail("Another program has the " + kind.name + ": quit POD Go Edit, HX Edit and Line 6 Updater, then try again.", "busy"); }
+    catch (e) { try { await dev.close(); } catch (x) { /* */ } throw fail("Another program has the " + kind.name + ": quit POD Go Edit, HX Edit and Line 6 Central, then try again.", "busy"); }
     var alt = dev.configuration.interfaces[0].alternate, epIn = null, epOut = null, mtu = 512;
     alt.endpoints.forEach(function (e) {
       if (e.type !== "bulk") return;

@@ -210,6 +210,16 @@ Proposed now: P1–P3, P4 (TS+Names), H1 and H2 are **Tested**. P4's other combo
    - show the build name and label on connect
    - no NAM naming on a POD Go it hasn't confirmed (optional: a NAM probe)
 7. **POD Go tag** (research, then a RAM run). If the POD Go has a usable build string, tag POD Go builds and drop the probes for new builds.
+   Found 2026-12-20: Entry 0 of POD Go 2.50 holds "v2.01-19-g6e98447" three times (0x7875 and 0xaa6f0 as
+   "GitVersion:..." log banners, 0xa69e9 as a plain string). The unit copies it into presets (section 7 key 37): read
+   from the owner's POD Go Wireless, HX-Companion's buildTag() returns it. Still to do: pick the bits, find which copy
+   the presets come from (a RAM run), then pin and install-test every tagged POD Go build.
+   DONE 2026-12-20: a RAM run with a different marker in each copy showed the presets take the plain copy (0xa69e9).
+   Bits (builds.json tags.podgo): 1 NAM, 16 the five extra effects, 32 six snapshots, 64 capture names, 128 Edition.
+   build_podgo.py and snapshots6.py tag every build (tools/podgo_tag.py); all 17 pins are new (old MD5s kept as
+   untagged_md5). The tagged build is the untagged one with only that string changed (retagging bf170727 gives
+   79310b77). Labels carried over from the untagged builds. HX-Companion (live.js podTag) reads the bits first.
+   Not yet installed on a unit.
 8. **Renames and the folder tidy** (3d, 3g). Move the files, then write `INSTALLED.md`. Old names stay listed in the manifest's `aka` field.
 9. **Docs:** one README table, device × feature × label, generated from the manifest.
 
@@ -227,3 +237,16 @@ Proposed now: P1–P3, P4 (TS+Names), H1 and H2 are **Tested**. P4's other combo
 6. **POD Go tag research (step 7):** worth a RAM run, or are the probes enough?
 7. **Stomp / Stomp XL / Helix Floor:** keep them in the package as "not tested here", or leave them out until a unit is tried?
 8. **Stale files:** the two `…_TS_Names_6Snap.hxf` copies with different bytes, and the dated copies in `build/`. Archive them under research names in step 8?
+
+## Go-live checklist (owner, 2026-12-20)
+
+Everything goes live together (the owner: no "coming soon"). The new start page and README go live with the HX-Companion release that has HX Effects IRs, NAM captures
+and TONE3000 working, not before. Before pushing the site:
+
+1. POD Go regression check on the new HX-Companion (NAM Model list, Add captures, From TONE3000, blocks, snapshots).
+2. Decide HX Effects writes beyond 23A (a backup first, as on the POD Go).
+3. Build and publish the HX-Companion installers (Mac, Windows) as the latest release; set its version in builds.json `apps`.
+4. DONE 2026-12-20: the HX Effects page and build.py build the tagged NAM (--tag, 253abc7a) and the amps, preamps
+   and classic cabs (--amps with the HX Stomp file, 86ad250a), both verified byte for byte in the browser and on the
+   command line. HXE380_NAM-AMP-PRE-CAB.hxf is installed on the owner's unit; it reports d972f0f.
+5. Commit and push the site.

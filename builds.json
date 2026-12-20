@@ -25,46 +25,65 @@
       "prefix": "d972f",
       "bits": {"nam": 1, "amps": 2, "cabs": 4, "preamps": 8, "extras": 16},
       "legacy": {"d972f07": "built before bits 8 and 16 existed (20 Dec 2026); the installed AmpsPre image and HXE_Full carry it although they hold preamps (and extras)"}
+    },
+    "podgo": {
+      "about": "The firmware's version string in Entry 0 (the plain copy, not the two \"GitVersion:\" log lines), which the unit copies into section 7 key 37 of every preset it sends (RAM run 2026-12-20: a marker in the plain copy came back in the preset, the log lines' did not). Modded builds: prefix + 2 hex digits of feature bits. Bits 1 and 16 mean what they mean on the HX Effects.",
+      "stock": "v2.01-19-g6e98447",
+      "prefix": "v2.01-19-g6e98f",
+      "bits": {
+        "nam": 1,
+        "fx5": 16,
+        "snap6": 32,
+        "names": 64,
+        "edition": 128
+      }
     }
   },
   "builds": [
-    {"device": "podgo", "features": ["nam"], "out": "POD_Go_v2.50.0_NAM.hxf", "md5": "61920a6cdb5342cecffcd968e1ae6ad1", "label": "tested", "by": "podgo/build_podgo.py --no-model-names"},
-    {"device": "podgo", "features": ["nam", "edition"], "out": "POD_Go_v2.50.0_NAM_TS.hxf", "md5": "70cfd341bb4bf00422f7ea19c5b49e95", "label": "tested", "by": "podgo/build_podgo.py --edition --no-model-names"},
-    {"device": "podgo", "features": ["nam", "names"], "out": "POD_Go_v2.50.0_NAM_Names.hxf", "md5": "82c4cb95a1f2825120f6dc5504393cd3", "label": "tested", "by": "podgo/build_podgo.py"},
-    {"device": "podgo", "features": ["nam", "edition", "names"], "out": "POD_Go_v2.50.0_NAM_TS_Names.hxf", "md5": "5d1d4ffa6e3d2fe4a793e43b5b017cd5", "label": "tested", "by": "podgo/build_podgo.py --edition"},
+    {"device": "podgo", "features": ["nam"], "out": "PG250_NAM.hxf", "md5": "45f2b8ba63c325d101ce100b5faa2313", "tag": "v2.01-19-g6e98f01", "untagged_md5": "61920a6cdb5342cecffcd968e1ae6ad1", "label": "tested", "by": "podgo/build_podgo.py --no-model-names"},
+    {"device": "podgo", "features": ["nam", "edition"], "out": "PG250_NAM-ED.hxf", "md5": "97e5bd337fbbfa1b37839c7ecc63dd13", "tag": "v2.01-19-g6e98f81", "untagged_md5": "70cfd341bb4bf00422f7ea19c5b49e95", "label": "tested", "by": "podgo/build_podgo.py --edition --no-model-names"},
+    {"device": "podgo", "features": ["nam", "names"], "out": "PG250_NAM-NAMES.hxf", "md5": "69b2fb668f950322710a5ec56acd10dc", "tag": "v2.01-19-g6e98f41", "untagged_md5": "82c4cb95a1f2825120f6dc5504393cd3", "label": "tested", "by": "podgo/build_podgo.py"},
+    {"device": "podgo", "features": ["nam", "edition", "names"], "out": "PG250_NAM-ED-NAMES.hxf", "md5": "d49085a90cf480ba2338cef33bf64890", "tag": "v2.01-19-g6e98fc1", "untagged_md5": "5d1d4ffa6e3d2fe4a793e43b5b017cd5", "label": "tested", "by": "podgo/build_podgo.py --edition"},
 
-    {"device": "podgo", "features": ["nam", "snap6"], "out": "POD_Go_v2.50.0_NAM_6Snap.hxf", "md5": "5bf33f8fe1e53f8eccca31f422bdc2eb", "label": "experimental", "by": "podgo/build_podgo.py --snapshots6 --no-model-names"},
-    {"device": "podgo", "features": ["nam", "edition", "snap6"], "out": "POD_Go_v2.50.0_NAM_TS_6Snap.hxf", "md5": "b90cd8183c1b3fb9db0253d0a3c58b5d", "label": "experimental", "by": "podgo/build_podgo.py --edition --snapshots6 --no-model-names"},
-    {"device": "podgo", "features": ["nam", "names", "snap6"], "out": "POD_Go_v2.50.0_NAM_Names_6Snap.hxf", "md5": "ace8e0037b28ebf317303fd9b7cd734c", "label": "experimental", "by": "podgo/build_podgo.py --snapshots6"},
-    {"device": "podgo", "features": ["nam", "edition", "names", "snap6"], "out": "POD_Go_v2.50.0_NAM_TS_Names_6Snap.hxf", "md5": "bf170727aa8c48b1986c80801385b507", "label": "tested", "by": "podgo/build_podgo.py --edition --snapshots6",
+    {"device": "podgo", "features": ["nam", "snap6"], "out": "PG250_NAM-6SNAP.hxf", "md5": "c5e9b06fd573e1c3c74c04cecc11652f", "tag": "v2.01-19-g6e98f21", "untagged_md5": "5bf33f8fe1e53f8eccca31f422bdc2eb", "label": "experimental", "by": "podgo/build_podgo.py --snapshots6 --no-model-names"},
+    {"device": "podgo", "features": ["nam", "edition", "snap6"], "out": "PG250_NAM-ED-6SNAP.hxf", "md5": "68f5aea88374faf331fd18eff4d1b50a", "tag": "v2.01-19-g6e98fa1", "untagged_md5": "b90cd8183c1b3fb9db0253d0a3c58b5d", "label": "experimental", "by": "podgo/build_podgo.py --edition --snapshots6 --no-model-names"},
+    {"device": "podgo", "features": ["nam", "names", "snap6"], "out": "PG250_NAM-NAMES-6SNAP.hxf", "md5": "4a6380767b441211605b3e7cd0bb6d6f", "tag": "v2.01-19-g6e98f61", "untagged_md5": "ace8e0037b28ebf317303fd9b7cd734c", "label": "experimental", "by": "podgo/build_podgo.py --snapshots6"},
+    {"device": "podgo", "features": ["nam", "edition", "names", "snap6"], "out": "PG250_NAM-ED-NAMES-6SNAP.hxf", "md5": "79310b77a1ee0eb590b718ca8982d5b4", "tag": "v2.01-19-g6e98fe1", "untagged_md5": "bf170727aa8c48b1986c80801385b507", "label": "tested", "by": "podgo/build_podgo.py --edition --snapshots6",
      "note": "the owner's POD Go Wireless runs it (hybrid, 2026-12-13 names fix)"},
 
-    {"device": "podgo", "features": ["snap6"], "out": "POD_Go_v2.50.0_6Snap.hxf", "md5": "8b430a283861ef6a1cc7b7d632d1c604", "label": "experimental", "by": "podgo/snapshots6.py"},
+    {"device": "podgo", "features": ["snap6"], "out": "PG250_6SNAP.hxf", "md5": "e7000fe0b8a92e862488f0b347787b41", "tag": "v2.01-19-g6e98f20", "untagged_md5": "8b430a283861ef6a1cc7b7d632d1c604", "label": "experimental", "by": "podgo/snapshots6.py"},
 
-    {"device": "podgo", "features": ["nam", "fx5"], "out": "POD_Go_v2.50.0_NAM_FX5.hxf", "md5": "e9dd569c1d35a8ec69bd0fc41cce24b4", "label": "experimental", "by": "podgo/build_podgo.py --hidden-blocks --no-model-names"},
-    {"device": "podgo", "features": ["nam", "snap6", "fx5"], "out": "POD_Go_v2.50.0_NAM_6Snap_FX5.hxf", "md5": "628526479306c95a52a522f62bb77763", "label": "experimental", "by": "podgo/build_podgo.py --snapshots6 --hidden-blocks --no-model-names"},
-    {"device": "podgo", "features": ["nam", "names", "fx5"], "out": "POD_Go_v2.50.0_NAM_Names_FX5.hxf", "md5": "158c8cf22e75af66c9381bf32c41b17c", "label": "experimental", "by": "podgo/build_podgo.py --hidden-blocks"},
-    {"device": "podgo", "features": ["nam", "names", "snap6", "fx5"], "out": "POD_Go_v2.50.0_NAM_Names_6Snap_FX5.hxf", "md5": "a426ae3e274ebf1153cab1c1f71e7e8b", "label": "experimental", "by": "podgo/build_podgo.py --snapshots6 --hidden-blocks"},
-    {"device": "podgo", "features": ["nam", "edition", "fx5"], "out": "POD_Go_v2.50.0_NAM_TS_FX5.hxf", "md5": "fe679c5880ad449afa37e3c635737664", "label": "experimental", "by": "podgo/build_podgo.py --edition --hidden-blocks --no-model-names"},
-    {"device": "podgo", "features": ["nam", "edition", "snap6", "fx5"], "out": "POD_Go_v2.50.0_NAM_TS_6Snap_FX5.hxf", "md5": "69d49d3dc7ff5357dc8d84aeabc5546c", "label": "experimental", "by": "podgo/build_podgo.py --edition --snapshots6 --hidden-blocks --no-model-names"},
-    {"device": "podgo", "features": ["nam", "edition", "names", "fx5"], "out": "POD_Go_v2.50.0_NAM_TS_Names_FX5.hxf", "md5": "9ed00ec58d33150f2d050f6ab5d788c0", "label": "experimental", "by": "podgo/build_podgo.py --edition --hidden-blocks"},
-    {"device": "podgo", "features": ["nam", "edition", "names", "snap6", "fx5"], "out": "POD_Go_v2.50.0_NAM_TS_Names_6Snap_FX5.hxf", "md5": "102867dcb8d13734bc3230206abb8e58", "label": "experimental", "by": "podgo/build_podgo.py --edition --snapshots6 --hidden-blocks",
+    {"device": "podgo", "features": ["nam", "fx5"], "out": "PG250_NAM-FX5.hxf", "md5": "fc097cf8215e95fdf92208372c418c9b", "tag": "v2.01-19-g6e98f11", "untagged_md5": "e9dd569c1d35a8ec69bd0fc41cce24b4", "label": "experimental", "by": "podgo/build_podgo.py --hidden-blocks --no-model-names"},
+    {"device": "podgo", "features": ["nam", "snap6", "fx5"], "out": "PG250_NAM-6SNAP-FX5.hxf", "md5": "700603836e867a0f8eca2fbc8210529a", "tag": "v2.01-19-g6e98f31", "untagged_md5": "628526479306c95a52a522f62bb77763", "label": "experimental", "by": "podgo/build_podgo.py --snapshots6 --hidden-blocks --no-model-names"},
+    {"device": "podgo", "features": ["nam", "names", "fx5"], "out": "PG250_NAM-NAMES-FX5.hxf", "md5": "3f840e93cfc045fb937d839089df5961", "tag": "v2.01-19-g6e98f51", "untagged_md5": "158c8cf22e75af66c9381bf32c41b17c", "label": "experimental", "by": "podgo/build_podgo.py --hidden-blocks"},
+    {"device": "podgo", "features": ["nam", "names", "snap6", "fx5"], "out": "PG250_NAM-NAMES-6SNAP-FX5.hxf", "md5": "d69c184594e485f58524f5a191fd68a6", "tag": "v2.01-19-g6e98f71", "untagged_md5": "a426ae3e274ebf1153cab1c1f71e7e8b", "label": "experimental", "by": "podgo/build_podgo.py --snapshots6 --hidden-blocks"},
+    {"device": "podgo", "features": ["nam", "edition", "fx5"], "out": "PG250_NAM-ED-FX5.hxf", "md5": "074c3cd49276e174b719cfc178329c8a", "tag": "v2.01-19-g6e98f91", "untagged_md5": "fe679c5880ad449afa37e3c635737664", "label": "experimental", "by": "podgo/build_podgo.py --edition --hidden-blocks --no-model-names"},
+    {"device": "podgo", "features": ["nam", "edition", "snap6", "fx5"], "out": "PG250_NAM-ED-6SNAP-FX5.hxf", "md5": "b08a653241aa6c119d3f057c726af798", "tag": "v2.01-19-g6e98fb1", "untagged_md5": "69d49d3dc7ff5357dc8d84aeabc5546c", "label": "experimental", "by": "podgo/build_podgo.py --edition --snapshots6 --hidden-blocks --no-model-names"},
+    {"device": "podgo", "features": ["nam", "edition", "names", "fx5"], "out": "PG250_NAM-ED-NAMES-FX5.hxf", "md5": "e8e2480682278058867734b249fe2f68", "tag": "v2.01-19-g6e98fd1", "untagged_md5": "9ed00ec58d33150f2d050f6ab5d788c0", "label": "experimental", "by": "podgo/build_podgo.py --edition --hidden-blocks"},
+    {"device": "podgo", "features": ["nam", "edition", "names", "snap6", "fx5"], "out": "PG250_NAM-ED-NAMES-6SNAP-FX5.hxf", "md5": "9aa41c86f386fb9e71e4dce7d72e8b05", "tag": "v2.01-19-g6e98ff1", "untagged_md5": "102867dcb8d13734bc3230206abb8e58", "label": "experimental", "by": "podgo/build_podgo.py --edition --snapshots6 --hidden-blocks",
      "note": "ran from RAM on a POD Go Wireless 2026-12-16 (all five and the stock blocks worked); not installed"},
 
     {"device": "hxfx", "features": ["nam"], "out": "HX_Effects_v3.80.0_NAM_A2_Lite.hxf", "md5": "2efb98791581b67116ba82c5ecd30ea2", "label": "tested", "by": "build.py", "tag": "d972399",
      "note": "upstream's pin; installed 2026-11-16. Carries the stock tag, so the companion can't tell it from stock"},
+    {"device": "hxfx", "features": ["nam"], "variant": "tag2", "out": "HXE380_NAM.hxf", "md5": "253abc7aca603743f490030a2a24d533", "label": "experimental", "tag": "d972f01", "by": "build.py --tag (tools/hxfx_tag.py); the HX Effects page", "note": "the tested NAM build with the new tag, so the companion knows NAM is installed: only the tag and CRCs differ; built 2026-12-20, not installed"},
     {"device": "hxfx", "features": ["nam", "amps", "preamps", "cabs"], "out": "HX_Effects_v3.80.0_NAM_Cabs41_AmpsPre_WahAmps_Tag07.hxf", "md5": "4d303348c48f47ed0b3daf9c64a61ba5", "label": "tested", "tag": "d972f07",
      "by": "notes/hx-effects-amps/build_amps_pre.py (outside the repo)", "note": "installed via Line 6 Central 2026-12-20, all working; legacy tag (no preamp bit)"},
     {"device": "hxfx", "features": ["nam", "amps", "preamps", "cabs", "extras"], "out": "HXE_Full.hxf", "md5": "b30ff644e664c52e5096fbdc27c1c331", "label": "research", "tag": "d972f07",
      "by": "notes/hx-effects-amps/build_fx.py (outside the repo)", "note": "built, not installed; legacy tag (no preamp or extras bit)"},
 
     {"device": "hxfx", "features": ["nam", "amps", "preamps", "cabs"], "variant": "tag2", "out": "HXE380_NAM-AMP-PRE-CAB.hxf", "md5": "86ad250a60954aee2c38c4b5748ed511", "label": "experimental", "tag": "d972f0f",
-     "by": "notes/hx-effects-amps/retag.py on the AmpsPre image", "note": "the installed AmpsPre image with the new tag (preamp bit): only the tag and CRCs differ; built 2026-12-20, not installed"},
+     "by": "build.py --amps (tools/hx_effects_amps.py, from the HX Stomp 3.80.0 file); the HX Effects page", "note": "the AmpsPre image with the new tag (preamp bit): only the tag and CRCs differ; installed on the owner's HX Effects 2026-12-20 (the unit reports d972f0f)"},
     {"device": "hxfx", "features": ["nam", "amps", "preamps", "cabs", "extras"], "variant": "tag2", "out": "HXE380_NAM-AMP-PRE-CAB-XTR.hxf", "md5": "658b880b9edc1b8b718cc18c0af1c75a", "label": "research", "tag": "d972f1f",
      "by": "notes/hx-effects-amps/retag.py on HXE_Full", "note": "HXE_Full with the new tag; built 2026-12-20, not installed"},
     {"device": "hxstomp", "features": ["nam"], "out": "HX_Stomp_v3.80.0_NAM_A2_Lite.hxf", "md5": "a37659d04cf97218bd1c470c6519cdad", "label": "experimental", "by": "build.py",
      "note": "upstream's pin; ran on an HX Stomp from RAM (upstream), not tested by this project"},
     {"device": "hxstompxl", "features": ["nam"], "out": "HX_Stomp_XL_v3.80.0_NAM_A2_Lite.hxf", "md5": "8918ab60ebff62ebfccd4fccb2bed85a", "label": "experimental", "by": "build.py",
      "note": "upstream's pin; never run on an XL"}
+  ],
+  "apps": [
+    {"id": "companion", "name": "HX-Companion", "version": "next", "status": "not released yet: the site goes live with this release", "page": "web/pod-go/companion.html",
+     "download": "https://github.com/tavishrox/pod-go-nam-lite/releases/latest", "label": "experimental",
+     "devices": {"podgo": "tested", "hxfx": "experimental", "helixfloor": "experimental"},
+     "note": "experimental but tested. Ships with the site: POD Go (presets, blocks, snapshots, NAM captures, TONE3000; tested in 0.9.12) and HX Effects (blocks, IRs, NAM captures and TONE3000; tested on the owner's unit 2026-12-20, writes still on 23A only)"}
   ]
 }

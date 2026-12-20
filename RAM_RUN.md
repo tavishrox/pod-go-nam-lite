@@ -1,22 +1,26 @@
 # Running a build from RAM
 
-You can try a built `.hxf` on an HX Stomp or HX Stomp XL without installing it (not on the HX Effects). The firmware runs from the Stomp's SDRAM for one session, and nothing is written to the eMMC. Turn the Stomp off and on and it starts whatever is installed, as before.
+You can try a built `.hxf` on a POD Go, an HX Stomp or an HX Stomp XL without installing it (not on the HX Effects). The firmware runs from the unit's SDRAM for one session, and nothing is written to the eMMC. Turn the unit off and on and it starts whatever is installed, as before.
+
+## On the POD Go
+
+The [POD Go page](https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/) offers **Run from RAM** under *Optional: try it first, without installing*, once it has built the firmware. Use Chrome or Edge on a computer, with POD Go Edit and Line 6 Central closed. The browser asks for a device three times in all: the POD Go, then twice more as it restarts. The POD Go needs stock 2.50 installed; if it runs a NAM build you installed earlier, tick *My POD Go isn't on stock 2.50* and choose that exact `.hxf`, and the run checks the unit against it. Every click is in [step 4 of the guide](https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/how-to.html#ram). The POD Go has its own loader, `tools/ramboot/firmware-ramboot-podgo.dfu`; the rest of this page describes the HX Stomp, and the POD Go works the same way.
 
 **Status:** both ways have run NAM A2 Lite on a real HX Stomp: the command line (`tools/hxf_ram.py`, the loader and the hook) and the browser version on the setup page (`web/ramrun.js`, the same steps over WebUSB). The browser version has also run the XL build on a real HX Stomp XL; the command line hasn't been tried on an XL.
 
-## From the setup page
+## HX Stomp: from the browser
 
-Step 3 of the [setup page](https://nocaseguy.github.io/hx-stomp-nam-lite/web/) has a **Run from RAM** button once step 2 has built the firmware. It needs:
+Step 3 of upstream's HX Stomp setup page has a **Run from RAM** button once step 2 has built the firmware. It needs:
 
 - Chrome or Edge on a computer (WebUSB);
-- HX Edit and Line 6 Updater closed, because they hold the USB connection;
+- HX Edit and Line 6 Central closed, because they hold the USB connection;
 - stock 3.80.0 (or this same build) installed on the Stomp; see [The eMMC](#the-emmc).
 
 The browser asks for a device three times: the HX Stomp itself, the Stomp in update mode (`1fc9:000c`, often shown as "LPC" or as an unknown device) and the RAM loader (`1209:0001`). The last two are new USB devices each time the Stomp restarts, so the browser doesn't remember them. If it ever already has permission for one, the page goes on without the click.
 
 On Windows the browser may not see the Stomp, because Line 6's driver holds it. On Linux the user needs access to the three USB devices (a udev rule).
 
-## From the command line
+## HX Stomp: from the command line
 
 ```sh
 pip install pyusb                    # and libusb

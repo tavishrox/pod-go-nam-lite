@@ -26,8 +26,8 @@ def test_md5s_and_options_match():
     assert js_value('OUT_NAME_EDITION') == build_podgo.OUT_NAME_EDITION
     assert js_value('BUILT_MD5_NAMES') == build_podgo.BUILT_MD5_NAMES
     assert js_value('BUILT_MD5_EDITION_NAMES') == build_podgo.BUILT_MD5_EDITION_NAMES
-    assert build_podgo.out_name(True, True) == 'POD_Go_v2.50.0_NAM_TS_Names.hxf'
-    assert build_podgo.out_name(True, True, True) == 'POD_Go_v2.50.0_NAM_TS_Names_6Snap.hxf'
+    assert build_podgo.out_name(True, True) == 'PG250_NAM-ED-NAMES.hxf'
+    assert build_podgo.out_name(True, True, True) == 'PG250_NAM-ED-NAMES-6SNAP.hxf'
     import snapshots6
     assert js_value('OUT_NAME_ONLY6') == snapshots6.OUT_NAME
     assert js_value('BUILT_MD5_ONLY6') == snapshots6.BUILT_MD5
@@ -36,7 +36,7 @@ def test_md5s_and_options_match():
     hidden = js_value('BUILT_MD5_HIDDEN')
     assert {tuple(k == 'true' for k in key.split(',')): v for key, v in hidden.items()} == build_podgo.BUILT_MD5_HIDDEN
     assert len(build_podgo.BUILT_MD5_HIDDEN) == 8
-    assert build_podgo.out_name(True, True, True, True) == 'POD_Go_v2.50.0_NAM_TS_Names_6Snap_FX5.hxf'
+    assert build_podgo.out_name(True, True, True, True) == 'PG250_NAM-ED-NAMES-6SNAP-FX5.hxf'
     for path in js_value('EDITION_SOURCES'):
         assert os.path.exists(os.path.join(ROOT, path)), path
     assert {os.path.relpath(v[1], ROOT) for v in build_podgo.EDITION.values()} <= set(js_value('EDITION_SOURCES'))

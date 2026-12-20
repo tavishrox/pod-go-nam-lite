@@ -36,13 +36,15 @@ def all_for(device):
     return [b for b in load()['builds'] if b['device'] == device]
 
 
-def find(device, features):
+def find(device, features, variant=None):
+    """The build of device with exactly these features (and variant: None for the plain one, 'tag2' for the
+    HX Effects builds carrying the feature tag)."""
     want = set(features)
-    return next((b for b in all_for(device) if set(b['features']) == want), None)
+    return next((b for b in all_for(device) if set(b['features']) == want and b.get('variant') == variant), None)
 
 
-def pin(device, features):
-    b = find(device, features)
+def pin(device, features, variant=None):
+    b = find(device, features, variant)
     return b['md5'] if b else None
 
 
@@ -51,18 +53,19 @@ def label(md5):
     return next((b['label'] for b in load()['builds'] if b['md5'] == md5), None)
 
 
-def fxtag(features):
-    """The HX Effects build tag for these features: prefix + 2 hex digits of the feature bits ('nam' alone: 'd972f01')."""
-    t = load()['tags']['hxfx']
+def fxtag(features, device='hxfx'):
+    """A build tag for these features: prefix + 2 hex digits of the feature bits ('nam' alone on the HX Effects:
+    'd972f01'; on the POD Go: 'v2.01-19-g6e98f01'). device: a key of builds.json's tags."""
+    t = load()['tags'][device]
     bits = 0
     for f in features:
         bits |= t['bits'][f]
     return t['prefix'] + '%02x' % bits
 
 
-def fxtag_features(tag):
-    """The features an HX Effects build tag stands for: [] for the stock tag or anything unknown."""
-    t = load()['tags']['hxfx']
+def fxtag_features(tag, device='hxfx'):
+    """The features a build tag stands for: [] for the stock tag or anything unknown."""
+    t = load()['tags'][device]
     if not (tag.startswith(t['prefix']) and len(tag) == len(t['prefix']) + 2):
         return []
     try:

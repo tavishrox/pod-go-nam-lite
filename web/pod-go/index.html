@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one column; a hero with the video, then the steps in order, then reference and credits */
+/* Layout: one column; a hero with the video, then the steps in order, then reference */
 :root {
   --bg: #e9ebe8; --panel: #f6f7f5; --ink: #1a1d1f; --muted: #5d6468; --rule: #c9cdca;
   --accent: #c2410c; --accent-ink: #ffffff; --lcd: #13262b; --lcd-ink: #9fe3d6; --warn: #a15c07;
@@ -101,7 +101,7 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
 <link rel="stylesheet" href="neon.css">
 </head>
 <body>
-<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a href="index.html" aria-current="true">POD Go</a><a href="../hx-effects/">HX Effects</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div><div class="ptabs" role="navigation" aria-label="POD Go pages"><span class="ptabs-label">POD Go</span><a href="index.html" aria-current="page">Firmware</a><a href="how-to.html">Guide</a><a href="converter.html">Converter</a><a href="companion.html">Companion</a><a href="help.html">Help</a></div></nav>
+<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a class="nav-home" href="../../" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a href="./" aria-current="true">POD Go</a><a href="../hx-effects/">HX Effects</a><a href="companion.html">HX-Companion</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div><div class="ptabs" role="navigation" aria-label="POD Go pages"><span class="ptabs-label">POD Go</span><a href="index.html" aria-current="page">Firmware</a><a href="how-to.html">Guide</a><a href="converter.html">Converter</a><a href="companion.html">HX-Companion</a><a href="help.html">Help</a></div></nav>
 <div class="wrap">
   <header>
     <div class="eyebrow">POD Go · POD Go Wireless · firmware 2.50</div>
@@ -109,14 +109,14 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
     <span class="neon-tag">Your captures. Your POD Go.</span>
     <div><a class="newpill" href="../hx-effects/"><b>HX Effects</b> Now on its own page →</a></div>
     <p class="lead">Neural Amp Modeler captures of real amps and pedals, running on the POD Go's own DSP as an amp block, with your drives, delays and reverbs either side.</p>
-    <div class="video" id="video">Launch video coming soon</div>
+    <div class="video" id="video"><a href="https://youtu.be/w9rP10gc9I0">Watch the launch video on YouTube</a></div>
     <div class="cta">
       <a class="btn" href="converter.html">Convert your captures</a>
       <a class="btn ghost" href="how-to.html">Step-by-step guide</a>
       <a class="btn ghost" href="POD-Go-NAM-Install-Guide.pdf" download>Guide (PDF)</a>
       <a class="btn ghost" href="https://github.com/tavishrox/pod-go-nam-lite/blob/main/POD_GO.md">Full guide</a>
       <a class="btn ghost" href="https://github.com/tavishrox/pod-go-nam-lite">Code on GitHub</a>
-      <a class="btn ghost" id="channel" href="#" hidden>ToneShift on YouTube</a>
+      <a class="btn ghost" id="channel" href="https://www.youtube.com/channel/UC8Fy07TKY0txLxOgj7edHCA">ToneShift on YouTube</a>
     </div>
     <p class="note"><b>Unofficial and experimental.</b> Not made or supported by Line 6 or Yamaha Guitar Group. Installing modified firmware is at your own risk and may void your warranty. Back up first, and read <a href="help.html#recovery">Recovery</a> before you start.</p>
     <p class="note"><b>A word from me on risk.</b> Line 6 have commented on the mods now appearing for the HX Stomp, HX Effects and POD Go, and they seem encouraged that people are experimenting. That doesn't surprise me: the company was built that way. They have also warned against installing third-party firmware, because support will be very limited if something goes wrong. That is absolutely true. If you don't fully understand what you're installing, or you'd be uncomfortable bricking your unit, sleep on it. I talk about who this is for in the video: it's for tinkerers, the kind of folks who hang around on GitHub, the same folks who were modding Tube Screamers in the 80s. Just a heads-up: understand the risks before you start. <i>ToneShift</i></p>
@@ -148,12 +148,12 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
           <div class="namopts" id="namopts">
           <label class="opt"><input type="checkbox" id="fwedition"> <span><b>ToneShift Edition</b>: add the boot screen with ToneShift's "NAM A2 Edition" lettering, drawn over your POD Go's own boot screen</span></label>
           <div class="edprev" id="edprev" hidden><img src="../../art/nam-a2-edition/wireless.png" alt="The ToneShift Edition boot-screen lettering"><span>Shown over the stock POD Go boot screen. The overlay holds only this lettering; your POD Go supplies the rest.</span></div>
-          <label class="opt"><input type="checkbox" id="fwsnap6"> <span><b>Six snapshots and hybrid mode</b>: hold the MODE switch for snapshots 1&ndash;6, or in stomp mode for stomps and snapshots together · <i>experimental</i>: installed and tested on a POD Go Wireless</span></label>
-          <label class="opt"><input type="checkbox" id="fwhidden"> <span><b>Five more effects</b>: Vital Dist and Vital Boost (Distortion), Cosmos Echo (Delay), Nonlinear and Dynamic Bloom (Reverb), which are already in the POD Go's firmware but not in its menus. Added at the end of each list; every stock block stays. POD Go Edit doesn't know them: edit and save presets that use them on the POD Go or with the <a href="companion.html">Companion</a> (0.9.12 or later) · <i>experimental</i>: tested on a POD Go Wireless from RAM</span></label>
+          <label class="opt"><input type="checkbox" id="fwsnap6"> <span><b>Six snapshots and hybrid mode</b>: hold the MODE switch for snapshots 1&ndash;6, or in stomp mode for stomps and snapshots together · <i>tested</i> with the ToneShift Edition (installed on a POD Go Wireless); <i>experimental</i> without it</span></label>
+          <label class="opt"><input type="checkbox" id="fwhidden"> <span><b>Five more effects</b>: Vital Dist and Vital Boost (Distortion), Cosmos Echo (Delay), Nonlinear and Dynamic Bloom (Reverb), which are already in the POD Go's firmware but not in its menus. Added at the end of each list; every stock block stays. POD Go Edit doesn't know them: edit and save presets that use them on the POD Go or with the <a href="companion.html">HX-Companion</a> (0.9.12 or later) · <i>experimental</i>: tested on a POD Go Wireless from RAM</span></label>
           </div>
           <div class="s6info" id="s6info" hidden>
             <p><b>What it does.</b> Hold the top-right <b>MODE</b> switch and the footswitches become six snapshot switches: bottom row <b>1 2 3</b>, top row <b>4 5 6</b> (Bank Up and Bank Down become snapshots 4 and 1). The screen shows six tiles, the LED rings follow, and the top-right icon shows 5 and 6. Hold MODE again for the normal footswitches and banks. MIDI CC69 values 4 and 5 select snapshots 5 and 6. In both views each snapshot's tile takes its LED colour, as stomp mode colours its blocks (snapshots left on Auto look stock).</p>
-            <p><b>Hybrid mode.</b> In <b>stomp</b> footswitch mode, hold <b>MODE</b>: the top row (<b>▲ C D</b>) stays stomps and the bottom row (<b>▼ A B</b>) selects snapshots <b>1 2 3</b>, with snapshot tiles and LED colours. Hold MODE again for normal stomp mode. With <a href="companion.html">POD Go Companion</a> you can choose, per preset, which of the six switches are stomps and which select a snapshot (1&ndash;6); the choice is saved with the preset.</p>
+            <p><b>Hybrid mode.</b> In <b>stomp</b> footswitch mode, hold <b>MODE</b>: the top row (<b>▲ C D</b>) stays stomps and the bottom row (<b>▼ A B</b>) selects snapshots <b>1 2 3</b>, with snapshot tiles and LED colours. Hold MODE again for normal stomp mode. With <a href="companion.html">HX-Companion</a> you can choose, per preset, which of the six switches are stomps and which select a snapshot (1&ndash;6); the choice is saved with the preset.</p>
             <p><b>Saving.</b> Snapshots 5 and 6 are saved inside the preset when you save on the POD Go, and they survive a power-cycle. As with the stock snapshots, save while on each snapshot you change.</p>
             <p><b>Why POD Go Edit can't see 5 and 6.</b> POD Go Edit only knows about four snapshots, and this change lives in the POD Go itself. The editor still connects, edits and saves normally, and saving from the editor keeps 5 and 6, because the POD Go writes them. Anything that sends a whole preset from the computer replaces them, so 5 and 6 are lost:</p>
             <ul>
@@ -177,7 +177,7 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
             <p class="small"><b>Two files, two jobs:</b> the box above always takes Line 6's stock 2.50 file (every build starts from your own official copy, because Line 6's code can't be shared); the tick box below takes whatever your POD Go runs now, only if that isn't stock.</p>
             <p class="small">This page can run the firmware you just built from the POD Go's memory for one session. Nothing is written to the POD Go: turn it off and on and it starts what is installed, as before.</p>
             <ol>
-              <li>Use <b>Chrome</b> or <b>Edge</b> on a computer, and <b>quit POD Go Edit and Line 6 Updater</b>: they hold the USB connection.</li>
+              <li>Use <b>Chrome</b> or <b>Edge</b> on a computer, and <b>quit POD Go Edit and Line 6 Central</b>: they hold the USB connection.</li>
               <li>Connect the POD Go with USB, turn it on and click <b>Run from RAM</b>. Pick the POD Go in the browser's list. As it restarts, the browser asks twice more: each time click <b>Continue</b> and pick the device it lists.</li>
               <li>If the POD Go isn't in the list, turn it off, <b>hold Page &gt; while you turn it on</b> (update mode), and click <b>Run from RAM</b> again.</li>
             </ol>
@@ -195,8 +195,8 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
         <details><summary>Prefer the command line?</summary>
         <pre>python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python podgo/build_podgo.py POD_Go_v2.50.0_0x6e984472.hxf</pre>
-        <p class="small">The same build, plus a run of the NAM code in a SHARC simulator against a reference. It writes <code>build/POD_Go_v2.50.0_NAM.hxf</code>, the same bytes as this page.</p></details></div></li>
-      <li><div><h3>Install with Line 6 Updater</h3><p>Quit POD Go Edit, open Line 6 Updater, choose <b>Choose File</b> and pick the built file. Don't unplug until it has restarted. Presets and IRs stay.</p></div></li>
+        <p class="small">The same build, plus a run of the NAM code in a SHARC simulator against a reference. It writes <code>build/PG250_NAM-NAMES.hxf</code>, the same bytes as this page with no options ticked. Every build, with its file name, label and MD5: <a href="how-to.html#builds">the guide, step 12</a>.</p></details></div></li>
+      <li><div><h3>Install with Line 6 Central</h3><p>Quit POD Go Edit. Open <b>Line 6 Central</b>, install from a local file and pick the built file. Don't unplug until it has restarted. Presets and IRs stay.</p></div></li>
       <li><div><h3>Convert your captures</h3><p>On the <a href="converter.html">converter page</a>: drop in NAM <b>A2 Lite</b> captures (48 kHz) and download the .wav files. Nothing is uploaded.</p></div></li>
       <li><div><h3>Load one and play</h3><p>Import the .wav into an IR slot with POD Go Edit. In a preset choose <b>NAM A2 Lite</b> as the amp, set <b>Model</b> to the slot (0.0 = slot 1, 0.3 = slot 4) and turn the cab block off.</p></div></li>
     </ol>
@@ -238,12 +238,12 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
 
   <section aria-labelledby="rec">
     <h2 id="rec">Recovery</h2>
-    <p>If the POD Go stops at the splash screen, or you want the normal firmware back: turn it off, <b>hold Page &gt; while you turn it on</b> (update mode), then install the stock 2.50 file with Line 6 Updater's Choose File. The mod never touches the bootloader, so this always works.</p>
+    <p>If the POD Go stops at the splash screen, or you want the normal firmware back: turn it off, <b>hold Page &gt; while you turn it on</b> (update mode), then install the stock 2.50 file with Line 6 Central (install from a local file). The mod never touches the bootloader, so this always works.</p>
     <p>Step by step, and answers to common questions: <a href="help.html#recovery">Help</a>.</p>
   </section>
 
   <footer>
-    <p>Built on <a href="https://github.com/nocaseguy/hx-stomp-nam-lite">hx-stomp-nam-lite</a> by Derek Bui (HX Stomp, HX Stomp XL, HX Effects). <a href="https://www.neuralampmodeler.com">Neural Amp Modeler</a> by Steven Atkinson. POD Go port © 2026 Mark Daniels (TavishRox, ToneShift). GPL-3.0-or-later.</p>
+    <p>POD Go port © 2026 Mark Daniels (TavishRox, ToneShift). GPL-3.0-or-later.</p>
     <p>No Line 6 firmware, code or artwork is included, and no NAM captures. Tested on a POD Go Wireless; the wired POD Go uses the same firmware file.</p>
   </footer>
 </div>
@@ -288,12 +288,12 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
         save.href = url; save.download = m.file; done.hidden = false;
         var extra = m.names ? " with capture names on the Model knob" : "";
         if (m.hidden) extra += " and five more effects";
-        if (m.pinned && m.hidden) status("ok", "Verified: your POD Go firmware" + (m.edition ? " (ToneShift Edition)" : "") + (m.snap6 ? " with six snapshots and hybrid mode" : "") + extra + " is ready.", " It is byte for byte the project's build with these options (MD5 " + m.md5 + "), experimental. Download it, then install it with Line 6 Updater (step 3).");
-        else if (m.pinned && m.only6) status("ok", "Verified: your POD Go firmware with six snapshots and hybrid mode (no NAM) is ready.", " It is byte for byte the project's six-snapshot build (MD5 " + m.md5 + "): stock 2.50 with six snapshots, hybrid mode and nothing else, the same six-snapshot code that ran on a POD Go. Download it, then install it with Line 6 Updater (step 3).");
-        else if (m.pinned && m.snap6) status("ok", "Verified: your POD Go firmware" + (m.edition ? " (ToneShift Edition)" : "") + " with six snapshots and hybrid mode" + (m.names ? " and capture names on the Model knob" : "") + " is ready.", " It is byte for byte the project's build with these options (MD5 " + m.md5 + "), experimental. Download it, then install it with Line 6 Updater (step 3).");
-        else if (m.pinned && m.names) status("ok", "Verified: your POD Go firmware" + (m.edition ? " (ToneShift Edition)" : "") + extra + " is ready.", " It is byte for byte the project's build (MD5 " + m.md5 + "): NAM A2 Lite with the capture's slot and name on the Model knob. Download it, then install it with Line 6 Updater (step 3).");
-        else if (m.pinned && m.edition) status("ok", "Verified: your POD Go firmware (ToneShift Edition) is ready.", " It is byte for byte the project's ToneShift Edition build (MD5 " + m.md5 + "): the build tested on a POD Go plus the boot screen. Download it, then install it with Line 6 Updater (step 3).");
-        else if (m.pinned) status("ok", "Verified: your POD Go firmware is ready.", " It is byte for byte the build the project tested on a POD Go (MD5 " + m.md5 + "). Download it, then install it with Line 6 Updater (step 3).");
+        if (m.pinned && m.hidden) status("ok", "Verified: your POD Go firmware" + (m.edition ? " (ToneShift Edition)" : "") + (m.snap6 ? " with six snapshots and hybrid mode" : "") + extra + " is ready.", " It is byte for byte the project's build with these options (MD5 " + m.md5 + "), experimental. Download it, then install it with Line 6 Central (step 3).");
+        else if (m.pinned && m.only6) status("ok", "Verified: your POD Go firmware with six snapshots and hybrid mode (no NAM) is ready.", " It is byte for byte the project's six-snapshot build (MD5 " + m.md5 + "): stock 2.50 with six snapshots, hybrid mode and nothing else, the same six-snapshot code that ran on a POD Go. Download it, then install it with Line 6 Central (step 3).");
+        else if (m.pinned && m.snap6) status("ok", "Verified: your POD Go firmware" + (m.edition ? " (ToneShift Edition)" : "") + " with six snapshots and hybrid mode" + (m.names ? " and capture names on the Model knob" : "") + " is ready.", " It is byte for byte the project's build with these options (MD5 " + m.md5 + "), " + (m.edition ? "the one installed and played on a POD Go Wireless." : "experimental.") + " Download it, then install it with Line 6 Central (step 3).");
+        else if (m.pinned && m.names) status("ok", "Verified: your POD Go firmware" + (m.edition ? " (ToneShift Edition)" : "") + extra + " is ready.", " It is byte for byte the project's build (MD5 " + m.md5 + "): NAM A2 Lite with the capture's slot and name on the Model knob. Download it, then install it with Line 6 Central (step 3).");
+        else if (m.pinned && m.edition) status("ok", "Verified: your POD Go firmware (ToneShift Edition) is ready.", " It is byte for byte the project's ToneShift Edition build (MD5 " + m.md5 + "): the build tested on a POD Go plus the boot screen. Download it, then install it with Line 6 Central (step 3).");
+        else if (m.pinned) status("ok", "Verified: your POD Go firmware is ready.", " It is byte for byte the build the project tested on a POD Go (MD5 " + m.md5 + "). Download it, then install it with Line 6 Central (step 3).");
         else status("bad", "Built, but not the tested file.", " Every checksum passed, but the result differs from the tested build (MD5 " + m.md5 + "). That shouldn't happen: please report it before installing.");
       } else if (m.type === "error") {
         reset();
@@ -339,7 +339,7 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
   function log(t) { var pre = $("ramLog"); pre.textContent += t; pre.scrollTop = pre.scrollHeight; }
   if (!navigator.usb) {
     $("ramGo").disabled = true;
-    status("bad", "This browser can't talk to USB devices.", " Use Chrome or Edge on a computer for the RAM run; installing with Line 6 Updater works from any browser.");
+    status("bad", "This browser can't talk to USB devices.", " Use Chrome or Edge on a computer for the RAM run; installing with Line 6 Central works from any browser.");
   }
   $("raminst").addEventListener("change", function () {
     if (this.checked) $("raminstpick").click();
@@ -398,7 +398,7 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
       log("\n" + (e && e.message ? e.message : e) + "\n");
       var c = e && e.code;
       if (c === "cancel") status("bad", "No device chosen.", " Click Run from RAM again and pick the POD Go.");
-      else if (c === "busy") status("bad", "The POD Go is busy.", " Quit POD Go Edit and Line 6 Updater, then try again.");
+      else if (c === "busy") status("bad", "The POD Go is busy.", " Quit POD Go Edit and Line 6 Central, then try again.");
       else if (c === "emmc") status("bad", "The installed firmware isn't the one expected.", " Nothing was started. If your POD Go runs an earlier build from this page, tick the box above and choose that file; otherwise it needs stock 2.50 installed. Turn it off and on.");
       else if (c === "plan") status("bad", "This build can't be run from RAM against that file.", " " + e.message.slice(0, 300));
       else status("bad", "The RAM run stopped.", " Nothing was written to the POD Go. Turn it off and on; the technical details say what happened.");

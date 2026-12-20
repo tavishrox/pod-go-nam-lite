@@ -3,7 +3,23 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
-## 2026-12-16: POD Go Companion 0.9.12
+## 2026-12-20: HX-Companion 1.0.0, HX Effects amps, feature tags, short build names
+
+- **HX-Companion 1.0.0** (was POD Go Companion): one editor for the POD Go, the HX Effects and the Helix. New look;
+  opens on a plain "Connect your unit" screen. Settings, favourites, backups and the TONE3000 sign-in stay where
+  POD Go Companion kept them.
+- **MORF-X always in view**, sized to the window. **Save to MORF-X…** keeps a block's knobs on one of the pad's five
+  points, in this preset only; **This preset / Originals** and **Restore…** bring back Line 6's tones at any time.
+  **MORF-X favourites** keep a whole five-point set on your computer (never on the unit), for any block of that
+  model, from the block card or the Models list. Tested on POD Go, Helix and HX Effects preset files.
+- **HX Effects: Helix amps, preamps and cabs** (`build.py --amps`, a tick box on the HX Effects page): installed and
+  played on an HX Effects. Experimental.
+- **Feature tags**: every new build says what it adds in its version string (POD Go `v2.01-19-g6e98f` + 2 hex
+  digits, HX Effects `d972f` + 2), so HX-Companion knows your firmware. The POD Go tag was proven from RAM on a POD
+  Go Wireless. All 17 POD Go pins changed (only the tag and its CRCs differ; the old MD5s are kept in builds.json).
+- **Short build names**: `PG250_` and `HXE380_` then the features, e.g. `PG250_NAM-ED-NAMES-6SNAP-FX5.hxf`.
+- **Site**: one menu on every page with a Home button, a new HX-Companion page with a MORF-X demo, the HX Stomp card
+  removed, every build listed in the guide, and Line 6 Central for installing on every system.
 
 - **Five more effects:** on a POD Go running the "Five more effects" firmware option, the Companion offers Vital
   Dist, Vital Boost, Cosmos Echo, Nonlinear and Dynamic Bloom, with their knobs, list settings and DSP cost. It
@@ -169,14 +185,14 @@ Major changes, newest first. The repository has no version numbers, so each entr
 ## 2026-11-06
 
 - **Loudness normalisation.** The converter (`tools/nam2ir.py` and the web page) stores a capture's loudness in the `.wav`, and the amp brings its output to −18 dB, as the NAM plugin's Normalized mode does. `.wav` files from older converters play as before. A capture converted again plays at a new volume. The converter also refuses captures not trained at 48 kHz and models that aren't the A2 shape. Builds: HX Stomp a37659d0 (ran on an HX Stomp from RAM; test suite 48 pass, 0 fail, 1 skip), HX Stomp XL 8918ab60 (not run on an XL), HX Effects 2efb9879 (not run on an HX Effects).
-- **HX Effects: the capture's name in overview mode** (`26271c2`, PR #9 by Jerry Chuang). The scribble strip shows "Model: name" while Model turns, and the strips and parameter view show Model as a slot number (1..128). This build (MD5 4d2a4a8a) ran on an HX Effects.
+- **HX Effects: the capture's name in overview mode** (`26271c2`, PR #9). The scribble strip shows "Model: name" while Model turns, and the strips and parameter view show Model as a slot number (1..128). This build (MD5 4d2a4a8a) ran on an HX Effects.
 - **README and setup page name all three units** (HX Stomp, HX Stomp XL, HX Effects), with a table of what differs between them.
 
 ## 2026-11-05
 
 - **On-unit QA tools** (`eecdc60`, [QA.md](QA.md)). `tools/hx_smoke.py` runs a build from RAM and tests it over USB: NAM blocks, knobs, presets, the DSP budget, a stock block of each category, and the recorded audio. It also adds the USB control (`hx_ctl.py`), a one-step RAM run (`hx_ramrun.sh`), a reamp tool and the factory-preset sweep. The suite from this repository ran on an HX Stomp against the Stomp build (MD5 e6431a5f): 48 pass, 0 fail, 1 skip.
 - **Research notes** (`388ecc3`, [docs/research/](docs/research/README.md)). Measurements and studies from the work: DSP load, the two-amp limit, why HX Edit dropped NAM blocks, input calibration, the factory-preset sweep. They also cover NAM A2 Full and the Helix Floor, both stopped.
-- **HX Effects: NAM under Distortion → Mono** (`675c333`, PR #6 by Jerry Chuang). NAM now sits in Xenomorph Fuzz Mono's own place in the list, and Mid Freq and Q make room for the capture's name. This build ran on an HX Effects. The scribble strips still show the Model number, not the name.
+- **HX Effects: NAM under Distortion → Mono** (`675c333`, PR #6). NAM now sits in Xenomorph Fuzz Mono's own place in the list, and Mid Freq and Q make room for the capture's name. This build ran on an HX Effects. The scribble strips still show the Model number, not the name.
 
 ## 2026-11-04
 

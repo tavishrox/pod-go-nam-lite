@@ -189,8 +189,10 @@ def make_image(stock_data, log=print):
     """The L6IA image of stock 2.50 with six snapshots and nothing else (the web page calls this too)."""
     import kit_patch_amp as kp
     import l6ia
+    import podgo_tag
     code, syms = code_with_images(stock_data)
-    image, _, _ = l6ia.rebuild_archive(stock_data, {0: entry0(kp.get_entry_swapped(stock_data, 0), code, syms, log=log)})
+    e0 = podgo_tag.tag_entry0(entry0(kp.get_entry_swapped(stock_data, 0), code, syms, log=log), ['snap6'])
+    image, _, _ = l6ia.rebuild_archive(stock_data, {0: e0})
     return image
 
 
@@ -212,7 +214,11 @@ def main():
     code, syms = assemble(stock, debug=True) if '--debug' in a else code_with_images(stock_data)
     base = a[a.index('--base') + 1] if '--base' in a else stock     # --base: a built release (e.g. the NAM one)
     data = patch_amp.load_l6ia_from_any(base)[0] if base != stock else stock_data
-    image, _, _ = l6ia.rebuild_archive(data, {0: entry0(kp.get_entry_swapped(data, 0), code, syms)})
+    e0 = entry0(kp.get_entry_swapped(data, 0), code, syms)
+    if base == stock and '--debug' not in a:            # the plain build: tag it (tools/podgo_tag.py)
+        import podgo_tag
+        e0 = podgo_tag.tag_entry0(e0, ['snap6'])
+    image, _, _ = l6ia.rebuild_archive(data, {0: e0})
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     img = out[:-4] + '.l6ia'
     open(img, 'wb').write(image)

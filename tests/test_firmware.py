@@ -38,3 +38,24 @@ def test_build(tmp_path, env):
     assert "ALL OK" in r.stdout
     assert hashlib.md5(out.read_bytes()).hexdigest() == BUILT_MD5[env]
 
+
+
+# The HX Effects with its feature tag (--tag, tools/hxfx_tag.py), and with the Helix amps, preamps and classic cabs
+# (--amps, tools/hx_effects_amps.py, from the user's own HX Stomp 3.80.0 file). Both must be the very bytes pinned in
+# builds.json (variant tag2): the amps build is the image installed on the owner's HX Effects but for its tag.
+@pytest.mark.parametrize("opt,feats", [(["--tag"], ["nam"]), (["--amps"], ["nam", "amps", "preamps", "cabs"])])
+def test_build_hxfx_tagged(tmp_path, opt, feats):
+    stock = os.environ.get("HX_EFFECTS_HXF")
+    if not stock:
+        pytest.skip("HX_EFFECTS_HXF is not set")
+    if opt == ["--amps"]:
+        stomp = os.environ.get("HX_STOMP_HXF")
+        if not stomp:
+            pytest.skip("HX_STOMP_HXF is not set (the amps come from the HX Stomp's file)")
+        opt = opt + [stomp]
+    out = tmp_path / "out.hxf"
+    r = subprocess.run([sys.executable, str(ROOT / "build.py"), stock, *opt, "-o", str(out), "--no-check"],
+                       capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "ALL OK" in r.stdout
+    assert hashlib.md5(out.read_bytes()).hexdigest() == builds.pin("hxfx", feats, "tag2")

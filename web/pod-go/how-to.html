@@ -57,6 +57,7 @@ th { font-weight: 600; color: var(--muted); }
 .tablewrap { overflow-x: auto; }
 .links td:first-child { white-space: nowrap; font-weight: 600; }
 .links td a { word-break: break-all; }
+.builds { font-size: 12.5px; } .builds td.md5 code { font-size: 11px; word-break: break-all; }
 .check { list-style: none; padding: 0; }
 .check li::before { content: "☐ "; font-family: var(--mono); }
 .toc { columns: 2 240px; padding-left: 20px; display: block; }
@@ -79,7 +80,7 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
 <link rel="stylesheet" href="neon.css">
 </head>
 <body>
-<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a href="index.html" aria-current="true">POD Go</a><a href="../hx-effects/">HX Effects</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div><div class="ptabs" role="navigation" aria-label="POD Go pages"><span class="ptabs-label">POD Go</span><a href="index.html">Firmware</a><a href="how-to.html" aria-current="page">Guide</a><a href="converter.html">Converter</a><a href="companion.html">Companion</a><a href="help.html">Help</a></div></nav>
+<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a class="nav-home" href="../../" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a href="./" aria-current="true">POD Go</a><a href="../hx-effects/">HX Effects</a><a href="companion.html">HX-Companion</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div><div class="ptabs" role="navigation" aria-label="POD Go pages"><span class="ptabs-label">POD Go</span><a href="index.html">Firmware</a><a href="how-to.html" aria-current="page">Guide</a><a href="converter.html">Converter</a><a href="companion.html">HX-Companion</a><a href="help.html">Help</a></div></nav>
 <main class="wrap">
 
 <header>
@@ -89,7 +90,7 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
     build the NAM firmware in your browser, install it, convert a capture and load it. About 20 minutes.
     For the POD Go and POD Go Wireless on firmware 2.50.</p>
   <div class="btnrow">
-    <a class="btn" href="https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/">Open the setup page</a>
+    <a class="btn" href="./">Open the setup page</a>
     <a class="btn ghost" href="POD-Go-NAM-Install-Guide.pdf" download>Download this guide (PDF)</a>
   </div>
   <div class="warn">
@@ -108,13 +109,14 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
     <li><a href="#stock">Download Line 6's firmware 2.50</a></li>
     <li><a href="#build">Build the NAM firmware</a></li>
     <li><a href="#ram">Optional: try it without installing</a></li>
-    <li><a href="#install">Install it with Line 6 Updater</a></li>
+    <li><a href="#install">Install it with Line 6 Central</a></li>
     <li><a href="#convert">Convert your captures</a></li>
     <li><a href="#import">Put a capture on the POD Go</a></li>
     <li><a href="#play">Set up a preset and play</a></li>
     <li><a href="#six">Six snapshots and hybrid mode (optional)</a></li>
     <li><a href="#recover">Going back to normal (recovery)</a></li>
     <li><a href="#help">Getting help</a></li>
+    <li><a href="#builds">Every POD Go build</a></li>
     <li><a href="#links">All the links</a></li>
   </ol>
 </section>
@@ -122,10 +124,10 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
 <section id="need">
   <h2><span class="n">0</span> What you need</h2>
   <ul class="check">
-    <li>A <b>POD Go</b> or <b>POD Go Wireless</b>. If it isn't on firmware 2.50 yet, update it to 2.50 with Line 6 Updater first, the normal way.</li>
+    <li>A <b>POD Go</b> or <b>POD Go Wireless</b>. If it isn't on firmware 2.50 yet, update it to 2.50 the normal way first, with Line 6 Central.</li>
     <li>A <b>Mac or Windows computer</b> and the POD Go's <b>USB cable</b>.</li>
     <li><b>Chrome</b> or <b>Edge</b> on that computer (Chrome is what this guide shows).</li>
-    <li><b>Line 6 Updater</b> and <b>POD Go Edit</b>, both free from <a href="https://line6.com/software/">line6.com/software</a>.</li>
+    <li><b>Line 6 Central</b> and <b>POD Go Edit</b>, both free from <a href="https://line6.com/software/">line6.com/software</a>.</li>
     <li>One or more <b>NAM captures</b> in the <b>A2 Lite</b> size, trained at <b>48 kHz</b> (<code>.nam</code> files).</li>
   </ul>
   <div class="note">
@@ -170,7 +172,7 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
 <section id="build">
   <h2><span class="n">3</span> Build the NAM firmware</h2>
   <ol class="steps">
-    <li><div><p>In Chrome, open the setup page: <a href="https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/">tavishrox.github.io/pod-go-nam-lite/web/pod-go</a>.</p></div></li>
+    <li><div><p>In Chrome, open the setup page: <a href="./">tavishrox.github.io/pod-go-nam-lite/web/pod-go</a>.</p></div></li>
     <li><div><p>Scroll down to <b class="ui">Setting it up</b>, step 2, <b class="ui">Build the NAM firmware</b>.</p></div></li>
     <li><div>
       <p>At the top, <b class="ui">NAM A2 Lite</b> is chosen. (<b class="ui">Six snapshots only</b> builds stock 2.50 with
@@ -178,7 +180,8 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
       <p>Every NAM build shows the capture's slot and name on the Model knob (say, "4 Mesa JP2C" instead of 0.3). Choose your options (all optional; leave them unticked for the plain build):</p>
       <ul>
         <li><b class="ui">ToneShift Edition</b>: adds the "NAM A2 Edition" lettering to the POD Go's boot screen.</li>
-        <li><b class="ui">Six snapshots and hybrid mode</b> (experimental): hold MODE for snapshots 1 to 6 on the footswitches, with coloured tiles, or in stomp mode for stomps and snapshots together (step 9).</li>
+        <li><b class="ui">Six snapshots and hybrid mode</b>: hold MODE for snapshots 1 to 6 on the footswitches, with coloured tiles, or in stomp mode for stomps and snapshots together (step 9). Tested with the ToneShift Edition; experimental without it.</li>
+        <li><b class="ui">Five more effects</b> (experimental): Vital Dist and Vital Boost (Distortion), Cosmos Echo (Delay), Nonlinear and Dynamic Bloom (Reverb), at the end of each list. They are already in the POD Go's firmware. POD Go Edit doesn't know them: edit presets that use them on the POD Go or with <a href="companion.html">HX-Companion</a>.</li>
       </ul>
     </div></li>
     <li><div><p>Drag <code>POD_Go_v2.50.0_0x6e984472.hxf</code> from your Downloads folder onto the box that says
@@ -191,8 +194,8 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
         build that was tested on a POD Go.</p></div>
     </div></li>
     <li><div><p>Click <b class="ui">Download firmware</b>. Chrome saves a file whose name starts
-      <code>POD_Go_v2.50.0_NAM</code> to your Downloads folder (<code>POD_Go_v2.50.0_6Snap.hxf</code> for six snapshots only).
-      Options add to the name: <code>_TS</code> ToneShift Edition, <code>_Names</code>, <code>_6Snap</code>.</p></div></li>
+      <code>PG250_NAM</code> to your Downloads folder (<code>PG250_6SNAP.hxf</code> for six snapshots only).
+      Options add to the name: <code>-ED</code> ToneShift Edition, <code>-NAMES</code> (capture names, in every build from this page), <code>-6SNAP</code> six snapshots, <code>-FX5</code> five more effects. The plain build is <code>PG250_NAM-NAMES.hxf</code>; with every option, <code>PG250_NAM-ED-NAMES-6SNAP-FX5.hxf</code>.</p></div></li>
   </ol>
   <div class="note">
     <h3>If it doesn't say Verified</h3>
@@ -213,7 +216,7 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
   <p>The setup page can run the firmware you just built from the POD Go's memory for one session. Nothing is written to
     the POD Go: turn it off and on and it starts the firmware it had before. Skip to step 5 if you just want to install.</p>
   <ol class="steps">
-    <li><div><p>Make sure <b>POD Go Edit</b> and <b>Line 6 Updater</b> are both closed.</p></div></li>
+    <li><div><p>Make sure <b>POD Go Edit</b> and <b>Line 6 Central</b> are closed.</p></div></li>
     <li><div><p>Connect the POD Go with USB and turn it on.</p></div></li>
     <li><div><p>If your POD Go already runs a NAM build you installed earlier, tick <b class="ui">My POD Go isn't on stock
       2.50</b> and choose that exact <code>.hxf</code> file. Otherwise leave it unticked.</p></div></li>
@@ -229,7 +232,7 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
     <ul>
       <li><b>POD Go not in Chrome's list?</b> Turn it off, hold <kbd>Page &gt;</kbd> while you turn it on (update mode),
         and click <b class="ui">Run from RAM</b> again.</li>
-      <li><span class="bad">The POD Go is busy.</span> POD Go Edit or Line 6 Updater is still open: quit it.</li>
+      <li><span class="bad">The POD Go is busy.</span> POD Go Edit or Line 6 Central is still open: quit it.</li>
       <li><span class="bad">The installed firmware isn't the one expected.</span> The tick box in item 3 doesn't match
         what's on the POD Go. Tick it and choose the exact file you installed, or untick it if you're on stock.</li>
       <li>Presets and IRs you change during the run are lost when you turn it off.</li>
@@ -238,21 +241,21 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
 </section>
 
 <section id="install">
-  <h2><span class="n">5</span> Install it with Line 6 Updater</h2>
+  <h2><span class="n">5</span> Install it with Line 6 Central</h2>
   <ol class="steps">
     <li><div><p>Turn the POD Go off and on, so it's running its installed firmware. Keep it connected with USB.</p></div></li>
     <li><div><p>Make sure <b>POD Go Edit is closed</b>.</p></div></li>
-    <li><div><p>Open <b>Line 6 Updater</b>. Sign in with your Line 6 account if it asks.</p></div></li>
+    <li><div><p>Open <b>Line 6 Central</b> (Mac or Windows). Sign in with your Line 6 account if it asks.</p></div></li>
     <li><div><p>Under <b class="ui">Select device to update</b>, click your <b>POD Go</b>.</p></div></li>
-    <li><div><p>Click <b class="ui">Local file</b>, then <b class="ui">Choose File</b>, and pick the file you downloaded in
-      step 3: the one whose name starts <code>POD_Go_v2.50.0_NAM</code> (or <code>POD_Go_v2.50.0_6Snap</code> for six snapshots only), not the stock file.</p></div></li>
+    <li><div><p>Choose to install from a local file, and pick the file you downloaded in
+      step 3: the one whose name starts <code>PG250_NAM</code> (or <code>PG250_6SNAP.hxf</code> for six snapshots only), not the stock file.</p></div></li>
     <li><div><p>Click <b class="ui">Update</b>. Read Line 6's notes and click <b class="ui">Continue</b> or
       <b class="ui">OK</b> when asked.</p></div></li>
     <li><div>
       <div class="warn"><p><b>Don't unplug or turn off the POD Go</b> until the update has finished, the POD Go has
-        restarted and Line 6 Updater says it's done. It takes a few minutes.</p></div>
+        restarted and Line 6 Central says it's done. It takes a few minutes.</p></div>
     </div></li>
-    <li><div><p>Click <b class="ui">Done</b> and quit Line 6 Updater.</p></div></li>
+    <li><div><p>Click <b class="ui">Done</b> and quit the app.</p></div></li>
   </ol>
   <div class="ok"><p><b>Check it worked:</b> on the POD Go, select a preset's amp block and scroll the amp list. You'll find
     <b>NAM A2 Lite</b> where Line 6 Elektrik used to be. Your presets and IRs are still there.</p></div>
@@ -263,7 +266,7 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
   <p>The POD Go can't load <code>.nam</code> files, but it can store IRs, so each capture is packed into an IR-sized
     <code>.wav</code> file.</p>
   <ol class="steps">
-    <li><div><p>Open the converter: <a href="https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/converter.html">tavishrox.github.io/pod-go-nam-lite/web/pod-go/converter.html</a>.</p></div></li>
+    <li><div><p>Open the converter: <a href="converter.html">tavishrox.github.io/pod-go-nam-lite/web/pod-go/converter.html</a>.</p></div></li>
     <li><div><p>Drag your <code>.nam</code> files onto <b class="ui">Drop .nam files here</b> (or click it and choose them).
       You can drop several at once.</p></div></li>
     <li><div><p>Each capture gets a row. In <b class="ui">Name</b>, type the name you want to see in POD Go Edit
@@ -345,7 +348,7 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
       and LED colours.</p></div></li>
     <li><div><p><b>Hold <kbd>MODE</kbd> again</b> for normal stomp mode. Snapshot mode keeps its own MODE hold for six
       snapshots.</p></div></li>
-    <li><div><p>Want a different mix? In <a href="companion.html">POD Go Companion</a>'s footswitch panel, choose
+    <li><div><p>Want a different mix? In <a href="companion.html">HX-Companion</a>'s footswitch panel, choose
       <b>Hybrid</b> and set each of the six switches to a stomp or a snapshot (1&ndash;6). It's saved with the preset.</p></div></li>
   </ol>
   <h3>Coloured tiles</h3>
@@ -372,8 +375,7 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
   <ol class="steps">
     <li><div><p>Turn the POD Go off.</p></div></li>
     <li><div><p>Hold <kbd>Page &gt;</kbd> and turn it on. Keep holding until it's in update mode.</p></div></li>
-    <li><div><p>Open <b>Line 6 Updater</b>, click your POD Go, then <b class="ui">Local file</b> &rsaquo;
-      <b class="ui">Choose File</b>, and pick the stock <code>POD_Go_v2.50.0_0x6e984472.hxf</code> from step 2.</p></div></li>
+    <li><div><p>Open <b>Line 6 Central</b>, click your POD Go, and install from a local file; pick the stock <code>POD_Go_v2.50.0_0x6e984472.hxf</code> from step 2.</p></div></li>
     <li><div><p>Click <b class="ui">Update</b> and wait until it's done. Don't unplug.</p></div></li>
   </ol>
   <p>The mod never touches the bootloader, so this always works. To restore presets and IRs, use POD Go Edit's
@@ -390,20 +392,52 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
     <b>Never attach firmware files.</b></p>
 </section>
 
+<section id="builds">
+  <h2><span class="n">12</span> Every POD Go build</h2>
+  <p>Every build the setup page or the command line makes, from the project's list of pinned builds (<a href="https://github.com/tavishrox/pod-go-nam-lite/blob/main/builds.json">builds.json</a>).
+    The page says <b class="ui">Verified</b> only when your file's MD5 matches the one here. <b>Tested</b>: that exact file was installed and played
+    on a POD Go. <b>Experimental</b>: it ran from RAM, or only another combination of the same options was installed. Every build installs
+    as in step 5 (Line 6 Central) and comes back to stock as in step 10. Each also carries a feature tag in its
+    version string (<code>v2.01-19-g6e98f</code> and two hex digits) so HX-Companion knows what it has. The setup page always adds capture names;
+    the builds without them come from <code>podgo/build_podgo.py --no-model-names</code>.</p>
+  <div class="tablewrap"><table class="builds">
+    <tr><th>File</th><th>What it adds</th><th>How to make it</th><th>Label</th><th>MD5</th></tr>
+    <tr><td><code>PG250_NAM.hxf</code></td><td>NAM A2 Lite</td><td>command line only</td><td>tested</td><td class="md5"><code>45f2b8ba63c325d101ce100b5faa2313</code></td></tr>
+    <tr><td><code>PG250_NAM-ED.hxf</code></td><td>NAM A2 Lite, ToneShift Edition boot screen</td><td>command line only</td><td>tested</td><td class="md5"><code>97e5bd337fbbfa1b37839c7ecc63dd13</code></td></tr>
+    <tr><td><code>PG250_NAM-NAMES.hxf</code></td><td>NAM A2 Lite, capture names on the Model knob</td><td>page: no options ticked</td><td>tested</td><td class="md5"><code>69b2fb668f950322710a5ec56acd10dc</code></td></tr>
+    <tr><td><code>PG250_NAM-ED-NAMES.hxf</code></td><td>NAM A2 Lite, ToneShift Edition boot screen, capture names on the Model knob</td><td>page: <b>ToneShift Edition</b></td><td>tested</td><td class="md5"><code>d49085a90cf480ba2338cef33bf64890</code></td></tr>
+    <tr><td><code>PG250_NAM-6SNAP.hxf</code></td><td>NAM A2 Lite, six snapshots and hybrid mode</td><td>command line only</td><td>experimental</td><td class="md5"><code>c5e9b06fd573e1c3c74c04cecc11652f</code></td></tr>
+    <tr><td><code>PG250_NAM-ED-6SNAP.hxf</code></td><td>NAM A2 Lite, ToneShift Edition boot screen, six snapshots and hybrid mode</td><td>command line only</td><td>experimental</td><td class="md5"><code>68f5aea88374faf331fd18eff4d1b50a</code></td></tr>
+    <tr><td><code>PG250_NAM-NAMES-6SNAP.hxf</code></td><td>NAM A2 Lite, capture names on the Model knob, six snapshots and hybrid mode</td><td>page: <b>Six snapshots</b></td><td>experimental</td><td class="md5"><code>4a6380767b441211605b3e7cd0bb6d6f</code></td></tr>
+    <tr><td><code>PG250_NAM-ED-NAMES-6SNAP.hxf</code></td><td>NAM A2 Lite, ToneShift Edition boot screen, capture names on the Model knob, six snapshots and hybrid mode</td><td>page: <b>ToneShift Edition</b> + <b>Six snapshots</b></td><td>tested</td><td class="md5"><code>79310b77a1ee0eb590b718ca8982d5b4</code></td></tr>
+    <tr><td><code>PG250_6SNAP.hxf</code></td><td>six snapshots and hybrid mode</td><td>page: <b>Six snapshots only</b></td><td>experimental</td><td class="md5"><code>e7000fe0b8a92e862488f0b347787b41</code></td></tr>
+    <tr><td><code>PG250_NAM-FX5.hxf</code></td><td>NAM A2 Lite, five more effects</td><td>command line only</td><td>experimental</td><td class="md5"><code>fc097cf8215e95fdf92208372c418c9b</code></td></tr>
+    <tr><td><code>PG250_NAM-6SNAP-FX5.hxf</code></td><td>NAM A2 Lite, six snapshots and hybrid mode, five more effects</td><td>command line only</td><td>experimental</td><td class="md5"><code>700603836e867a0f8eca2fbc8210529a</code></td></tr>
+    <tr><td><code>PG250_NAM-NAMES-FX5.hxf</code></td><td>NAM A2 Lite, capture names on the Model knob, five more effects</td><td>page: <b>Five more effects</b></td><td>experimental</td><td class="md5"><code>3f840e93cfc045fb937d839089df5961</code></td></tr>
+    <tr><td><code>PG250_NAM-NAMES-6SNAP-FX5.hxf</code></td><td>NAM A2 Lite, capture names on the Model knob, six snapshots and hybrid mode, five more effects</td><td>page: <b>Six snapshots</b> + <b>Five more effects</b></td><td>experimental</td><td class="md5"><code>d69c184594e485f58524f5a191fd68a6</code></td></tr>
+    <tr><td><code>PG250_NAM-ED-FX5.hxf</code></td><td>NAM A2 Lite, ToneShift Edition boot screen, five more effects</td><td>command line only</td><td>experimental</td><td class="md5"><code>074c3cd49276e174b719cfc178329c8a</code></td></tr>
+    <tr><td><code>PG250_NAM-ED-6SNAP-FX5.hxf</code></td><td>NAM A2 Lite, ToneShift Edition boot screen, six snapshots and hybrid mode, five more effects</td><td>command line only</td><td>experimental</td><td class="md5"><code>b08a653241aa6c119d3f057c726af798</code></td></tr>
+    <tr><td><code>PG250_NAM-ED-NAMES-FX5.hxf</code></td><td>NAM A2 Lite, ToneShift Edition boot screen, capture names on the Model knob, five more effects</td><td>page: <b>ToneShift Edition</b> + <b>Five more effects</b></td><td>experimental</td><td class="md5"><code>e8e2480682278058867734b249fe2f68</code></td></tr>
+    <tr><td><code>PG250_NAM-ED-NAMES-6SNAP-FX5.hxf</code></td><td>NAM A2 Lite, ToneShift Edition boot screen, capture names on the Model knob, six snapshots and hybrid mode, five more effects</td><td>page: <b>ToneShift Edition</b> + <b>Six snapshots</b> + <b>Five more effects</b></td><td>experimental</td><td class="md5"><code>9aa41c86f386fb9e71e4dce7d72e8b05</code></td></tr>
+  </table></div>
+</section>
+
 <section id="links">
-  <h2><span class="n">12</span> All the links</h2>
+  <h2><span class="n">13</span> All the links</h2>
   <div class="tablewrap"><table class="links">
-    <tr><td>Setup page</td><td><a href="https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/">https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/</a></td></tr>
-    <tr><td>Converter</td><td><a href="https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/converter.html">https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/converter.html</a></td></tr>
-    <tr><td>This guide</td><td><a href="https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/how-to.html">https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/how-to.html</a></td></tr>
-    <tr><td>Guide (PDF)</td><td><a href="https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/POD-Go-NAM-Install-Guide.pdf">https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/POD-Go-NAM-Install-Guide.pdf</a></td></tr>
+    <tr><td>Setup page</td><td><a href="./">https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/</a></td></tr>
+    <tr><td>Converter</td><td><a href="converter.html">https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/converter.html</a></td></tr>
+    <tr><td>HX-Companion</td><td><a href="companion.html">https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/companion.html</a></td></tr>
+    <tr><td>Help and recovery</td><td><a href="help.html">https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/help.html</a></td></tr>
+    <tr><td>This guide</td><td><a href="how-to.html">https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/how-to.html</a></td></tr>
+    <tr><td>Guide (PDF)</td><td><a href="POD-Go-NAM-Install-Guide.pdf">https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/POD-Go-NAM-Install-Guide.pdf</a></td></tr>
     <tr><td>Line 6 downloads</td><td><a href="https://line6.com/software/">https://line6.com/software/</a></td></tr>
-    <tr><td>Template: NAM Blank</td><td><a href="https://tavishrox.github.io/pod-go-nam-lite/templates/NAM%20Blank.pgp">…/templates/NAM Blank.pgp</a></td></tr>
-    <tr><td>Template: NAM Essentials</td><td><a href="https://tavishrox.github.io/pod-go-nam-lite/templates/NAM%20Essentials.pgp">…/templates/NAM Essentials.pgp</a></td></tr>
-    <tr><td>Template: NAM Full Board</td><td><a href="https://tavishrox.github.io/pod-go-nam-lite/templates/NAM%20Full%20Board.pgp">…/templates/NAM Full Board.pgp</a></td></tr>
-    <tr><td>Template: No FX Loop</td><td><a href="https://tavishrox.github.io/pod-go-nam-lite/templates/NAM%20No%20FX%20Loop.pgp">…/templates/NAM No FX Loop.pgp</a></td></tr>
-    <tr><td>Template: No FX Loop or Cab</td><td><a href="https://tavishrox.github.io/pod-go-nam-lite/templates/NAM%20No%20FX%20Loop%20or%20Cab.pgp">…/templates/NAM No FX Loop or Cab.pgp</a></td></tr>
-    <tr><td>Template: FX Loop</td><td><a href="https://tavishrox.github.io/pod-go-nam-lite/templates/NAM%20FX%20Loop.pgp">…/templates/NAM FX Loop.pgp</a></td></tr>
+    <tr><td>Template: NAM Blank</td><td><a href="../../templates/NAM%20Blank.pgp">…/templates/NAM Blank.pgp</a></td></tr>
+    <tr><td>Template: NAM Essentials</td><td><a href="../../templates/NAM%20Essentials.pgp">…/templates/NAM Essentials.pgp</a></td></tr>
+    <tr><td>Template: NAM Full Board</td><td><a href="../../templates/NAM%20Full%20Board.pgp">…/templates/NAM Full Board.pgp</a></td></tr>
+    <tr><td>Template: No FX Loop</td><td><a href="../../templates/NAM%20No%20FX%20Loop.pgp">…/templates/NAM No FX Loop.pgp</a></td></tr>
+    <tr><td>Template: No FX Loop or Cab</td><td><a href="../../templates/NAM%20No%20FX%20Loop%20or%20Cab.pgp">…/templates/NAM No FX Loop or Cab.pgp</a></td></tr>
+    <tr><td>Template: FX Loop</td><td><a href="../../templates/NAM%20FX%20Loop.pgp">…/templates/NAM FX Loop.pgp</a></td></tr>
     <tr><td>Full guide</td><td><a href="https://github.com/tavishrox/pod-go-nam-lite/blob/main/POD_GO.md">https://github.com/tavishrox/pod-go-nam-lite/blob/main/POD_GO.md</a></td></tr>
     <tr><td>Code</td><td><a href="https://github.com/tavishrox/pod-go-nam-lite">https://github.com/tavishrox/pod-go-nam-lite</a></td></tr>
     <tr><td>Report a problem</td><td><a href="https://github.com/tavishrox/pod-go-nam-lite/issues/new/choose">https://github.com/tavishrox/pod-go-nam-lite/issues/new/choose</a></td></tr>
@@ -411,8 +445,7 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
 </section>
 
 <footer>
-  <p>Built on <a href="https://github.com/nocaseguy/hx-stomp-nam-lite">hx-stomp-nam-lite</a> by Derek Bui.
-    Neural Amp Modeler by Steven Atkinson. POD Go port and this guide © 2026 Mark Daniels (TavishRox, ToneShift).
+  <p>POD Go port and this guide © 2026 Mark Daniels (TavishRox, ToneShift).
     GPL-3.0-or-later.</p>
   <p>Line 6, POD Go and Helix are trademarks of Yamaha Guitar Group, Inc., used here only to say what this works with.
     No Line 6 firmware, code or artwork is included, and no NAM captures. Tested on a POD Go Wireless; the wired POD Go uses the same firmware file.</p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Help, recovery and FAQ · NAM A2 Lite for POD Go</title>
-<meta name="description" content="Getting a POD Go back to stock firmware, common questions about NAM A2 Lite, six snapshots, hybrid mode and POD Go Companion, known limits, and where to ask.">
+<meta name="description" content="Getting a POD Go back to stock firmware, common questions about NAM A2 Lite, six snapshots, hybrid mode and HX-Companion, known limits, and where to ask.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -31,7 +31,7 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
 <link rel="stylesheet" href="neon.css">
 </head>
 <body>
-<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a href="index.html" aria-current="true">POD Go</a><a href="../hx-effects/">HX Effects</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div><div class="ptabs" role="navigation" aria-label="POD Go pages"><span class="ptabs-label">POD Go</span><a href="index.html">Firmware</a><a href="how-to.html">Guide</a><a href="converter.html">Converter</a><a href="companion.html">Companion</a><a href="help.html" aria-current="page">Help</a></div></nav>
+<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a class="nav-home" href="../../" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a href="./" aria-current="true">POD Go</a><a href="../hx-effects/">HX Effects</a><a href="companion.html">HX-Companion</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div><div class="ptabs" role="navigation" aria-label="POD Go pages"><span class="ptabs-label">POD Go</span><a href="index.html">Firmware</a><a href="how-to.html">Guide</a><a href="converter.html">Converter</a><a href="companion.html">HX-Companion</a><a href="help.html" aria-current="page">Help</a></div></nav>
 <div class="wrap">
 
 <header>
@@ -48,7 +48,7 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
       USB hub or dock.</li>
     <li>Turn the POD Go off.</li>
     <li>Hold <kbd>Page &gt;</kbd> and turn it on. Keep holding until it's in update mode (the screen stays dark).</li>
-    <li>Open <b>Line 6 Updater</b>, click your POD Go, then <i>Local file › Choose File</i>, and pick the stock
+    <li>Open <b>Line 6 Central</b>, click your POD Go, and install from a local file; pick the stock
       <code>POD_Go_v2.50.0_0x6e984472.hxf</code>.</li>
     <li>Click <b>Update</b> and wait until it's done. Don't unplug.</li>
   </ol>
@@ -59,7 +59,7 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
   <p>The mod never touches the bootloader, so this always works. To restore presets and IRs, use POD Go Edit's
     <i>Restore From Backup</i>.</p>
   <h3 id="reset">Last resort: reset the POD Go</h3>
-  <p class="note"><b>These erase the presets on your POD Go.</b> Back up first with POD Go Edit or POD Go Companion.
+  <p class="note"><b>These erase the presets on your POD Go.</b> Back up first with POD Go Edit.
     Try update mode (above) first, and use these only if the POD Go still won't work after reinstalling the stock
     firmware.</p>
   <p>Start with the POD Go off, then hold the footswitches while you turn it on:</p>
@@ -123,12 +123,12 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
   <details><summary>How do I get six snapshots and hybrid mode?</summary>
     <p>On the <a href="index.html#build">setup page</a>, tick <b>Six snapshots and hybrid mode</b> with the NAM build,
       or choose <b>Six snapshots only</b> for stock 2.50 with six snapshots and hybrid mode and nothing else.
-      Experimental: installed and tested on a POD Go Wireless.</p></details>
+      Installed and tested on a POD Go Wireless with the ToneShift Edition; experimental in the other combinations.</p></details>
 
   <details><summary>How does hybrid mode work?</summary>
     <p>In <b>stomp</b> footswitch mode, hold <b>MODE</b>: the top row (<b>▲ C D</b>) stays stomps and the bottom row
       (<b>▼ A B</b>) selects snapshots <b>1 2 3</b>, with snapshot tiles and LED colours. Hold MODE again for normal
-      stomp mode. With <a href="companion.html">POD Go Companion</a> you can choose, per preset, which of the six
+      stomp mode. With <a href="companion.html">HX-Companion</a> you can choose, per preset, which of the six
       switches are stomps and which select a snapshot (1–6); the choice is saved with the preset.</p></details>
 
   <details><summary>Snapshots 5 and 6 disappeared.</summary>
@@ -137,14 +137,15 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
       backup (not tested; expect the same) replace them. To copy or move a preset that uses 5 and 6, save it to the
       new slot on the POD Go itself.</p></details>
 
-  <h3>POD Go Companion</h3>
+  <h3>HX-Companion</h3>
 
-  <details><summary>The Companion won't connect.</summary>
+  <details><summary>HX-Companion won't connect.</summary>
     <ul>
-      <li><b>Quit POD Go Edit</b> first: only one app can talk to the POD Go at a time.</li>
-      <li><b>On Windows, install POD Go Edit</b>: it also installs Line 6's POD Go driver, which the Companion needs
+      <li><b>Quit Line 6's editor</b> first (POD Go Edit, or HX Edit for an HX Effects or Helix): only one app can talk to the unit at a time.</li>
+      <li><b>On Windows, install POD Go Edit</b>: it also installs Line 6's POD Go driver, which HX-Companion needs
         to connect. Without that driver Windows can't hand the POD Go to the app.</li>
-      <li>Connect the POD Go straight to the computer, not through a hub or dock.</li>
+      <li>On Windows with an HX Effects or Helix, install HX Edit for the same reason.</li>
+      <li>Connect the unit straight to the computer, not through a hub or dock.</li>
     </ul></details>
 
   <details><summary>Windows says "The device was disconnected".</summary>
@@ -153,20 +154,22 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-t
       please <a href="#ask">report it</a> with what you clicked just before.</p></details>
 
   <details><summary>Blocks show as numbers instead of names.</summary>
-    <p>The Companion reads block names, ranges and defaults from your own copy of POD Go Edit. If it can't find it,
-      click <b>Find POD Go Edit…</b> and choose its folder; the app remembers it.</p></details>
+    <p>HX-Companion reads block names, ranges and defaults from your own copy of POD Go Edit (POD Go) or HX Edit
+      (HX Effects, Helix). If it can't find it, point the app at the editor's folder when it asks; it remembers it.</p></details>
 
-  <details><summary>Does the Companion work with a wired POD Go?</summary>
+  <details><summary>Does HX-Companion work with a wired POD Go?</summary>
     <p>It's supported but not yet tested on a wired unit. It's tested on a POD Go Wireless.</p></details>
 
-  <details><summary>Something seems wrong after saving from the Companion.</summary>
+  <details><summary>Something seems wrong after saving from HX-Companion.</summary>
     <p>Saving presets to the POD Go is still being tested, so back up with POD Go Edit before saving anything to the
       unit. If the POD Go doesn't start up properly, reinstalling the firmware brings it back: see
-      <a href="#recovery">Recovery</a>. More on the <a href="companion.html">Companion page</a>.</p></details>
+      <a href="#recovery">Recovery</a>. More on the <a href="companion.html">HX-Companion page</a>.</p></details>
 
-  <details><summary>I have an HX Stomp, XL or HX Effects.</summary>
-    <p>HX Effects: see <a href="../hx-effects/">the HX Effects page</a>. HX Stomp and XL: use
-      <a href="https://github.com/nocaseguy/hx-stomp-nam-lite">hx-stomp-nam-lite</a>.</p></details>
+  <details><summary>I have an HX Effects or a Helix.</summary>
+    <p>HX-Companion works with both, experimentally. On the HX Effects it edits blocks, snapshots, IRs, NAM and amps,
+      and saves to preset 23A only for now; firmware is on <a href="../hx-effects/">the HX Effects page</a>. On a Helix
+      it edits presets and snapshots and runs MORF-X, on Line 6's own firmware. Back up with HX Edit first. More on the
+      <a href="companion.html">HX-Companion page</a>.</p></details>
 </section>
 
 <section id="limits">
