@@ -3,6 +3,21 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-21: HX-Companion 1.0.3 (IRs, copy and paste, firmware flags)
+
+- **IRs on your unit** (POD Go and HX Effects): an IRs… window lists all 128 slots. Add .wav IRs (any sample rate,
+  converted) or .nam captures, rename, move to a free slot or delete. A move reads the IR back and checks it before
+  writing anything. NAM blocks pick captures by slot number, so the app warns before moving or deleting one.
+- **POD Go IR block**: IR 1024 is in the model browser; its IR is picked by name, and it follows the IR if it moves.
+- **Copy and paste presets**: no more paste mode. Right-click a preset to copy it, right-click a slot (or use the
+  Paste button, or Cmd/Ctrl+C and V) to paste. Fewer USB round trips per paste. After a swap the editor shows the
+  slot the unit ends on.
+- **POD Go firmware flags**: on connect, and above the preset list, every mod in the build tag is shown (NAM, the
+  five extra effects, six snapshots, capture names, Edition).
+- Checked on the owner's POD Go and HX Effects (IR add, rename, read-back, move and delete in free slots; IR block
+  sent live), and with self-tests against a pretend unit.
+- HX-Companion page: new HX Effects screenshots.
+
 ## 2026-12-21: HX-Companion 1.0.2 (tidier blocks)
 
 - **Tidier signal flow**: block tiles drop the on/off dots and the NAM label; NAM blocks show the TONE3000 mark
