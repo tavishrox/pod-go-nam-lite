@@ -3,6 +3,13 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-21: HX-Companion 1.0.2 (tidier blocks)
+
+- **Tidier signal flow**: block tiles drop the on/off dots and the NAM label; NAM blocks show the TONE3000 mark
+  only, centred above the tile.
+- **Block names wrap** within their column, in every theme and text size.
+- Checked by the owner on the app.
+
 ## 2026-12-21: HX-Companion 1.0.1 (MORF-X point names)
 
 - **Name your MORF-X points**: double-click a point's name on the pad, docked or popped out, and type. Enter saves,
