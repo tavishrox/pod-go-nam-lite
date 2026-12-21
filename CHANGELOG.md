@@ -3,6 +3,14 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-21: HX-Companion 1.0.6 (is my capture calibrated?)
+
+- The NAM block now shows whether its capture is calibrated, under the capture picker: the level the capture was
+  made at (its `input_level_dbu`), read once from the IR slot on the unit. Calibrated captures: Input 5.0 hits the
+  model as hard as the capture's own rig hit the amp. Captures without a level: set Input by ear. The IRs window
+  shows the same for a picked slot.
+- Checked on the owner's POD Go: 42 IRs read; 39 calibrated (8.0 and 15.0 dBu), 3 without a level.
+
 ## 2026-12-21: HX-Companion 1.0.5 (snapshots 5 and 6 follow the POD Go)
 
 - Snapshots 5 and 6 now follow the POD Go. The POD Go's "which snapshot is playing" reply stops at 4, even on the
