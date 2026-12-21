@@ -3,6 +3,14 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-21: HX-Companion 1.0.5 (snapshots 5 and 6 follow the POD Go)
+
+- Snapshots 5 and 6 now follow the POD Go. The POD Go's "which snapshot is playing" reply stops at 4, even on the
+  six-snapshot firmware, so after a switch to 5 or 6 the app thought the unit was on 4 and opened presets on 4. When
+  that reply says 4 and the preset has six snapshots, the app now goes by the preset the unit sends, which is right.
+- Checked on the owner's POD Go: picking 5 and 6 in the app switches the unit, and reopening a preset opens on the
+  snapshot playing. Switching with the pedal's own footswitch wasn't tested.
+
 ## 2026-12-21: HX-Companion 1.0.4 (steadier connection, copy on the HX Effects)
 
 - Stays connected when the unit is briefly busy: it asks the unit up to three times (about 20 s) before giving up,
