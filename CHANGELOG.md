@@ -3,6 +3,15 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-21: HX-Companion 1.0.4 (steadier connection, copy on the HX Effects)
+
+- Stays connected when the unit is briefly busy: it asks the unit up to three times (about 20 s) before giving up,
+  and after any IR change it waits for the unit to answer before sending anything else. Seen on the HX Effects: a
+  preset load straight after IR deletes got no answer, and the app disconnected.
+- Copy works on the HX Effects (it only reads). Paste there goes to 23A only for now; other slots say why.
+- The loaded preset can be copied even when it is called New Preset.
+- Known issue: Move in the IRs window doesn't work for the owner yet; use Add and Delete for now.
+
 ## 2026-12-21: HX-Companion 1.0.3 (IRs, copy and paste, firmware flags)
 
 - **IRs on your unit** (POD Go and HX Effects): an IRs… window lists all 128 slots. Add .wav IRs (any sample rate,
