@@ -3,6 +3,14 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-22: HX Stomp test version 0.1.0 (look-only, testers wanted)
+
+- A separate app, HX-Companion Stomp Test, connects to an HX Stomp or Stomp XL and shows its presets, blocks, snapshots
+  and footswitches. It writes nothing: only reading, preset names and picking a preset or snapshot can reach the pedal.
+- Copy test report gathers the device type, firmware, layout and block numbers for a GitHub issue; no preset names.
+- Checked with 122 real Stomp presets and a pretend pedal. Not tried on a real Stomp or Stomp XL yet, nor the Windows
+  version on a PC. The normal HX-Companion is unchanged.
+
 ## 2026-12-22: HX-Companion 1.0.8 (tells you about new versions)
 
 - **Settings > Updates**: the app asks GitHub for the newest HX-Companion release once a day when it opens (a switch
@@ -11,7 +19,7 @@ Major changes, newest first. The repository has no version numbers, so each entr
 - The built-in guide now says that the POD Go's fixed blocks (amp, cab, preset EQ, FX loop, wah, volume) can be
   removed and added back, and what the limits are. The app could already do this.
 - **Site**: an HX Stomp card asking for testers. The MORF-X app is tested on the HX Stomp but not the XL, and
-  HX-Companion doesn't connect to either yet.
+  HX-Companion 1.0.8 doesn't connect to either.
 - Checked with automated tests and in the running app against GitHub's real list, a made-up newer version, and no
   connection. Nothing changes in how the app talks to a unit.
 
