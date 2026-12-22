@@ -3,6 +3,15 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-22: HX-Companion 1.0.7 (save to any preset on the HX Effects)
+
+- On the HX Effects, knob and block changes, Paste and Save to device now work on any preset, 01A to 32D. Until now
+  they were limited to 23A while saving was being tested. Swap, Rename, Duplicate and Delete are still off there.
+- Pasting on the HX Effects now always keeps a copy of what was in the slot, also when it is called New Preset: the
+  unit gives that name to presets that can have blocks in them.
+- Checked on the owner's HX Effects (writes to 22D and 23B, both backed up first, no errors), and with a self-test
+  against a pretend unit. Nothing changes for the POD Go or the Helix.
+
 ## 2026-12-21: HX-Companion 1.0.6 (is my capture calibrated?)
 
 - The NAM block now shows whether its capture is calibrated, under the capture picker: the level the capture was
