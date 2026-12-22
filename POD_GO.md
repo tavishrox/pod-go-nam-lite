@@ -221,6 +221,11 @@ NAM is on IR slot 4 (Model 0.3): set Model to your capture's slot. The expressio
 wah on the toe switch. Use **NAM No FX Loop** for amp-only captures (no cab in the capture), the others
 for full-rig captures. `podgo/make_templates.py` makes your own from any POD Go Edit export.
 
+### In HX-Companion
+
+[HX-Companion](https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/companion.html) does all of this on screen: click a
+block and its × to take it out, click a gap to add any model, fixed kinds included. It checks the limits above first.
+
 ### The block helper
 
 Once a fixed block is removed, neither the POD Go nor POD Go Edit offers Amp, Cab/IR or Send/Return on an

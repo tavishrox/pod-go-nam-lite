@@ -12,6 +12,10 @@ or Helix: MORF-X in HX-Companion blends any block between five tones as you play
 - **NAM A2 Lite in the amp block**: real amp and pedal captures on your POD Go, picked by name.
 - **Six snapshots and hybrid mode**: snapshots 1&ndash;6 on the footswitches, or stomps and snapshots side by side.
 - **Five more effects** *(experimental)*: Cosmos Echo, Vital Dist, Vital Boost, Nonlinear and Dynamic Bloom.
+- **Free up the POD Go's signal chain**: HX-Companion takes out the blocks that are normally fixed (amp, cab, EQ, FX loop,
+  wah, volume) to make room for other effects, and adds them back when you want them.
+- **HX Effects with amps, cabs and NAM** *(experimental)*: the HX Stomp's 111 amps, its preamps, 41 classic cabs and NAM A2
+  Lite, on an HX Effects.
 - **TONE3000, straight to your unit**: HX-Companion picks a capture on TONE3000 and puts it in a free IR slot, on every
   unit it supports.
 - **Firmware the app recognises**: new builds carry a feature tag, so HX-Companion knows what your firmware adds and
@@ -24,6 +28,7 @@ or Helix: MORF-X in HX-Companion blends any block between five tones as you play
 | **POD Go** / POD Go Wireless | 2.50 | NAM A2 Lite in the amp block · capture names on the Model knob · six snapshots and hybrid mode · ToneShift boot screen · five more effects *(experimental)* | **[POD Go page](https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/)** · [Guide](https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/how-to.html) · [Help](https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/help.html) |
 | **HX Effects** | 3.80.0 | NAM A2 Lite under Distortion > Mono, up to three a preset · capture names on the Model knob · feature tag so HX-Companion knows your build *(experimental)* · Helix amps, preamps and classic cabs *(experimental)* | **[HX Effects page](https://tavishrox.github.io/pod-go-nam-lite/web/hx-effects/)** · [Recovery](https://tavishrox.github.io/pod-go-nam-lite/web/hx-effects/#recovery) |
 | **Helix** Floor | Line 6's own | No firmware changes: edit presets and snapshots, and MORF-X, with HX-Companion *(experimental)* | **[HX-Companion](https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/companion.html)** |
+| **HX Stomp** / HX Stomp XL | Line 6's own | **Testers wanted.** The [MORF-X app](https://tavishrox.github.io/morf-x/) is tested on the HX Stomp, not yet on the XL. HX-Companion doesn't connect to a Stomp yet | **[Be a tester](https://github.com/tavishrox/pod-go-nam-lite/issues/new?title=HX%20Stomp%20tester)** |
 
 Then convert your `.nam` captures on the **[converter page](https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/converter.html)**
 and load them like IRs.
@@ -45,7 +50,8 @@ still being proven. Every build says **Verified** when it is byte for byte the p
 
 **[HX-Companion](https://tavishrox.github.io/pod-go-nam-lite/web/pod-go/companion.html)** edits your unit over USB with the
 mods understood: presets, blocks, snapshots, NAM captures by name, and captures straight from TONE3000 into a free IR
-slot. Mac and Windows: **[download](https://github.com/tavishrox/pod-go-nam-lite/releases/latest)**.
+slot. Mac and Windows: **[download](https://github.com/tavishrox/pod-go-nam-lite/releases/latest)**. From 1.0.8 it tells you
+when there is a newer version.
 
 | Device | What it does | |
 |---|---|---|

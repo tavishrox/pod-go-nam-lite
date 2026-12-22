@@ -3,6 +3,18 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-22: HX-Companion 1.0.8 (tells you about new versions)
+
+- **Settings > Updates**: the app asks GitHub for the newest HX-Companion release once a day when it opens (a switch
+  turns that off), or when you click Check for updates. If there is one, an Update button shows at the top and Get opens
+  its download page. Nothing about you, your unit or your presets is sent, and nothing installs by itself.
+- The built-in guide now says that the POD Go's fixed blocks (amp, cab, preset EQ, FX loop, wah, volume) can be
+  removed and added back, and what the limits are. The app could already do this.
+- **Site**: an HX Stomp card asking for testers. The MORF-X app is tested on the HX Stomp but not the XL, and
+  HX-Companion doesn't connect to either yet.
+- Checked with automated tests and in the running app against GitHub's real list, a made-up newer version, and no
+  connection. Nothing changes in how the app talks to a unit.
+
 ## 2026-12-22: HX-Companion 1.0.7 (save to any preset on the HX Effects)
 
 - On the HX Effects, knob and block changes, Paste and Save to device now work on any preset, 01A to 32D. Until now
