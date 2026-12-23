@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NAM A2 Lite for HX Stomp and Stomp XL</title>
+<meta name="description" content="NAM A2 Lite for the Line 6 HX Stomp and HX Stomp XL 3.80.0, built in your browser from your own stock firmware file.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column; a hero with the video, then the steps in order, then reference */
+:root {
+  --bg: #e9ebe8; --panel: #f6f7f5; --ink: #1a1d1f; --muted: #5d6468; --rule: #c9cdca;
+  --accent: #c2410c; --accent-ink: #ffffff; --lcd: #13262b; --lcd-ink: #9fe3d6; --warn: #a15c07;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #15181a; --panel: #1d2124; --ink: #e8ebe9; --muted: #9aa3a7; --rule: #343a3e;
+    --accent: #f0782f; --accent-ink: #1a0d05; --lcd: #0c1a1d; --lcd-ink: #8fd9cb; --warn: #e3a447; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px; }
+.wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(34px, 7vw, 56px); font-weight: 800; font-stretch: 85%; line-height: 1; letter-spacing: -0.01em; }
+h2 { font-size: 26px; font-weight: 700; font-stretch: 90%; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.9em; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.lead { color: var(--muted); font-size: 18px; }
+.newpill { display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 2px; padding: 8px 14px; border: 1px solid var(--accent);
+  border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; max-width: 100%; }
+.newpill b { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 2px 9px; font-size: 12px; letter-spacing: .06em; }
+.newpill:hover, .newpill:focus-visible { background: var(--panel); }
+header { display: grid; gap: 14px; }
+.video { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--lcd); border-radius: 10px; overflow: hidden;
+  display: grid; place-items: center; color: var(--lcd-ink); font: 500 15px var(--mono); text-align: center; padding: 16px; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { font: 600 15px/1 var(--body); border-radius: 8px; padding: 13px 18px; text-decoration: none; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+.note { border-left: 3px solid var(--warn); padding: 4px 0 4px 14px; color: var(--muted); }
+.note b { color: var(--ink); }
+section { display: grid; gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.grid > div { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.grid p { color: var(--muted); font-size: 15px; }
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 18px; }
+ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; }
+ol.steps > li::before { content: counter(s); font: 700 16px/34px var(--display); text-align: center; width: 34px; height: 34px;
+  border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); }
+ol.steps > li > div { display: grid; gap: 6px; min-width: 0; }
+ol.steps p { color: var(--muted); }
+pre { margin: 0; overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; font: 13px/1.5 var(--mono); }
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 500 11px/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.builder { display: grid; gap: 10px; }
+.drop { border: 2px dashed var(--rule); border-radius: 10px; padding: 24px 16px; text-align: center; display: grid; gap: 6px;
+  justify-items: center; cursor: pointer; background: var(--panel); }
+.drop:hover, .drop:focus-visible, .drop.over { border-color: var(--accent); outline: none; }
+.drop strong { font-family: var(--display); font-size: 18px; font-stretch: 90%; overflow-wrap: anywhere; }
+.drop span, .small { color: var(--muted); font-size: 14px; }
+.drop.busy { opacity: 0.5; pointer-events: none; }
+.fwstatus { border-radius: 8px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--rule); }
+.fwstatus b { display: block; color: var(--ink); }
+.fwstatus.ok { border-left-color: #2f7d4f; } .fwstatus.bad { border-left-color: #b42318; } .fwstatus.work { border-left-color: var(--accent); }
+.opt { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; cursor: pointer; }
+.opt input { margin-top: 4px; accent-color: var(--accent); }
+.edprev { display: grid; gap: 6px; }
+.edprev img { width: 100%; max-width: 480px; aspect-ratio: 480 / 272; background: #0b0b0b; border-radius: 8px; }
+.edprev span { color: var(--muted); font-size: 13px; }
+.s6info { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; font-size: 14px; color: var(--muted); }
+.s6info p, .s6info ul { margin: 6px 0; }
+.s6info b { color: var(--ink); }
+.kind, .namopts { display: grid; gap: 10px; }
+[hidden] { display: none !important; }
+.kind { padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+button.btn { cursor: pointer; }
+details summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+details pre { margin-top: 8px; max-height: 260px; }
+.trybox { display: grid; gap: 10px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; }
+.trybox ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; display: grid; gap: 4px; }
+.trybox .opt span { color: var(--muted); }
+.bar { height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
+footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 18px; }
+</style>
+<link rel="stylesheet" href="../pod-go/neon.css">
+</head>
+<body>
+<nav class="neon-nav" aria-label="Pages"><div class="in"><a class="neon-logo" href="../../">ToneShift</a><div class="links"><a class="nav-home" href="../../" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a href="../pod-go/">POD Go</a><a href="../hx-effects/">HX Effects</a><a href="./" aria-current="page">HX Stomp</a><a href="../pod-go/companion.html">HX-Companion</a><a href="https://tavishrox.github.io/morf-x/">MORF-X</a><a href="https://github.com/tavishrox/pod-go-nam-lite">GitHub</a></div></div></nav>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">HX Stomp · HX Stomp XL · firmware 3.80.0</div>
+    <h1>NAM A2 Lite for HX Stomp</h1>
+    <p class="lead">Neural Amp Modeler captures on the pedal's own DSP, under <b>Amp &gt; NAM</b>. Up to three in a preset, each with its own capture. Built in your browser from Line 6's stock 3.80.0 file.</p>
+    <div class="cta">
+      <a class="btn" href="#build">Build my firmware</a>
+      <a class="btn ghost" href="../pod-go/converter.html">Convert your captures</a>
+      <a class="btn ghost" href="https://github.com/tavishrox/pod-go-nam-lite">Code on GitHub</a>
+    </div>
+    <p class="note"><b>Testers wanted.</b> This is Derek Bui's build, byte for byte. His project, <a href="https://github.com/nocaseguy/hx-stomp-nam-lite">hx-stomp-nam-lite</a>, ran the HX Stomp file on a real Stomp, from memory. ToneShift hasn't run it on a Stomp. An earlier build has run on an XL; this one hasn't yet. <a href="https://github.com/tavishrox/pod-go-nam-lite/issues/new?title=HX%20Stomp%20tester">Tell us how it went</a>.</p>
+    <p class="note"><b>Unofficial and experimental.</b> Not made or supported by Line 6 or Yamaha Guitar Group. Installing modified firmware is at your own risk and may void your warranty. Back up first, and read <a href="#recovery">Recovery</a> before you start.</p>
+    <p class="note"><b>No Line 6 firmware in this project.</b> Everything that uses Line 6's work is made during the build, on your computer, from the official firmware file you download from Line 6. Nothing you drop here is uploaded. Please don't share the file you build.</p>
+  </header>
+
+  <section aria-labelledby="how">
+    <h2 id="how">Setting it up</h2>
+    <ol class="steps">
+      <li><div><h3>Back up and get the stock firmware</h3><p>Back up your presets and IRs with HX Edit. Get Line 6's official 3.80.0 file for your pedal and keep it somewhere safe: you build from it, and it is your way back.</p>
+        <p>HX Stomp: <code>HX_Stomp_v3.80.0_0x103966115.hxf</code><br>HX Stomp XL: <code>HX_Stomp_XL_v3.80.0_0x103966115.hxf</code></p></div></li>
+      <li id="build"><div><h3>Build the NAM firmware</h3>
+        <div class="builder">
+          <div class="s6info">
+            <p>The page sees from the file whether you have the Stomp or the XL. NAM A2 Lite takes the place of <b>Xenomorph Fuzz Mono</b>, so presets using that model open NAM instead (Xenomorph Fuzz Stereo stays). HX Edit shows the block as "Xenomorph Fuzz".</p>
+          </div>
+          <label class="drop" id="fwdrop" tabindex="0" for="fwpick">
+            <strong>Drop your HX Stomp or Stomp XL 3.80.0 file here</strong>
+            <span>or click to choose · about 45 MB · it stays on this computer</span>
+            <span>Always the stock file: every build starts from your own copy of Line 6's file, because their code can't be shared.</span>
+          </label>
+          <input type="file" id="fwpick" accept=".hxf" hidden>
+          <div class="fwstatus" id="fwstatus" role="status" hidden></div>
+          <div class="row" id="fwdone" hidden><a class="btn" id="fwsave" href="#" download>Download firmware</a><button class="btn ghost" id="fwagain" type="button">Build another</button></div>
+          <details id="fwlogbox" hidden><summary>Technical details</summary><pre id="fwlog"></pre></details>
+          <div class="trybox" id="ram" hidden>
+            <h3>Recommended: try it first, without installing</h3>
+            <p class="small">This page can run the firmware you just built from the pedal's memory for one session. Nothing is written to the pedal: turn it off and on and it starts what is installed, as before.</p>
+            <ol>
+              <li>Your pedal needs Line 6's stock <b>3.80.0</b> installed.</li>
+              <li>Use <b>Chrome</b> or <b>Edge</b> on a computer, and <b>quit HX Edit and Line 6 Central</b>: they hold the USB connection.</li>
+              <li>Connect the pedal with USB, turn it on and click <b>Run from RAM</b>. Pick it in the browser's list. As it restarts, the browser asks twice more: each time click <b>Continue</b> and pick the device it lists.</li>
+              <li>If the pedal isn't in the list, turn it off, <b>hold Page &gt; while you turn it on</b> (update mode, dark screen), and click <b>Run from RAM</b> again.</li>
+            </ol>
+            <p class="small">What you change during the run (presets, imported IRs) is gone when you turn the pedal off, so import your captures with the normal firmware first. Knobs can react slowly from RAM; installed, they don't. On Windows, Line 6's driver may keep the browser from seeing the pedal.</p>
+            <div class="row"><button class="btn" id="ramGo" type="button">Run from RAM</button><button class="btn" id="ramNext" type="button" hidden>Continue</button></div>
+            <div class="fwstatus" id="ramStatus" role="status" hidden></div>
+            <div class="bar" id="ramBarWrap" hidden><i id="ramBar"></i></div>
+            <details><summary>Technical details</summary><pre id="ramLog"></pre></details>
+          </div>
+        </div>
+        <p class="small">The first build downloads the build tools (about 15 MB) and can take a minute or two. Keep this tab open until it finishes. It checks your file's fingerprint first, and says <b>Verified</b> only when every byte of the result matches the project's pinned build.</p>
+        <details><summary>Prefer the command line?</summary>
+        <pre>python3 build.py HX_Stomp_v3.80.0_0x103966115.hxf
+python3 build.py HX_Stomp_XL_v3.80.0_0x103966115.hxf</pre>
+        <p class="small">The same bytes as this page. It needs Python 3.10 or newer with <code>numpy</code>.</p></details></div></li>
+      <li><div><h3>Install with Line 6 Central</h3><p>Quit HX Edit. Open <b>Line 6 Central</b>, install from a local file and pick the file built for your pedal. Don't unplug until it has restarted.</p></div></li>
+      <li><div><h3>Convert and load your captures</h3><p>On the <a href="../pod-go/converter.html">converter page</a>, drop in NAM <b>A2 Lite</b> captures (48 kHz) and download the .wav files. Import them as User IRs in HX Edit.</p></div></li>
+      <li><div><h3>Play</h3><p>Add <b>Amp &gt; NAM &gt; NAM A2 Lite</b> and set <b>Model</b> (page 3) to the IR slot that holds your capture. The block's title shows the capture's name.</p></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="knobs">
+    <h2 id="knobs">The knobs</h2>
+    <div class="tbl"><table>
+      <tr><th>Page</th><th>Knobs</th></tr>
+      <tr><td>1</td><td><b>Input</b> (gain into the capture), <b>Treble</b> (2.5 kHz), <b>Output</b></td></tr>
+      <tr><td>2</td><td><b>Polarity</b>, <b>Bass</b> (150 Hz), <b>Mid</b></td></tr>
+      <tr><td>3</td><td><b>Model</b> (User IR slot 1 to 128), <b>Mid Freq</b> (150 Hz to 3 kHz), <b>Q</b></td></tr>
+      <tr><td>4</td><td><b>High Cut</b> (off at 10.0)</td></tr>
+    </table></div>
+    <p>With every tone knob at 5.0 and High Cut at 10.0, the tone stack leaves the capture as it is. Each block uses about 23% of the DSP on the HX Stomp; three leave room for about one more light effect.</p>
+  </section>
+
+  <section aria-labelledby="builds">
+    <h2 id="builds">The builds</h2>
+    <div class="tbl"><table>
+      <tr><th>Pedal and file</th><th>Where it has run</th><th>MD5</th></tr>
+      <tr><td><b>HX Stomp</b><br><code>HX_Stomp_v3.80.0_NAM_A2_Lite.hxf</code></td><td>On an HX Stomp, from memory, by Derek Bui's project</td><td class="num">a37659d04cf97218bd1c470c6519cdad</td></tr>
+      <tr><td><b>HX Stomp XL</b><br><code>HX_Stomp_XL_v3.80.0_NAM_A2_Lite.hxf</code></td><td>Not yet. Earlier NAM builds ran on an XL</td><td class="num">8918ab60ebff62ebfccd4fccb2bed85a</td></tr>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="recovery">
+    <h2 id="recovery">Recovery</h2>
+    <p>Turn the pedal off, then <b>hold Page &gt; while you turn it on</b> (update mode, dark screen). Install the stock 3.80.0 file for your pedal with Line 6 Central (install from a local file). Restore presets and IRs from your HX Edit backup if they are gone.</p>
+    <p>Derek Bui's project has recovered an HX Stomp this way. It hasn't been tried on an XL, which has the same button. The build never changes the bootloader, which is what makes this possible.</p>
+  </section>
+
+  <footer>
+    <p>NAM A2 Lite for the HX Stomp and Stomp XL is by <a href="https://github.com/nocaseguy/hx-stomp-nam-lite">Derek Bui</a>. This page © 2026 Mark Daniels (TavishRox, ToneShift). GPL-3.0-or-later.</p>
+    <p>No Line 6 firmware, code or artwork is included, and no NAM captures.</p>
+  </footer>
+</div>
+<script src="../ramrun.js"></script>
+<script>
+// The HX Stomp / Stomp XL builder: the same firmware-worker.js as the POD Go page (buildStomp), from ../pod-go/,
+// then an optional run from RAM (../ramrun.js) with the Stomp's own loader.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var drop = $("fwdrop"), pick = $("fwpick"), log = $("fwlog"), logbox = $("fwlogbox"), done = $("fwdone"), save = $("fwsave");
+  var worker = null, url = null, building = false, running = false, planned = null, loader = null;
+  function say(el, kind, title, text) {
+    el.hidden = false; el.className = "fwstatus " + kind; el.textContent = "";
+    var b = document.createElement("b"); b.textContent = title; el.appendChild(b);
+    if (text) el.appendChild(document.createTextNode(text));
+  }
+  function status(kind, title, text) { say($("fwstatus"), kind, title, text); }
+  function ramStatus(kind, title, text) { say($("ramStatus"), kind, title, text); }
+  if (location.protocol === "file:") {
+    status("bad", "Open this page from its web address to build.", " Browsers don't let a page opened as a file run the build. Use https://tavishrox.github.io/pod-go-nam-lite/web/hx-stomp/ (it uploads nothing either).");
+    drop.classList.add("busy");
+    return;
+  }
+  var OTHER = { podgo: ["That's the POD Go firmware.", " Use the POD Go page (in the menu above)."],
+    hxfx: ["That's the HX Effects firmware.", " Use the HX Effects page (in the menu above)."],
+    helixfloor: ["That's the Helix Floor firmware.", " This build is for the HX Stomp and HX Stomp XL only."] };
+  function failed(text) {
+    var m = /^WRONG_STOMPFW (\S+) (\S+)/.exec(text);
+    if (m && OTHER[m[1]]) status("bad", OTHER[m[1]][0], OTHER[m[1]][1]);
+    else if (m) status("bad", "This isn't the stock HX Stomp or Stomp XL 3.80.0 firmware.", " Use Line 6's own file, unchanged (not one built here, and only version 3.80.0). Its fingerprint is " + m[2] + ".");
+    else status("bad", "The build stopped.", " Nothing was written. Check your internet connection (the tools download the first time) and try again; the technical details say what happened. " + text.slice(0, 300));
+  }
+  function onMessage(e) {
+    var m = e.data;
+    if (m.type === "progress") status("work", "Building…", " Step " + m.step + " of " + m.of + ": " + m.text);
+    else if (m.type === "log") log.textContent += m.text;
+    else if (m.type === "plan" || m.type === "planError") { if (planned) { var p = planned; planned = null; p(m); } }
+    else if (m.type === "done") {
+      building = false; drop.classList.remove("busy");
+      if (!m.pinned) { status("bad", "Built, but not the pinned file.", " Every checksum passed, but the result differs from the project's build (MD5 " + m.md5 + "). That shouldn't happen: please report it, and don't install it."); return; }
+      var xl = m.stompfw === "hxstompxl", name = xl ? "HX Stomp XL" : "HX Stomp";
+      url = URL.createObjectURL(new Blob([m.bytes], { type: "application/octet-stream" }));
+      save.href = url; save.download = m.file; done.hidden = false; $("ram").hidden = false;
+      status("ok", "Verified: your " + name + " firmware is ready.", " It is byte for byte the project's pinned build (MD5 " + m.md5 + "). " +
+        (xl ? "It hasn't run on an XL yet, so please try it from RAM first (below)." : "The same file has run on an HX Stomp from RAM. Try it that way first (below), or download it and install it with Line 6 Central.") + " NAM is under Amp > NAM.");
+    } else if (m.type === "error") { building = false; drop.classList.remove("busy"); failed(m.text); }
+  }
+  function start(buf) {
+    if (building || running) return;
+    building = true;
+    if (url) { URL.revokeObjectURL(url); url = null; }
+    done.hidden = true; $("ram").hidden = true; log.textContent = ""; logbox.hidden = false; drop.classList.add("busy");
+    status("work", "Building…", " Starting.");
+    if (!worker) {
+      worker = new Worker("../pod-go/firmware-worker.js");
+      worker.onmessage = onMessage;
+      worker.onerror = function (e) { worker = null; building = false; drop.classList.remove("busy"); failed(e.message || "The builder didn't load."); };
+    }
+    worker.postMessage({ stock: buf, stompfw: true }, [buf]);
+  }
+  function fromFile(f) {
+    if (!f || building) return;
+    if (running) { status("bad", "A RAM run is in progress.", " Wait for it to finish before building again."); return; }
+    if (/\.nam$/i.test(f.name)) { status("bad", "That's a NAM capture, not firmware.", " Captures go on the converter page. Here, drop Line 6's firmware file (it ends in .hxf)."); return; }
+    if (f.size < 2e6 || f.size > 80e6) { status("bad", "That doesn't look like the HX Stomp firmware file.", " The stock 3.80.0 file is about 45 MB and ends in .hxf."); return; }
+    var r = new FileReader();
+    r.onload = function () { start(r.result); };
+    r.onerror = function () { status("bad", "The file couldn't be read.", " Choose it again; if it's on a USB stick or network drive, copy it to this computer first."); };
+    r.readAsArrayBuffer(f);
+  }
+  window.stompBuild = start;                 // for testing
+  pick.addEventListener("change", function () { fromFile(pick.files[0]); pick.value = ""; });
+  drop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick.click(); } });
+  ["dragenter", "dragover"].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function (e) { if (e.dataTransfer) fromFile(e.dataTransfer.files[0]); });
+  $("fwagain").addEventListener("click", function () { pick.click(); });
+
+  // ---- run from RAM
+  function ramLog(t) { var pre = $("ramLog"); pre.textContent += t; pre.scrollTop = pre.scrollHeight; }
+  if (!navigator.usb) {
+    $("ramGo").disabled = true;
+    ramStatus("bad", "This browser can't talk to USB devices.", " Use Chrome or Edge on a computer for the RAM run; installing with Line 6 Central works from any browser.");
+  }
+  function plan() {
+    return new Promise(function (resolve, reject) {
+      planned = function (m) {
+        if (m.type === "plan") { m.regions.forEach(function (r) { r.bytes = new Uint8Array(r.bytes); }); resolve(m); }
+        else reject(Object.assign(new Error(m.text), { code: "plan" }));
+      };
+      worker.postMessage({ plan: true, installed: null });
+    });
+  }
+  window.stompPlan = plan;                   // for testing
+  var STAGE = { reboot: "Asking the pedal to restart in update mode…", dfu: "Sending the RAM loader…", loader: "Talking to the RAM loader…",
+    emmc: "Checking the installed firmware…", upload: "Sending the firmware", start: "Starting the firmware…" };
+  var ASK = { dfu: "Step 2 of 3: the pedal is in update mode (dark screen). Click the Continue button below, then pick the device in the browser's list (it may show as LPC or an unknown device, 1fc9:000c).",
+    loader: "Step 3 of 3: the RAM loader is running. Click the Continue button below, then pick it in the browser's list (an unknown device, 1209:0001)." };
+  $("ramGo").addEventListener("click", async function () {
+    if (running || building || !worker) return;
+    running = true; $("ramGo").disabled = true; $("ramLog").textContent = ""; $("ramBar").style.width = "0%";
+    var stage = "";
+    try {
+      ramStatus("work", "Preparing…", " Planning the run against stock 3.80.0.");
+      var p = await plan();
+      if (!loader) {
+        var r = await fetch("../../tools/ramboot/firmware-ramboot.dfu", { cache: "no-cache" });
+        if (!r.ok) throw new Error("firmware-ramboot.dfu: " + r.status);
+        loader = new Uint8Array(await r.arrayBuffer());
+      }
+      ramStatus("work", "Running…", " Pick your pedal in the browser's list.");
+      await RAMRUN.run({
+        usb: navigator.usb, plan: p, loader: loader, log: ramLog, installed: "stock 3.80.0",
+        stage: function (s) { stage = s; $("ramBarWrap").hidden = false; $("ramBar").style.width = "0%"; ramStatus("work", "Running…", " " + (STAGE[s] || s)); },
+        progress: function (f) { $("ramBar").style.width = Math.round(100 * f) + "%"; if (stage === "upload") ramStatus("work", "Running…", " Sending the firmware: " + Math.floor(100 * f) + "%"); },
+        ask: function (s) {
+          ramStatus("work", "Running…", " " + (ASK[s] || "Click Continue and pick the device the browser lists."));
+          $("ramNext").hidden = false;
+          return new Promise(function (resolve) { $("ramNext").onclick = function () { $("ramNext").hidden = true; $("ramNext").onclick = null; resolve(); }; });
+        },
+        unask: function () { $("ramNext").hidden = true; $("ramNext").onclick = null; }
+      });
+      ramStatus("ok", "Running from RAM.", " Look for Amp > NAM on the pedal. Turn it off and on to go back to what is installed.");
+    } catch (e) {
+      $("ramNext").hidden = true;
+      ramLog("\n" + (e && e.message ? e.message : e) + "\n");
+      var c = e && e.code;
+      if (c === "cancel") ramStatus("bad", "No device chosen.", " Click Run from RAM again and pick your pedal.");
+      else if (c === "busy") ramStatus("bad", "The pedal is busy.", " Quit HX Edit and Line 6 Central, then try again.");
+      else if (c === "emmc") ramStatus("bad", "The pedal doesn't have stock 3.80.0 installed.", " Nothing was started. The run needs Line 6's 3.80.0, for the same pedal as the file you built from. Turn it off and on.");
+      else if (c === "plan") ramStatus("bad", "This build can't be run from RAM.", " " + e.message.slice(0, 300));
+      else ramStatus("bad", "The RAM run stopped.", " Nothing was written to the pedal. Turn it off and on; the technical details say what happened.");
+    } finally {
+      running = false; $("ramGo").disabled = !navigator.usb;
+    }
+  });
+})();
+</script>
+</body>
+</html>

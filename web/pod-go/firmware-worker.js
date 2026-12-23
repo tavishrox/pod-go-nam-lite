@@ -10,6 +10,9 @@
 //                 (build.py --tag, tools/effects.py), always with the feature tag for HX-Companion (tools/hxfx_tag.py);
 //                 with stomp (Line 6's HX Stomp 3.80.0 file): Helix amps, preamps and classic cabs as well
 //                 (build.py --amps, tools/hx_effects_amps.py). Output name and pin: builds.json (variant tag2).
+//               { stock: ArrayBuffer, stompfw: true }   NAM A2 Lite for the HX Stomp or HX Stomp XL 3.80.0 (web/hx-stomp/):
+//                 the file's MD5 says which. The kernel arguments and steps are read from build.py itself, the output name
+//                 and pin from builds.json. A RAM run plan can follow, as for the POD Go.
 //               { stock: ArrayBuffer, only6: true }   six snapshots on stock 2.50, no NAM (snapshots6.make_image)
 //   (edition: the ToneShift Edition boot screens, art/nam-a2-edition/,
 //                                                       drawn over the boot screens of the user's own file)
@@ -55,6 +58,7 @@ var EDITION_SOURCES = ["podgo/splash.py", "art/nam-a2-edition/wired.png", "art/n
 // What the build needs, relative to the repository root.
 var SOURCES = [
   "builds.json",
+  "build.py",
   "tools/builds.py",
   "tools/podgo_tag.py",
   "tools/hxf.py",
@@ -158,7 +162,8 @@ async function loadEdition(p) {
   editionLoaded = true;
 }
 
-async function build(stock, edition, names, snap6, only6, hxfx, hidden, stomp) {
+async function build(stock, edition, names, snap6, only6, hxfx, hidden, stomp, stompfw) {
+  if (stompfw) return buildStomp(stock);
   if (hxfx) return buildHxfx(stock, stomp);
   var of = only6 ? 5 : 6;
   // short names, as podgo/build_podgo.py out_name(): PG250_ then the features
@@ -280,6 +285,60 @@ async function buildHxfx(stock, stomp) {
   post({ type: "done", file: outName, bytes: buf, md5: outMd5, pinned: outMd5 === pin[1], label: pin[2], hxfx: true, amps: amps }, [buf]);
 }
 
+// NAM A2 Lite for the HX Stomp and HX Stomp XL 3.80.0: build.py's own KERNEL and STEPS for the unit the file is for
+// (no simulator check, as above). stock.hxf and the result stay for a RAM run plan.
+async function buildStomp(stock) {
+  var of = 7;
+  progress(1, of, "Loading the build tools (about 15 MB, once)…");
+  var p = await boot();
+  if (built) { try { p.FS.unlink("/repo/build/" + built); } catch (e) { /* gone */ } built = null; }
+  progress(2, of, "Checking your firmware file…");
+  p.FS.writeFile("/repo/build/stock.hxf", new Uint8Array(stock));
+  stock = null;
+  var id = JSON.parse(p.runPython("import builds, hashlib, json; h = hashlib.md5(open('/repo/build/stock.hxf','rb').read()).hexdigest(); " +
+    "json.dumps([h, builds.device_for_stock(h)])"));
+  var md5 = id[0], device = id[1];
+  if (device !== "hxstomp" && device !== "hxstompxl") {
+    try { p.FS.unlink("/repo/build/stock.hxf"); } catch (e) { /* gone */ }
+    throw new Error("WRONG_STOMPFW " + (device || "unknown") + " " + md5);
+  }
+  var how = JSON.parse(p.runPython("import sys; '/repo' in sys.path or sys.path.insert(0, '/repo'); import build, builds, json; " +
+    "d = '" + device + "'; u = build.UNIT[d]; b = builds.find(d, ['nam']); " +
+    "json.dumps(dict(unit=u, kernel=build.KERNEL[u], steps=build.STEPS[u], out=b['out'], md5=b['md5'], label=b['label']))"));
+  post({ type: "log", text: "stock firmware: " + how.unit.replace(/_/g, " ") + " 3.80.0 (MD5 " + md5 + ")\n" });
+  var run = p.globals.get("run"), tmp = ["nam_lite.asm", "nam_lite.l6ia"];
+  function step(n, text, argv) {
+    progress(n, of, text);
+    post({ type: "log", text: "$ " + argv.join(" ") + "\n" });
+    var out = run(p.toPy(argv));
+    post({ type: "log", text: out });
+    return out;
+  }
+  try {
+    step(3, "Building the NAM kernel…", how.kernel.concat(["-o", "build/nam_lite.asm"]));
+    var src = "build/stock.hxf";
+    how.steps.forEach(function (s, k) {
+      var dst = "nam_lite_" + k + ".l6ia";
+      tmp.push(dst);
+      step(4, "Adding NAM A2 Lite to Amp > NAM…", ["tools/patch_amp.py", s[0], src, "build/" + dst].concat(s.slice(1)));
+      if (src !== "build/stock.hxf") p.FS.unlink("/repo/" + src);
+      src = "build/" + dst;
+    });
+    step(5, "Adding the NAM kernel to the DSP program…", ["tools/patch_amp.py", "patch", src, "build/nam_lite.l6ia", "--asm", "build/nam_lite.asm"]);
+    var report = step(6, "Checking every checksum…", ["tools/l6ia_verify.py", "build/nam_lite.l6ia"]);
+    if (report.indexOf("ALL OK") < 0) throw new Error("The built image failed its checksum check.");
+    step(7, "Packing the file…", ["tools/hxf.py", "pack", "build/nam_lite.l6ia", "build/" + how.out, "--donor", "build/stock.hxf"]);
+  } finally {
+    run.destroy();
+    tmp.forEach(function (f) { try { p.FS.unlink("/repo/build/" + f); } catch (e) { /* gone */ } });
+  }
+  built = how.out;                            // kept, with stock.hxf, for a RAM run plan
+  var bytes = p.FS.readFile("/repo/build/" + how.out);
+  var outMd5 = p.runPython("import hashlib; hashlib.md5(open('/repo/build/" + how.out + "','rb').read()).hexdigest()");
+  var buf = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+  post({ type: "done", file: how.out, bytes: buf, md5: outMd5, pinned: outMd5 === how.md5, label: how.label, stompfw: device }, [buf]);
+}
+
 // The RAM run of the last build: what tools/hxf_ram.py run would send. It checks the unit's eMMC
 // against the base given (stock or the installed build) before anything starts.
 async function plan(installed) {
@@ -317,7 +376,7 @@ self.onmessage = function (e) {
     });
     return;
   }
-  build(e.data.stock, e.data.edition, e.data.names, e.data.snap6, e.data.only6, e.data.hxfx, e.data.hidden, e.data.stomp).catch(function (err) {
+  build(e.data.stock, e.data.edition, e.data.names, e.data.snap6, e.data.only6, e.data.hxfx, e.data.hidden, e.data.stomp, e.data.stompfw).catch(function (err) {
     post({ type: "error", text: err && err.message ? err.message : String(err) });
   });
 };

@@ -77,3 +77,22 @@ def test_hx_effects_option_matches_build_py():
     assert js_value('HXFX_KERNEL_ARGS') == build.KERNEL['HX_Effects'][1:]
     assert build.STEPS['HX_Effects'] == [['effects-eq']]
     assert js_value('HXFX_OUT_NAME') == 'HX_Effects_v3.80.0_NAM_A2_Lite.hxf'
+
+
+def test_stomp_page_reads_build_py():
+    """The worker takes the HX Stomp and XL steps from build.py and the pins from builds.json, so both must be loaded
+    and nothing may be copied into the JavaScript."""
+    sys.path.insert(0, ROOT)
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import build
+    import builds
+    sources = JS[JS.index('var SOURCES = ['):JS.index('];', JS.index('var SOURCES = ['))]
+    for path in ('build.py', 'builds.json', 'tools/builds.py', 'tools/hxf_ram.py', 'tools/ramboot/ramboot-hook.bin'):
+        assert '"%s"' % path in sources, path
+    for device in ('hxstomp', 'hxstompxl'):
+        pin = builds.find(device, ['nam'])
+        assert pin['out'] == build.UNIT[device] + '_v3.80.0_NAM_A2_Lite.hxf'
+        assert pin['md5'] not in JS
+        assert build.STEPS[build.UNIT[device]]
+        page = open(os.path.join(ROOT, 'web', 'hx-stomp', 'index.html')).read()
+        assert pin['md5'] in page and pin['out'] in page

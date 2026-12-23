@@ -3,6 +3,16 @@
 Major changes, newest first. The repository has no version numbers, so each entry is dated and names its commit. Status labels follow the README: "ran on" means a person ran that build on that unit.
 
 
+## 2026-12-23: HX Stomp and Stomp XL setup page is back
+
+- **[HX Stomp page](web/hx-stomp/)**: builds NAM A2 Lite for the HX Stomp or HX Stomp XL 3.80.0 in the browser, from your own
+  stock file, and can run it from RAM first. The page was removed on 2026-11-11; `build.py` never lost the two units, and
+  the firmware is unchanged: Derek Bui's build, byte for byte.
+- One browser builder for every unit: the page uses `web/pod-go/firmware-worker.js`, which reads the Stomp steps from
+  `build.py` and the pins from `builds.json`.
+- Derek Bui's project ran the HX Stomp file on a real Stomp, from RAM. This project hasn't run it on a Stomp, and nobody has
+  reported this build on an XL. Reports are welcome.
+
 ## 2026-12-22: HX Stomp test version 0.1.0 (look-only, testers wanted)
 
 - A separate app, HX-Companion Stomp Test, connects to an HX Stomp or Stomp XL and shows its presets, blocks, snapshots
